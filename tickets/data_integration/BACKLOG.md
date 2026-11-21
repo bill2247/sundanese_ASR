@@ -1,12 +1,14 @@
 # Product Backlog — Data Integration
 
-Fokus: integrasi dataset, validasi, split berbasis speaker, dan analisis data. Dataset K08 belum tersedia; formatnya harus diperiksa saat diterima dan dipetakan ke format kanonis tanpa mengasumsikan skema K04.
+Fokus: integrasi dataset, validasi, split berbasis speaker, dan analisis data. K04 dan K08 tersedia dengan format berbeda; inventarisasi mencatat skema aktual dan pemetaan sumber tanpa mengasumsikan skema K04 berlaku untuk K08.
 
 ## PBI-DI-01 — Inventarisasi dan pemetaan sumber data
 
-**Prioritas:** P0 · **Target pipeline:** 21/11/2026
+**Prioritas:** P0 · **Target pipeline:** 21/11/2026 · **Status:** Selesai
 
-Catat sumber, struktur folder, format metadata/transkrip, identitas speaker, format audio, dan jumlah rekaman untuk dataset K04 serta data tambahan yang tersedia. Saat K08 ditambahkan, ulangi inventarisasi dan dokumentasikan perbedaan skemanya.
+**Implementasi:** `src/data/inventory_sources.py` menghasilkan `docs/dataset_inventory.md`. Jalankan ulang setelah sumber data berubah atau ditambahkan dengan `python -m src.data.inventory_sources`.
+
+Catat sumber, struktur folder, format metadata/transkrip, identitas speaker, format audio, dan jumlah rekaman K04, K08, serta data tambahan yang tersedia. Ulangi inventarisasi saat sumber berubah atau bertambah.
 
 **Kriteria penerimaan**
 - Tersedia dokumentasi format aktual setiap sumber, termasuk contoh nama kolom dan pola nama audio.
