@@ -43,7 +43,9 @@ Validasi keberadaan dan keterbacaan audio, kecocokan pasangan transkrip-audio, m
 
 ## PBI-DI-04 — Speaker-independent train/validation/test split
 
-**Prioritas:** P0 · **Target pipeline:** 21/11/2026 · **Berkas:** `src/data/split_dataset.py`
+**Prioritas:** P0 · **Target pipeline:** 21/11/2026 · **Status:** Selesai · **Berkas:** `src/data/split_dataset.py`
+
+**Implementasi:** menghasilkan manifest per split, fitur pitch/durasi per speaker, dan `data/splits/split_report.json`. Jalankan ulang dengan seed/config default melalui `python -m src.data.split_dataset`.
 
 Buat split reproducible dengan speaker testing tidak muncul pada training, serta dokumentasikan strategi dan keterbatasan ukuran korpus.
 

@@ -1,0 +1,369 @@
+{
+  "schema_version": 1,
+  "input_manifest": "data/processed/canonical_manifest.csv",
+  "config": {
+    "seed": 42,
+    "ratios": {
+      "train": 0.7,
+      "validation": 0.15,
+      "test": 0.15
+    },
+    "python_version": "3.13.11",
+    "numpy_version": "2.4.3",
+    "input_manifest_sha256": "df6a9344edf778880d18a7369d85d8ebd90a3f396bca8ac2dc733c51861ad461",
+    "speaker_independent": true,
+    "exact_audio_hash": "SHA-256 of complete WAV file bytes",
+    "pitch_estimator": "three evenly spaced 40 ms autocorrelation frames per utterance after integer-ratio downsampling to 8 kHz",
+    "pitch_range_hz": [
+      60.0,
+      400.0
+    ],
+    "pitch_voicing_threshold": 0.3,
+    "duration_source": "WAV frame count / sample rate",
+    "balancing_features": [
+      "record count",
+      "source representation",
+      "audio duration",
+      "pitch histogram",
+      "duration quantile histogram"
+    ],
+    "assignment_optimizer": {
+      "random_restarts": 20,
+      "local_move_iterations": 3000,
+      "objective_cost": 10.03354626
+    }
+  },
+  "summary": {
+    "train": {
+      "records": 1536,
+      "target_records_by_ratio": 1544.2,
+      "speakers": 14,
+      "speaker_ids": [
+        "K04:S02",
+        "K04:S03",
+        "K04:S04",
+        "K04:S05",
+        "K04:S06",
+        "K04:S09",
+        "K04:S10",
+        "K04:S11",
+        "K08:S01",
+        "K08:S03",
+        "K08:S04",
+        "K08:S07",
+        "K08:S08",
+        "K08:S10"
+      ],
+      "duration_seconds": 8784.627,
+      "duration_percentiles_seconds": {
+        "p10": 1.5122187500000002,
+        "p25": 3.2150625,
+        "p50": 5.4925,
+        "p75": 7.392734375,
+        "p90": 10.6025
+      },
+      "pitch_estimates": 1501,
+      "pitch_coverage": 0.9772,
+      "pitch_percentiles_hz": {
+        "p10": 105.18536900616537,
+        "p25": 113.97397147310255,
+        "p50": 147.47128471244446,
+        "p75": 211.71762789741894,
+        "p90": 239.62567452239873
+      },
+      "pitch_histogram": {
+        "unvoiced": 35,
+        "60-100": 81,
+        "100-125": 491,
+        "125-150": 194,
+        "150-180": 142,
+        "180-220": 286,
+        "220-280": 263,
+        "280-400": 44
+      },
+      "duration_histogram": {
+        "duration_bin_0": 365,
+        "duration_bin_1": 220,
+        "duration_bin_2": 320,
+        "duration_bin_3": 345,
+        "duration_bin_4": 286
+      }
+    },
+    "validation": {
+      "records": 359,
+      "target_records_by_ratio": 330.9,
+      "speakers": 4,
+      "speaker_ids": [
+        "K04:S01",
+        "K04:S07",
+        "K08:S02",
+        "K08:S09"
+      ],
+      "duration_seconds": 2247.896,
+      "duration_percentiles_seconds": {
+        "p10": 3.355,
+        "p25": 4.2095,
+        "p50": 5.3925,
+        "p75": 7.766875000000001,
+        "p90": 10.536349999999999
+      },
+      "pitch_estimates": 347,
+      "pitch_coverage": 0.9666,
+      "pitch_percentiles_hz": {
+        "p10": 108.20368490036088,
+        "p25": 117.32312216088337,
+        "p50": 137.66577202042825,
+        "p75": 215.6510948345565,
+        "p90": 252.78298830354177
+      },
+      "pitch_histogram": {
+        "unvoiced": 12,
+        "60-100": 6,
+        "100-125": 130,
+        "125-150": 59,
+        "150-180": 13,
+        "180-220": 62,
+        "220-280": 59,
+        "280-400": 18
+      },
+      "duration_histogram": {
+        "duration_bin_0": 12,
+        "duration_bin_1": 111,
+        "duration_bin_2": 95,
+        "duration_bin_3": 69,
+        "duration_bin_4": 72
+      }
+    },
+    "test": {
+      "records": 311,
+      "target_records_by_ratio": 330.9,
+      "speakers": 3,
+      "speaker_ids": [
+        "K04:S08",
+        "K08:S05",
+        "K08:S06"
+      ],
+      "duration_seconds": 1793.523,
+      "duration_percentiles_seconds": {
+        "p10": 2.3800625,
+        "p25": 3.0011875000000003,
+        "p50": 4.2260625,
+        "p75": 8.908156250000001,
+        "p90": 11.4071875
+      },
+      "pitch_estimates": 308,
+      "pitch_coverage": 0.9904,
+      "pitch_percentiles_hz": {
+        "p10": 109.40063007472529,
+        "p25": 123.52534878653371,
+        "p50": 150.69825815180837,
+        "p75": 205.2728902958612,
+        "p90": 234.9645376285676
+      },
+      "pitch_histogram": {
+        "unvoiced": 3,
+        "60-100": 4,
+        "100-125": 78,
+        "125-150": 71,
+        "150-180": 43,
+        "180-220": 57,
+        "220-280": 39,
+        "280-400": 16
+      },
+      "duration_histogram": {
+        "duration_bin_0": 64,
+        "duration_bin_1": 110,
+        "duration_bin_2": 26,
+        "duration_bin_3": 27,
+        "duration_bin_4": 84
+      }
+    },
+    "overall": {
+      "records": 2206,
+      "speakers": 21,
+      "sources": {
+        "K04": 1456,
+        "K08": 750
+      },
+      "duration_seconds": 12826.046,
+      "duration_percentiles_seconds": {
+        "p10": 1.7589375,
+        "p25": 3.4137343749999998,
+        "p50": 5.3875,
+        "p75": 7.64096875,
+        "p90": 10.77421875
+      },
+      "pitch_estimates": 2156,
+      "pitch_coverage": 0.9773,
+      "pitch_percentiles_hz": {
+        "p10": 106.52092588277051,
+        "p25": 115.53883374852825,
+        "p50": 146.42375186056603,
+        "p75": 212.05362570608148,
+        "p90": 241.594675286479
+      },
+      "pitch_histogram": {
+        "100-125": 699,
+        "125-150": 324,
+        "150-180": 198,
+        "180-220": 405,
+        "220-280": 361,
+        "280-400": 78,
+        "60-100": 91,
+        "unvoiced": 50
+      },
+      "duration_histogram": {
+        "duration_bin_0": 441,
+        "duration_bin_1": 441,
+        "duration_bin_2": 441,
+        "duration_bin_3": 441,
+        "duration_bin_4": 442
+      },
+      "duplicate_audio_groups": 0,
+      "feature_errors": 0
+    }
+  },
+  "source_split_summary": {
+    "train": {
+      "K04": {
+        "records": 1044,
+        "speakers": 8,
+        "target_record_count_by_ratio": 1019.2,
+        "duration_seconds": 4197.585
+      },
+      "K08": {
+        "records": 492,
+        "speakers": 6,
+        "target_record_count_by_ratio": 525.0,
+        "duration_seconds": 4587.042
+      }
+    },
+    "validation": {
+      "K04": {
+        "records": 229,
+        "speakers": 2,
+        "target_record_count_by_ratio": 218.4,
+        "duration_seconds": 1046.613
+      },
+      "K08": {
+        "records": 130,
+        "speakers": 2,
+        "target_record_count_by_ratio": 112.5,
+        "duration_seconds": 1201.283
+      }
+    },
+    "test": {
+      "K04": {
+        "records": 183,
+        "speakers": 1,
+        "target_record_count_by_ratio": 218.4,
+        "duration_seconds": 592.643
+      },
+      "K08": {
+        "records": 128,
+        "speakers": 2,
+        "target_record_count_by_ratio": 112.5,
+        "duration_seconds": 1200.88
+      }
+    }
+  },
+  "speaker_assignments": {
+    "K04:S01": {
+      "split": "validation",
+      "leakage_group_id": "LG001"
+    },
+    "K04:S02": {
+      "split": "train",
+      "leakage_group_id": "LG002"
+    },
+    "K04:S03": {
+      "split": "train",
+      "leakage_group_id": "LG003"
+    },
+    "K04:S04": {
+      "split": "train",
+      "leakage_group_id": "LG004"
+    },
+    "K04:S05": {
+      "split": "train",
+      "leakage_group_id": "LG005"
+    },
+    "K04:S06": {
+      "split": "train",
+      "leakage_group_id": "LG006"
+    },
+    "K04:S07": {
+      "split": "validation",
+      "leakage_group_id": "LG007"
+    },
+    "K04:S08": {
+      "split": "test",
+      "leakage_group_id": "LG008"
+    },
+    "K04:S09": {
+      "split": "train",
+      "leakage_group_id": "LG009"
+    },
+    "K04:S10": {
+      "split": "train",
+      "leakage_group_id": "LG010"
+    },
+    "K04:S11": {
+      "split": "train",
+      "leakage_group_id": "LG011"
+    },
+    "K08:S01": {
+      "split": "train",
+      "leakage_group_id": "LG012"
+    },
+    "K08:S02": {
+      "split": "validation",
+      "leakage_group_id": "LG013"
+    },
+    "K08:S03": {
+      "split": "train",
+      "leakage_group_id": "LG014"
+    },
+    "K08:S04": {
+      "split": "train",
+      "leakage_group_id": "LG015"
+    },
+    "K08:S05": {
+      "split": "test",
+      "leakage_group_id": "LG016"
+    },
+    "K08:S06": {
+      "split": "test",
+      "leakage_group_id": "LG017"
+    },
+    "K08:S07": {
+      "split": "train",
+      "leakage_group_id": "LG018"
+    },
+    "K08:S08": {
+      "split": "train",
+      "leakage_group_id": "LG019"
+    },
+    "K08:S09": {
+      "split": "validation",
+      "leakage_group_id": "LG020"
+    },
+    "K08:S10": {
+      "split": "train",
+      "leakage_group_id": "LG021"
+    }
+  },
+  "speaker_overlap_checks": {
+    "train__validation": [],
+    "train__test": [],
+    "validation__test": []
+  },
+  "duplicate_audio_groups": [],
+  "feature_errors": [],
+  "pitch_distribution_method_note": "Pitch is an approximate F0 estimate used to balance splits, not a phonetic measurement. Missing/voiceless estimates are counted separately.",
+  "audio_hash_overlap_checks": {
+    "train__validation": [],
+    "train__test": [],
+    "validation__test": []
+  }
+}
