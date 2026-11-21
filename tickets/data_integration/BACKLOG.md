@@ -58,7 +58,9 @@ Buat split reproducible dengan speaker testing tidak muncul pada training, serta
 
 ## PBI-DI-05 — Statistik dan deskripsi dataset
 
-**Prioritas:** P1 · **Target laporan:** 25/11/2026 · **Berkas:** `src/data/dataset_statistics.py`
+**Prioritas:** P1 · **Target laporan:** 25/11/2026 · **Status:** Selesai · **Berkas:** `src/data/dataset_statistics.py`
+
+**Implementasi:** menghasilkan `docs/dataset_statistics.md`, `data/processed/dataset_statistics.json`, dan `data/processed/speaker_statistics.csv`. Jalankan ulang dengan `python -m src.data.dataset_statistics`.
 
 Hasilkan statistik dataset dan ringkasan sumber untuk laporan.
 

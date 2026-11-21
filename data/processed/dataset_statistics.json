@@ -1,0 +1,1243 @@
+{
+  "schema_version": 1,
+  "input_hashes": {
+    "canonical_manifest": "df6a9344edf778880d18a7369d85d8ebd90a3f396bca8ac2dc733c51861ad461",
+    "split_manifest": "4b37a50e8af2b02ab1fcca8592d821f2ff86546e1e3eeeab8802f863d10ea7f0"
+  },
+  "integrity": {
+    "canonical_records": 2206,
+    "split_records": 2206,
+    "canonical_split_record_ids_match": {
+      "missing_from_split": [],
+      "extra_in_split": []
+    },
+    "split_input_matches_canonical": true,
+    "split_speaker_assignments_match_report": true
+  },
+  "overall": {
+    "records": 2206,
+    "speakers": 21,
+    "source_counts": {
+      "K04": 1456,
+      "K08": 750
+    },
+    "split_counts": {
+      "test": 311,
+      "train": 1536,
+      "validation": 359
+    },
+    "duration_seconds": {
+      "total": 12826.046305,
+      "count": 2206,
+      "min": 0.400562,
+      "mean": 5.81416423617407,
+      "p10": 1.758938,
+      "p25": 3.413734,
+      "p50": 5.3875,
+      "p75": 7.64096875,
+      "p90": 10.7742185,
+      "max": 22.310813
+    },
+    "transcript_words": {
+      "count": 2206,
+      "min": 1.0,
+      "mean": 10.456482320942882,
+      "p10": 3.0,
+      "p25": 5.0,
+      "p50": 9.0,
+      "p75": 14.0,
+      "p90": 20.0,
+      "max": 33.0
+    },
+    "transcript_characters": {
+      "count": 2206,
+      "min": 1.0,
+      "mean": 65.15684496826836,
+      "p10": 17.0,
+      "p25": 33.0,
+      "p50": 58.0,
+      "p75": 91.0,
+      "p90": 128.0,
+      "max": 215.0
+    },
+    "estimated_pitch_hz": {
+      "count": 2156,
+      "min": 61.112,
+      "mean": 165.8720974025974,
+      "p10": 106.521,
+      "p25": 115.53875,
+      "p50": 146.4235,
+      "p75": 212.05375,
+      "p90": 241.595,
+      "max": 400.0
+    },
+    "pitch_coverage": 0.9773345421577516,
+    "missing_required_fields": {
+      "audio_path": 0,
+      "transcript": 0,
+      "speaker_id": 0,
+      "source_id": 0
+    }
+  },
+  "by_source": {
+    "K04": {
+      "records": 1456,
+      "speakers": 11,
+      "source_counts": {
+        "K04": 1456
+      },
+      "split_counts": {
+        "test": 183,
+        "train": 1044,
+        "validation": 229
+      },
+      "duration_seconds": {
+        "total": 5836.84144,
+        "count": 1456,
+        "min": 0.400562,
+        "mean": 4.008819670329671,
+        "p10": 1.454156,
+        "p25": 2.497578,
+        "p50": 4.195,
+        "p75": 5.5125,
+        "p90": 5.99,
+        "max": 8.0
+      },
+      "transcript_words": {
+        "count": 1456,
+        "min": 1.0,
+        "mean": 7.041208791208791,
+        "p10": 2.0,
+        "p25": 4.0,
+        "p50": 7.0,
+        "p75": 9.0,
+        "p90": 12.0,
+        "max": 28.0
+      },
+      "transcript_characters": {
+        "count": 1456,
+        "min": 1.0,
+        "mean": 43.39903846153846,
+        "p10": 13.0,
+        "p25": 24.0,
+        "p50": 41.0,
+        "p75": 59.25,
+        "p90": 75.0,
+        "max": 159.0
+      },
+      "estimated_pitch_hz": {
+        "count": 1414,
+        "min": 61.112,
+        "mean": 166.01605799151343,
+        "p10": 107.45190000000001,
+        "p25": 115.37975,
+        "p50": 141.2775,
+        "p75": 212.59900000000002,
+        "p90": 242.08520000000001,
+        "max": 400.0
+      },
+      "pitch_coverage": 0.9711538461538461,
+      "missing_required_fields": {
+        "audio_path": 0,
+        "transcript": 0,
+        "speaker_id": 0,
+        "source_id": 0
+      }
+    },
+    "K08": {
+      "records": 750,
+      "speakers": 10,
+      "source_counts": {
+        "K08": 750
+      },
+      "split_counts": {
+        "test": 128,
+        "train": 492,
+        "validation": 130
+      },
+      "duration_seconds": {
+        "total": 6989.204865,
+        "count": 750,
+        "min": 2.811,
+        "mean": 9.318939819999999,
+        "p10": 5.720143800000001,
+        "p25": 7.1642965,
+        "p50": 9.146624500000001,
+        "p75": 11.212297,
+        "p90": 12.9733687,
+        "max": 22.310813
+      },
+      "transcript_words": {
+        "count": 750,
+        "min": 4.0,
+        "mean": 17.086666666666666,
+        "p10": 10.0,
+        "p25": 13.0,
+        "p50": 17.0,
+        "p75": 21.0,
+        "p90": 24.0,
+        "max": 33.0
+      },
+      "transcript_characters": {
+        "count": 750,
+        "min": 25.0,
+        "mean": 107.396,
+        "p10": 64.9,
+        "p25": 81.0,
+        "p50": 105.0,
+        "p75": 131.75,
+        "p90": 153.10000000000002,
+        "max": 215.0
+      },
+      "estimated_pitch_hz": {
+        "count": 742,
+        "min": 61.219,
+        "mean": 165.59775741239892,
+        "p10": 102.1312,
+        "p25": 116.05075,
+        "p50": 149.9875,
+        "p75": 210.91175,
+        "p90": 239.51559999999998,
+        "max": 400.0
+      },
+      "pitch_coverage": 0.9893333333333333,
+      "missing_required_fields": {
+        "audio_path": 0,
+        "transcript": 0,
+        "speaker_id": 0,
+        "source_id": 0
+      }
+    }
+  },
+  "by_split": {
+    "test": {
+      "records": 311,
+      "speakers": 3,
+      "source_counts": {
+        "K04": 183,
+        "K08": 128
+      },
+      "split_counts": {
+        "test": 311
+      },
+      "duration_seconds": {
+        "total": 1793.523314,
+        "count": 311,
+        "min": 1.103,
+        "mean": 5.766955993569132,
+        "p10": 2.380063,
+        "p25": 3.0011875000000003,
+        "p50": 4.226063,
+        "p75": 8.9081565,
+        "p90": 11.407187,
+        "max": 13.794562
+      },
+      "transcript_words": {
+        "count": 311,
+        "min": 2.0,
+        "mean": 11.536977491961414,
+        "p10": 4.0,
+        "p25": 5.0,
+        "p50": 8.0,
+        "p75": 19.0,
+        "p90": 23.0,
+        "max": 30.0
+      },
+      "transcript_characters": {
+        "count": 311,
+        "min": 11.0,
+        "mean": 75.28617363344051,
+        "p10": 27.0,
+        "p25": 36.5,
+        "p50": 54.0,
+        "p75": 126.0,
+        "p90": 150.0,
+        "max": 188.0
+      },
+      "estimated_pitch_hz": {
+        "count": 308,
+        "min": 98.131,
+        "mean": 169.04918506493505,
+        "p10": 109.4005,
+        "p25": 123.52575,
+        "p50": 150.69799999999998,
+        "p75": 205.273,
+        "p90": 234.96429999999998,
+        "max": 400.0
+      },
+      "pitch_coverage": 0.9903536977491961,
+      "missing_required_fields": {
+        "audio_path": 0,
+        "transcript": 0,
+        "speaker_id": 0,
+        "source_id": 0
+      }
+    },
+    "train": {
+      "records": 1536,
+      "speakers": 14,
+      "source_counts": {
+        "K04": 1044,
+        "K08": 492
+      },
+      "split_counts": {
+        "train": 1536
+      },
+      "duration_seconds": {
+        "total": 8784.627242,
+        "count": 1536,
+        "min": 0.400562,
+        "mean": 5.719158360677084,
+        "p10": 1.512219,
+        "p25": 3.2150625,
+        "p50": 5.4925,
+        "p75": 7.3927345,
+        "p90": 10.6025,
+        "max": 20.089375
+      },
+      "transcript_words": {
+        "count": 1536,
+        "min": 1.0,
+        "mean": 10.135416666666666,
+        "p10": 3.0,
+        "p25": 5.0,
+        "p50": 9.0,
+        "p75": 14.0,
+        "p90": 20.0,
+        "max": 33.0
+      },
+      "transcript_characters": {
+        "count": 1536,
+        "min": 1.0,
+        "mean": 62.369140625,
+        "p10": 13.5,
+        "p25": 28.0,
+        "p50": 56.0,
+        "p75": 90.0,
+        "p90": 121.0,
+        "max": 215.0
+      },
+      "estimated_pitch_hz": {
+        "count": 1501,
+        "min": 61.219,
+        "mean": 164.6544756828781,
+        "p10": 105.185,
+        "p25": 113.974,
+        "p50": 147.471,
+        "p75": 211.718,
+        "p90": 239.626,
+        "max": 400.0
+      },
+      "pitch_coverage": 0.9772135416666666,
+      "missing_required_fields": {
+        "audio_path": 0,
+        "transcript": 0,
+        "speaker_id": 0,
+        "source_id": 0
+      }
+    },
+    "validation": {
+      "records": 359,
+      "speakers": 4,
+      "source_counts": {
+        "K04": 229,
+        "K08": 130
+      },
+      "split_counts": {
+        "validation": 359
+      },
+      "duration_seconds": {
+        "total": 2247.895749,
+        "count": 359,
+        "min": 1.4775,
+        "mean": 6.2615480473537595,
+        "p10": 3.3550000000000004,
+        "p25": 4.2095,
+        "p50": 5.3925,
+        "p75": 7.766875000000001,
+        "p90": 10.536349999999999,
+        "max": 22.310813
+      },
+      "transcript_words": {
+        "count": 359,
+        "min": 2.0,
+        "mean": 10.894150417827298,
+        "p10": 5.0,
+        "p25": 7.0,
+        "p50": 10.0,
+        "p75": 14.0,
+        "p90": 17.0,
+        "max": 28.0
+      },
+      "transcript_characters": {
+        "count": 359,
+        "min": 8.0,
+        "mean": 68.3091922005571,
+        "p10": 32.0,
+        "p25": 44.5,
+        "p50": 65.0,
+        "p75": 86.5,
+        "p90": 113.0,
+        "max": 192.0
+      },
+      "estimated_pitch_hz": {
+        "count": 347,
+        "min": 61.112,
+        "mean": 168.31909221902018,
+        "p10": 108.2038,
+        "p25": 117.32300000000001,
+        "p50": 137.666,
+        "p75": 215.651,
+        "p90": 252.78299999999996,
+        "max": 400.0
+      },
+      "pitch_coverage": 0.9665738161559888,
+      "missing_required_fields": {
+        "audio_path": 0,
+        "transcript": 0,
+        "speaker_id": 0,
+        "source_id": 0
+      }
+    }
+  },
+  "by_source_and_split": {
+    "K04/test": {
+      "records": 183,
+      "speakers": 1,
+      "source_counts": {
+        "K04": 183
+      },
+      "split_counts": {
+        "test": 183
+      },
+      "duration_seconds": {
+        "total": 592.643065,
+        "count": 183,
+        "min": 1.103,
+        "mean": 3.238486693989071,
+        "p10": 2.02245,
+        "p25": 2.600625,
+        "p50": 3.204375,
+        "p75": 3.808063,
+        "p90": 4.474487200000001,
+        "max": 6.1765
+      },
+      "transcript_words": {
+        "count": 183,
+        "min": 2.0,
+        "mean": 6.016393442622951,
+        "p10": 3.1999999999999993,
+        "p25": 4.5,
+        "p50": 6.0,
+        "p75": 7.0,
+        "p90": 9.0,
+        "max": 14.0
+      },
+      "transcript_characters": {
+        "count": 183,
+        "min": 11.0,
+        "mean": 40.12021857923497,
+        "p10": 23.2,
+        "p25": 29.5,
+        "p50": 39.0,
+        "p75": 49.0,
+        "p90": 58.0,
+        "max": 88.0
+      },
+      "estimated_pitch_hz": {
+        "count": 182,
+        "min": 98.131,
+        "mean": 161.53808791208792,
+        "p10": 107.9128,
+        "p25": 121.89274999999999,
+        "p50": 138.55149999999998,
+        "p75": 174.92449999999997,
+        "p90": 255.43220000000002,
+        "max": 400.0
+      },
+      "pitch_coverage": 0.994535519125683,
+      "missing_required_fields": {
+        "audio_path": 0,
+        "transcript": 0,
+        "speaker_id": 0,
+        "source_id": 0
+      }
+    },
+    "K04/train": {
+      "records": 1044,
+      "speakers": 8,
+      "source_counts": {
+        "K04": 1044
+      },
+      "split_counts": {
+        "train": 1044
+      },
+      "duration_seconds": {
+        "total": 4197.585188,
+        "count": 1044,
+        "min": 0.400562,
+        "mean": 4.02067546743295,
+        "p10": 1.3252869999999999,
+        "p25": 2.02884375,
+        "p50": 4.473750000000001,
+        "p75": 5.70875,
+        "p90": 5.995,
+        "max": 8.0
+      },
+      "transcript_words": {
+        "count": 1044,
+        "min": 1.0,
+        "mean": 6.759578544061303,
+        "p10": 2.0,
+        "p25": 4.0,
+        "p50": 7.0,
+        "p75": 9.0,
+        "p90": 12.0,
+        "max": 28.0
+      },
+      "transcript_characters": {
+        "count": 1044,
+        "min": 1.0,
+        "mean": 41.70785440613027,
+        "p10": 10.0,
+        "p25": 20.0,
+        "p50": 39.0,
+        "p75": 59.0,
+        "p90": 76.0,
+        "max": 159.0
+      },
+      "estimated_pitch_hz": {
+        "count": 1015,
+        "min": 76.401,
+        "mean": 173.74324433497537,
+        "p10": 107.873,
+        "p25": 115.43950000000001,
+        "p50": 180.871,
+        "p75": 220.6205,
+        "p90": 243.748,
+        "max": 400.0
+      },
+      "pitch_coverage": 0.9722222222222222,
+      "missing_required_fields": {
+        "audio_path": 0,
+        "transcript": 0,
+        "speaker_id": 0,
+        "source_id": 0
+      }
+    },
+    "K04/validation": {
+      "records": 229,
+      "speakers": 2,
+      "source_counts": {
+        "K04": 229
+      },
+      "split_counts": {
+        "validation": 229
+      },
+      "duration_seconds": {
+        "total": 1046.613187,
+        "count": 229,
+        "min": 1.4775,
+        "mean": 4.570363262008733,
+        "p10": 3.1325,
+        "p25": 3.77,
+        "p50": 4.685,
+        "p75": 5.41,
+        "p90": 5.9435,
+        "max": 7.52
+      },
+      "transcript_words": {
+        "count": 229,
+        "min": 2.0,
+        "mean": 9.14410480349345,
+        "p10": 5.0,
+        "p25": 6.0,
+        "p50": 9.0,
+        "p75": 12.0,
+        "p90": 14.0,
+        "max": 23.0
+      },
+      "transcript_characters": {
+        "count": 229,
+        "min": 8.0,
+        "mean": 53.7292576419214,
+        "p10": 27.8,
+        "p25": 37.0,
+        "p50": 52.0,
+        "p75": 68.0,
+        "p90": 83.0,
+        "max": 128.0
+      },
+      "estimated_pitch_hz": {
+        "count": 217,
+        "min": 61.112,
+        "mean": 133.62848387096776,
+        "p10": 104.54079999999999,
+        "p25": 112.942,
+        "p50": 120.37,
+        "p75": 135.53,
+        "p90": 167.8128,
+        "max": 400.0
+      },
+      "pitch_coverage": 0.9475982532751092,
+      "missing_required_fields": {
+        "audio_path": 0,
+        "transcript": 0,
+        "speaker_id": 0,
+        "source_id": 0
+      }
+    },
+    "K08/test": {
+      "records": 128,
+      "speakers": 2,
+      "source_counts": {
+        "K08": 128
+      },
+      "split_counts": {
+        "test": 128
+      },
+      "duration_seconds": {
+        "total": 1200.880249,
+        "count": 128,
+        "min": 4.323625,
+        "mean": 9.3818769453125,
+        "p10": 5.7111686,
+        "p25": 7.7523285,
+        "p50": 9.717125,
+        "p75": 11.40535925,
+        "p90": 12.1699811,
+        "max": 13.794562
+      },
+      "transcript_words": {
+        "count": 128,
+        "min": 8.0,
+        "mean": 19.4296875,
+        "p10": 11.0,
+        "p25": 16.0,
+        "p50": 20.0,
+        "p75": 23.0,
+        "p90": 26.0,
+        "max": 30.0
+      },
+      "transcript_characters": {
+        "count": 128,
+        "min": 51.0,
+        "mean": 125.5625,
+        "p10": 71.0,
+        "p25": 109.5,
+        "p50": 135.5,
+        "p75": 149.25,
+        "p90": 163.0,
+        "max": 188.0
+      },
+      "estimated_pitch_hz": {
+        "count": 126,
+        "min": 104.353,
+        "mean": 179.89854761904763,
+        "p10": 111.42949999999999,
+        "p25": 130.629,
+        "p50": 192.29250000000002,
+        "p75": 214.5,
+        "p90": 229.344,
+        "max": 400.0
+      },
+      "pitch_coverage": 0.984375,
+      "missing_required_fields": {
+        "audio_path": 0,
+        "transcript": 0,
+        "speaker_id": 0,
+        "source_id": 0
+      }
+    },
+    "K08/train": {
+      "records": 492,
+      "speakers": 6,
+      "source_counts": {
+        "K08": 492
+      },
+      "split_counts": {
+        "train": 492
+      },
+      "duration_seconds": {
+        "total": 4587.042054,
+        "count": 492,
+        "min": 2.811,
+        "mean": 9.323256207317073,
+        "p10": 5.74415,
+        "p25": 7.085109500000001,
+        "p50": 9.0522185,
+        "p75": 11.11376575,
+        "p90": 13.285412,
+        "max": 20.089375
+      },
+      "transcript_words": {
+        "count": 492,
+        "min": 4.0,
+        "mean": 17.298780487804876,
+        "p10": 10.0,
+        "p25": 14.0,
+        "p50": 17.0,
+        "p75": 21.0,
+        "p90": 24.0,
+        "max": 33.0
+      },
+      "transcript_characters": {
+        "count": 492,
+        "min": 25.0,
+        "mean": 106.21138211382114,
+        "p10": 67.0,
+        "p25": 83.0,
+        "p50": 103.0,
+        "p75": 128.0,
+        "p90": 150.89999999999998,
+        "max": 215.0
+      },
+      "estimated_pitch_hz": {
+        "count": 486,
+        "min": 61.219,
+        "mean": 145.67278806584363,
+        "p10": 98.1165,
+        "p25": 109.7685,
+        "p50": 131.22699999999998,
+        "p75": 159.476,
+        "p90": 221.21699999999998,
+        "max": 400.0
+      },
+      "pitch_coverage": 0.9878048780487805,
+      "missing_required_fields": {
+        "audio_path": 0,
+        "transcript": 0,
+        "speaker_id": 0,
+        "source_id": 0
+      }
+    },
+    "K08/validation": {
+      "records": 130,
+      "speakers": 2,
+      "source_counts": {
+        "K08": 130
+      },
+      "split_counts": {
+        "validation": 130
+      },
+      "duration_seconds": {
+        "total": 1201.282562,
+        "count": 130,
+        "min": 3.470937,
+        "mean": 9.240635092307693,
+        "p10": 5.6304192,
+        "p25": 7.204766,
+        "p50": 8.89025,
+        "p75": 10.70417225,
+        "p90": 13.135762499999998,
+        "max": 22.310813
+      },
+      "transcript_words": {
+        "count": 130,
+        "min": 6.0,
+        "mean": 13.976923076923077,
+        "p10": 9.0,
+        "p25": 10.0,
+        "p50": 14.0,
+        "p75": 17.0,
+        "p90": 19.0,
+        "max": 28.0
+      },
+      "transcript_characters": {
+        "count": 130,
+        "min": 43.0,
+        "mean": 93.99230769230769,
+        "p10": 58.900000000000006,
+        "p25": 69.25,
+        "p50": 90.0,
+        "p75": 114.0,
+        "p90": 129.1,
+        "max": 192.0
+      },
+      "estimated_pitch_hz": {
+        "count": 130,
+        "min": 112.677,
+        "mean": 226.2257230769231,
+        "p10": 194.4536,
+        "p25": 208.94575,
+        "p50": 221.4215,
+        "p75": 244.78724999999997,
+        "p90": 277.4454,
+        "max": 330.349
+      },
+      "pitch_coverage": 1.0,
+      "missing_required_fields": {
+        "audio_path": 0,
+        "transcript": 0,
+        "speaker_id": 0,
+        "source_id": 0
+      }
+    }
+  },
+  "speaker_count": 21,
+  "speaker_statistics": [
+    {
+      "source_id": "K04",
+      "speaker_id": "K04:S01",
+      "split": "validation",
+      "records": 114,
+      "duration_total_seconds": 452.330187,
+      "duration_p50_seconds": 3.849,
+      "transcript_words_p50": 6.0,
+      "transcript_characters_p50": 38.0,
+      "pitch_records": 114,
+      "pitch_hz_p50": 122.872,
+      "pitch_coverage": 1.0
+    },
+    {
+      "source_id": "K04",
+      "speaker_id": "K04:S02",
+      "split": "train",
+      "records": 48,
+      "duration_total_seconds": 185.70000000000002,
+      "duration_p50_seconds": 3.85375,
+      "transcript_words_p50": 7.0,
+      "transcript_characters_p50": 46.0,
+      "pitch_records": 48,
+      "pitch_hz_p50": 123.75450000000001,
+      "pitch_coverage": 1.0
+    },
+    {
+      "source_id": "K04",
+      "speaker_id": "K04:S03",
+      "split": "train",
+      "records": 83,
+      "duration_total_seconds": 358.59,
+      "duration_p50_seconds": 4.273,
+      "transcript_words_p50": 9.0,
+      "transcript_characters_p50": 65.0,
+      "pitch_records": 83,
+      "pitch_hz_p50": 111.262,
+      "pitch_coverage": 1.0
+    },
+    {
+      "source_id": "K04",
+      "speaker_id": "K04:S04",
+      "split": "train",
+      "records": 106,
+      "duration_total_seconds": 544.7325,
+      "duration_p50_seconds": 5.2925,
+      "transcript_words_p50": 7.0,
+      "transcript_characters_p50": 42.0,
+      "pitch_records": 104,
+      "pitch_hz_p50": 232.9375,
+      "pitch_coverage": 0.9811320754716981
+    },
+    {
+      "source_id": "K04",
+      "speaker_id": "K04:S05",
+      "split": "train",
+      "records": 84,
+      "duration_total_seconds": 583.57,
+      "duration_p50_seconds": 7.1525,
+      "transcript_words_p50": 13.0,
+      "transcript_characters_p50": 79.0,
+      "pitch_records": 84,
+      "pitch_hz_p50": 196.0105,
+      "pitch_coverage": 1.0
+    },
+    {
+      "source_id": "K04",
+      "speaker_id": "K04:S06",
+      "split": "train",
+      "records": 132,
+      "duration_total_seconds": 701.17125,
+      "duration_p50_seconds": 5.43,
+      "transcript_words_p50": 9.0,
+      "transcript_characters_p50": 62.5,
+      "pitch_records": 131,
+      "pitch_hz_p50": 233.372,
+      "pitch_coverage": 0.9924242424242424
+    },
+    {
+      "source_id": "K04",
+      "speaker_id": "K04:S07",
+      "split": "validation",
+      "records": 115,
+      "duration_total_seconds": 594.283,
+      "duration_p50_seconds": 5.26,
+      "transcript_words_p50": 11.0,
+      "transcript_characters_p50": 66.0,
+      "pitch_records": 103,
+      "pitch_hz_p50": 116.848,
+      "pitch_coverage": 0.8956521739130435
+    },
+    {
+      "source_id": "K04",
+      "speaker_id": "K04:S08",
+      "split": "test",
+      "records": 183,
+      "duration_total_seconds": 592.643065,
+      "duration_p50_seconds": 3.204375,
+      "transcript_words_p50": 6.0,
+      "transcript_characters_p50": 39.0,
+      "pitch_records": 182,
+      "pitch_hz_p50": 138.55149999999998,
+      "pitch_coverage": 0.994535519125683
+    },
+    {
+      "source_id": "K04",
+      "speaker_id": "K04:S09",
+      "split": "train",
+      "records": 362,
+      "duration_total_seconds": 623.00875,
+      "duration_p50_seconds": 1.6456875000000002,
+      "transcript_words_p50": 3.0,
+      "transcript_characters_p50": 16.0,
+      "pitch_records": 359,
+      "pitch_hz_p50": 115.338,
+      "pitch_coverage": 0.9917127071823204
+    },
+    {
+      "source_id": "K04",
+      "speaker_id": "K04:S10",
+      "split": "train",
+      "records": 126,
+      "duration_total_seconds": 653.99525,
+      "duration_p50_seconds": 5.47,
+      "transcript_words_p50": 8.0,
+      "transcript_characters_p50": 54.5,
+      "pitch_records": 126,
+      "pitch_hz_p50": 213.82049999999998,
+      "pitch_coverage": 1.0
+    },
+    {
+      "source_id": "K04",
+      "speaker_id": "K04:S11",
+      "split": "train",
+      "records": 103,
+      "duration_total_seconds": 546.817438,
+      "duration_p50_seconds": 5.6,
+      "transcript_words_p50": 6.0,
+      "transcript_characters_p50": 34.0,
+      "pitch_records": 80,
+      "pitch_hz_p50": 191.341,
+      "pitch_coverage": 0.7766990291262136
+    },
+    {
+      "source_id": "K08",
+      "speaker_id": "K08:S01",
+      "split": "train",
+      "records": 63,
+      "duration_total_seconds": 641.134559,
+      "duration_p50_seconds": 10.152437,
+      "transcript_words_p50": 18.0,
+      "transcript_characters_p50": 108.0,
+      "pitch_records": 60,
+      "pitch_hz_p50": 108.64099999999999,
+      "pitch_coverage": 0.9523809523809523
+    },
+    {
+      "source_id": "K08",
+      "speaker_id": "K08:S02",
+      "split": "validation",
+      "records": 69,
+      "duration_total_seconds": 673.094439,
+      "duration_p50_seconds": 9.3335,
+      "transcript_words_p50": 12.0,
+      "transcript_characters_p50": 81.0,
+      "pitch_records": 69,
+      "pitch_hz_p50": 225.019,
+      "pitch_coverage": 1.0
+    },
+    {
+      "source_id": "K08",
+      "speaker_id": "K08:S03",
+      "split": "train",
+      "records": 88,
+      "duration_total_seconds": 861.86256,
+      "duration_p50_seconds": 9.679469,
+      "transcript_words_p50": 18.0,
+      "transcript_characters_p50": 109.0,
+      "pitch_records": 88,
+      "pitch_hz_p50": 120.0565,
+      "pitch_coverage": 1.0
+    },
+    {
+      "source_id": "K08",
+      "speaker_id": "K08:S04",
+      "split": "train",
+      "records": 69,
+      "duration_total_seconds": 578.042499,
+      "duration_p50_seconds": 8.297812,
+      "transcript_words_p50": 19.0,
+      "transcript_characters_p50": 117.0,
+      "pitch_records": 69,
+      "pitch_hz_p50": 101.568,
+      "pitch_coverage": 1.0
+    },
+    {
+      "source_id": "K08",
+      "speaker_id": "K08:S05",
+      "split": "test",
+      "records": 66,
+      "duration_total_seconds": 613.602313,
+      "duration_p50_seconds": 9.55,
+      "transcript_words_p50": 21.5,
+      "transcript_characters_p50": 135.0,
+      "pitch_records": 64,
+      "pitch_hz_p50": 132.112,
+      "pitch_coverage": 0.9696969696969697
+    },
+    {
+      "source_id": "K08",
+      "speaker_id": "K08:S06",
+      "split": "test",
+      "records": 62,
+      "duration_total_seconds": 587.277936,
+      "duration_p50_seconds": 9.908125,
+      "transcript_words_p50": 19.0,
+      "transcript_characters_p50": 135.5,
+      "pitch_records": 62,
+      "pitch_hz_p50": 210.4105,
+      "pitch_coverage": 1.0
+    },
+    {
+      "source_id": "K08",
+      "speaker_id": "K08:S07",
+      "split": "train",
+      "records": 63,
+      "duration_total_seconds": 705.0795,
+      "duration_p50_seconds": 10.735812,
+      "transcript_words_p50": 19.0,
+      "transcript_characters_p50": 110.0,
+      "pitch_records": 61,
+      "pitch_hz_p50": 216.149,
+      "pitch_coverage": 0.9682539682539683
+    },
+    {
+      "source_id": "K08",
+      "speaker_id": "K08:S08",
+      "split": "train",
+      "records": 103,
+      "duration_total_seconds": 729.962311,
+      "duration_p50_seconds": 6.93375,
+      "transcript_words_p50": 15.0,
+      "transcript_characters_p50": 100.0,
+      "pitch_records": 103,
+      "pitch_hz_p50": 122.12,
+      "pitch_coverage": 1.0
+    },
+    {
+      "source_id": "K08",
+      "speaker_id": "K08:S09",
+      "split": "validation",
+      "records": 61,
+      "duration_total_seconds": 528.188123,
+      "duration_p50_seconds": 8.277875,
+      "transcript_words_p50": 16.0,
+      "transcript_characters_p50": 104.0,
+      "pitch_records": 61,
+      "pitch_hz_p50": 217.764,
+      "pitch_coverage": 1.0
+    },
+    {
+      "source_id": "K08",
+      "speaker_id": "K08:S10",
+      "split": "train",
+      "records": 106,
+      "duration_total_seconds": 1070.960625,
+      "duration_p50_seconds": 10.212813,
+      "transcript_words_p50": 15.5,
+      "transcript_characters_p50": 89.5,
+      "pitch_records": 105,
+      "pitch_hz_p50": 152.628,
+      "pitch_coverage": 0.9905660377358491
+    }
+  ],
+  "exclusions": {
+    "excluded_annotation_rows": 0,
+    "excluded_annotation_details": [],
+    "missing_file_value_rows": 0,
+    "metadata_without_annotation": 0,
+    "audio_without_merged_record": 0,
+    "duplicate_annotation_keys": [],
+    "duplicate_metadata_keys": [],
+    "duplicate_audio_keys": [],
+    "canonical_records_missing_required_fields": [],
+    "unmapped_source_failures": [],
+    "repaired_annotation_references": [
+      {
+        "source_id": "K04",
+        "source_file": "dataset_K04/annotation/annotation_S03.csv",
+        "row_number": 71,
+        "annotation_filename": "S03_T06_074.WAV",
+        "resolved_filename": "S03_T07_074.WAV",
+        "method": "unique speaker + utterance number match; annotation and metadata speaker labels agree"
+      },
+      {
+        "source_id": "K04",
+        "source_file": "dataset_K04/annotation/annotation_S03.csv",
+        "row_number": 72,
+        "annotation_filename": "S03_T06_075.WAV",
+        "resolved_filename": "S03_T07_075.WAV",
+        "method": "unique speaker + utterance number match; annotation and metadata speaker labels agree"
+      },
+      {
+        "source_id": "K04",
+        "source_file": "dataset_K04/annotation/annotation_S03.csv",
+        "row_number": 73,
+        "annotation_filename": "S03_T06_076.WAV",
+        "resolved_filename": "S03_T07_076.WAV",
+        "method": "unique speaker + utterance number match; annotation and metadata speaker labels agree"
+      },
+      {
+        "source_id": "K04",
+        "source_file": "dataset_K04/annotation/annotation_S03.csv",
+        "row_number": 74,
+        "annotation_filename": "S03_T06_077.WAV",
+        "resolved_filename": "S03_T07_077.WAV",
+        "method": "unique speaker + utterance number match; annotation and metadata speaker labels agree"
+      },
+      {
+        "source_id": "K04",
+        "source_file": "dataset_K04/annotation/annotation_S03.csv",
+        "row_number": 75,
+        "annotation_filename": "S03_T06_078.WAV",
+        "resolved_filename": "S03_T07_078.WAV",
+        "method": "unique speaker + utterance number match; annotation and metadata speaker labels agree"
+      },
+      {
+        "source_id": "K04",
+        "source_file": "dataset_K04/annotation/annotation_S03.csv",
+        "row_number": 76,
+        "annotation_filename": "S03_T06_079.WAV",
+        "resolved_filename": "S03_T07_079.WAV",
+        "method": "unique speaker + utterance number match; annotation and metadata speaker labels agree"
+      },
+      {
+        "source_id": "K04",
+        "source_file": "dataset_K04/annotation/annotation_S03.csv",
+        "row_number": 77,
+        "annotation_filename": "S03_T06_080.WAV",
+        "resolved_filename": "S03_T07_080.WAV",
+        "method": "unique speaker + utterance number match; annotation and metadata speaker labels agree"
+      },
+      {
+        "source_id": "K04",
+        "source_file": "dataset_K04/annotation/annotation_S03.csv",
+        "row_number": 78,
+        "annotation_filename": "S03_T06_081.WAV",
+        "resolved_filename": "S03_T07_081.WAV",
+        "method": "unique speaker + utterance number match; annotation and metadata speaker labels agree"
+      },
+      {
+        "source_id": "K04",
+        "source_file": "dataset_K04/annotation/annotation_S03.csv",
+        "row_number": 79,
+        "annotation_filename": "S03_T06_082.WAV",
+        "resolved_filename": "S03_T07_082.WAV",
+        "method": "unique speaker + utterance number match; annotation and metadata speaker labels agree"
+      },
+      {
+        "source_id": "K04",
+        "source_file": "dataset_K04/annotation/annotation_S03.csv",
+        "row_number": 80,
+        "annotation_filename": "S03_T06_083.WAV",
+        "resolved_filename": "S03_T07_083.WAV",
+        "method": "unique speaker + utterance number match; annotation and metadata speaker labels agree"
+      },
+      {
+        "source_id": "K04",
+        "source_file": "dataset_K04/annotation/annotation_S03.csv",
+        "row_number": 81,
+        "annotation_filename": "S03_T06_084.WAV",
+        "resolved_filename": "S03_T07_084.WAV",
+        "method": "unique speaker + utterance number match; annotation and metadata speaker labels agree"
+      },
+      {
+        "source_id": "K04",
+        "source_file": "dataset_K04/annotation/annotation_S03.csv",
+        "row_number": 82,
+        "annotation_filename": "S03_T06_085.WAV",
+        "resolved_filename": "S03_T07_085.WAV",
+        "method": "unique speaker + utterance number match; annotation and metadata speaker labels agree"
+      },
+      {
+        "source_id": "K04",
+        "source_file": "dataset_K04/annotation/annotation_S03.csv",
+        "row_number": 83,
+        "annotation_filename": "S03_T06_086.WAV",
+        "resolved_filename": "S03_T07_086.WAV",
+        "method": "unique speaker + utterance number match; annotation and metadata speaker labels agree"
+      },
+      {
+        "source_id": "K04",
+        "source_file": "dataset_K04/annotation/annotation_S03.csv",
+        "row_number": 84,
+        "annotation_filename": "S03_T06_087.WAV",
+        "resolved_filename": "S03_T07_087.WAV",
+        "method": "unique speaker + utterance number match; annotation and metadata speaker labels agree"
+      }
+    ],
+    "split_audio_feature_errors": [],
+    "counts_by_reason": {
+      "unmapped_annotation_rows": 0,
+      "missing_file_column_or_value": 0,
+      "metadata_without_annotation": 0,
+      "audio_without_merged_record": 0,
+      "duplicate_annotation_keys": 0,
+      "duplicate_metadata_keys": 0,
+      "duplicate_audio_keys": 0,
+      "canonical_records_missing_required_fields": 0,
+      "unmapped_source_failures": 0,
+      "split_audio_feature_errors": 0
+    }
+  },
+  "split_config": {
+    "seed": 42,
+    "ratios": {
+      "train": 0.7,
+      "validation": 0.15,
+      "test": 0.15
+    },
+    "python_version": "3.13.11",
+    "numpy_version": "2.4.3",
+    "input_manifest_sha256": "df6a9344edf778880d18a7369d85d8ebd90a3f396bca8ac2dc733c51861ad461",
+    "speaker_independent": true,
+    "exact_audio_hash": "SHA-256 of complete WAV file bytes",
+    "pitch_estimator": "three evenly spaced 40 ms autocorrelation frames per utterance after integer-ratio downsampling to 8 kHz",
+    "pitch_range_hz": [
+      60.0,
+      400.0
+    ],
+    "pitch_voicing_threshold": 0.3,
+    "duration_source": "WAV frame count / sample rate",
+    "balancing_features": [
+      "record count",
+      "source representation",
+      "audio duration",
+      "pitch histogram",
+      "duration quantile histogram"
+    ],
+    "assignment_optimizer": {
+      "random_restarts": 20,
+      "local_move_iterations": 3000,
+      "objective_cost": 10.03354626
+    }
+  },
+  "split_integrity": {
+    "speaker_overlap_checks": {
+      "train__validation": [],
+      "train__test": [],
+      "validation__test": []
+    },
+    "audio_hash_overlap_checks": {
+      "train__validation": [],
+      "train__test": [],
+      "validation__test": []
+    },
+    "exact_duplicate_audio_groups": 0
+  },
+  "input_paths": {
+    "canonical_manifest": "data/processed/canonical_manifest.csv",
+    "split_manifest": "data/splits/manifest.csv",
+    "merge_report": "data/processed/merge_report.json",
+    "split_report": "data/splits/split_report.json"
+  }
+}
