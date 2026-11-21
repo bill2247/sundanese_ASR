@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "canonical_columns": [
+    "record_id",
+    "source_id",
+    "speaker_id",
+    "speaker_local_id",
+    "audio_path",
+    "audio_filename",
+    "annotation_audio_reference",
+    "transcript",
+    "language_dialect",
+    "topic",
+    "topic_code",
+    "events",
+    "duration_seconds",
+    "gender",
+    "age",
+    "region",
+    "native_status",
+    "environment",
+    "quality",
+    "quality_note",
+    "device",
+    "recording_date",
+    "channel",
+    "bit_depth",
+    "sample_rate",
+    "segment_start",
+    "segment_end",
+    "reviewed_by",
+    "metadata_speaker_raw",
+    "annotation_file",
+    "annotation_row",
+    "metadata_file",
+    "metadata_row"
+  ],
+  "source_order": [
+    "K04",
+    "K08"
+  ],
+  "sources": [
+    {
+      "source_id": "K04",
+      "dataset_root": "dataset_K04",
+      "annotation_files": [
+        "dataset_K04/annotation/annotation_S01.csv",
+        "dataset_K04/annotation/annotation_S02.csv",
+        "dataset_K04/annotation/annotation_S03.csv",
+        "dataset_K04/annotation/annotation_S04.csv",
+        "dataset_K04/annotation/annotation_S05.csv",
+        "dataset_K04/annotation/annotation_S06.csv",
+        "dataset_K04/annotation/annotation_S07.csv",
+        "dataset_K04/annotation/annotation_S08.csv",
+        "dataset_K04/annotation/annotation_S09.csv",
+        "dataset_K04/annotation/annotation_S10.csv",
+        "dataset_K04/annotation/annotation_S11.csv"
+      ],
+      "metadata_files": [
+        "dataset_K04/metadata/metadata_S01.csv",
+        "dataset_K04/metadata/metadata_S02.csv",
+        "dataset_K04/metadata/metadata_S03.csv",
+        "dataset_K04/metadata/metadata_S04.csv",
+        "dataset_K04/metadata/metadata_S05.csv",
+        "dataset_K04/metadata/metadata_S06.csv",
+        "dataset_K04/metadata/metadata_S07.csv",
+        "dataset_K04/metadata/metadata_S08.csv",
+        "dataset_K04/metadata/metadata_S09.csv",
+        "dataset_K04/metadata/metadata_S10.csv",
+        "dataset_K04/metadata/metadata_S11.csv"
+      ],
+      "annotation_rows": 1456,
+      "metadata_rows": 1456,
+      "audio_files": 1456,
+      "merged_rows": 1456,
+      "unmapped_annotation_rows": [],
+      "repaired_annotation_references": [
+        {
+          "source_file": "dataset_K04/annotation/annotation_S03.csv",
+          "row_number": 71,
+          "annotation_filename": "S03_T06_074.WAV",
+          "resolved_filename": "S03_T07_074.WAV",
+          "method": "unique speaker + utterance number match; annotation and metadata speaker labels agree"
+        },
+        {
+          "source_file": "dataset_K04/annotation/annotation_S03.csv",
+          "row_number": 72,
+          "annotation_filename": "S03_T06_075.WAV",
+          "resolved_filename": "S03_T07_075.WAV",
+          "method": "unique speaker + utterance number match; annotation and metadata speaker labels agree"
+        },
+        {
+          "source_file": "dataset_K04/annotation/annotation_S03.csv",
+          "row_number": 73,
+          "annotation_filename": "S03_T06_076.WAV",
+          "resolved_filename": "S03_T07_076.WAV",
+          "method": "unique speaker + utterance number match; annotation and metadata speaker labels agree"
+        },
+        {
+          "source_file": "dataset_K04/annotation/annotation_S03.csv",
+          "row_number": 74,
+          "annotation_filename": "S03_T06_077.WAV",
+          "resolved_filename": "S03_T07_077.WAV",
+          "method": "unique speaker + utterance number match; annotation and metadata speaker labels agree"
+        },
+        {
+          "source_file": "dataset_K04/annotation/annotation_S03.csv",
+          "row_number": 75,
+          "annotation_filename": "S03_T06_078.WAV",
+          "resolved_filename": "S03_T07_078.WAV",
+          "method": "unique speaker + utterance number match; annotation and metadata speaker labels agree"
+        },
+        {
+          "source_file": "dataset_K04/annotation/annotation_S03.csv",
+          "row_number": 76,
+          "annotation_filename": "S03_T06_079.WAV",
+          "resolved_filename": "S03_T07_079.WAV",
+          "method": "unique speaker + utterance number match; annotation and metadata speaker labels agree"
+        },
+        {
+          "source_file": "dataset_K04/annotation/annotation_S03.csv",
+          "row_number": 77,
+          "annotation_filename": "S03_T06_080.WAV",
+          "resolved_filename": "S03_T07_080.WAV",
+          "method": "unique speaker + utterance number match; annotation and metadata speaker labels agree"
+        },
+        {
+          "source_file": "dataset_K04/annotation/annotation_S03.csv",
+          "row_number": 78,
+          "annotation_filename": "S03_T06_081.WAV",
+          "resolved_filename": "S03_T07_081.WAV",
+          "method": "unique speaker + utterance number match; annotation and metadata speaker labels agree"
+        },
+        {
+          "source_file": "dataset_K04/annotation/annotation_S03.csv",
+          "row_number": 79,
+          "annotation_filename": "S03_T06_082.WAV",
+          "resolved_filename": "S03_T07_082.WAV",
+          "method": "unique speaker + utterance number match; annotation and metadata speaker labels agree"
+        },
+        {
+          "source_file": "dataset_K04/annotation/annotation_S03.csv",
+          "row_number": 80,
+          "annotation_filename": "S03_T06_083.WAV",
+          "resolved_filename": "S03_T07_083.WAV",
+          "method": "unique speaker + utterance number match; annotation and metadata speaker labels agree"
+        },
+        {
+          "source_file": "dataset_K04/annotation/annotation_S03.csv",
+          "row_number": 81,
+          "annotation_filename": "S03_T06_084.WAV",
+          "resolved_filename": "S03_T07_084.WAV",
+          "method": "unique speaker + utterance number match; annotation and metadata speaker labels agree"
+        },
+        {
+          "source_file": "dataset_K04/annotation/annotation_S03.csv",
+          "row_number": 82,
+          "annotation_filename": "S03_T06_085.WAV",
+          "resolved_filename": "S03_T07_085.WAV",
+          "method": "unique speaker + utterance number match; annotation and metadata speaker labels agree"
+        },
+        {
+          "source_file": "dataset_K04/annotation/annotation_S03.csv",
+          "row_number": 83,
+          "annotation_filename": "S03_T06_086.WAV",
+          "resolved_filename": "S03_T07_086.WAV",
+          "method": "unique speaker + utterance number match; annotation and metadata speaker labels agree"
+        },
+        {
+          "source_file": "dataset_K04/annotation/annotation_S03.csv",
+          "row_number": 84,
+          "annotation_filename": "S03_T06_087.WAV",
+          "resolved_filename": "S03_T07_087.WAV",
+          "method": "unique speaker + utterance number match; annotation and metadata speaker labels agree"
+        }
+      ],
+      "metadata_without_annotation": [],
+      "audio_without_merged_record": [],
+      "duplicate_annotation_keys": [],
+      "duplicate_metadata_keys": [],
+      "duplicate_audio_keys": [],
+      "missing_file_column_or_value": [],
+      "speaker_label_discrepancies": [],
+      "unmapped_source": []
+    },
+    {
+      "source_id": "K08",
+      "dataset_root": "dataset_K08",
+      "annotation_files": [
+        "dataset_K08/annotation/annotation.csv"
+      ],
+      "metadata_files": [
+        "dataset_K08/metadata/metadata.csv"
+      ],
+      "annotation_rows": 750,
+      "metadata_rows": 750,
+      "audio_files": 750,
+      "merged_rows": 750,
+      "unmapped_annotation_rows": [],
+      "repaired_annotation_references": [],
+      "metadata_without_annotation": [],
+      "audio_without_merged_record": [],
+      "duplicate_annotation_keys": [],
+      "duplicate_metadata_keys": [],
+      "duplicate_audio_keys": [],
+      "missing_file_column_or_value": [],
+      "speaker_label_discrepancies": [],
+      "unmapped_source": []
+    }
+  ],
+  "merged_rows": 2206,
+  "duplicate_record_ids": [],
+  "records_missing_required_fields": [],
+  "summary": {
+    "input_annotation_rows": 2206,
+    "input_metadata_rows": 2206,
+    "input_audio_files": 2206,
+    "merged_rows": 2206,
+    "unmapped_annotation_rows": 0,
+    "repaired_annotation_references": 14,
+    "metadata_without_annotation": 0,
+    "audio_without_merged_record": 0,
+    "duplicate_source_keys": 0,
+    "duplicate_record_ids": 0,
+    "records_missing_required_fields": 0,
+    "speaker_label_discrepancies": 0,
+    "unmapped_sources": []
+  }
+}

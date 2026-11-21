@@ -17,9 +17,11 @@ Catat sumber, struktur folder, format metadata/transkrip, identitas speaker, for
 
 ## PBI-DI-02 — Gabungkan metadata ke skema kanonis
 
-**Prioritas:** P0 · **Target pipeline:** 21/11/2026 · **Berkas:** `src/data/merge_datasets.py`, `src/data/normalize_metadata.py`
+**Prioritas:** P0 · **Target pipeline:** 21/11/2026 · **Status:** Selesai · **Berkas:** `src/data/merge_datasets.py`, `src/data/normalize_metadata.py`
 
-Satukan metadata dataset Sundanese yang tersedia (K04, K08 setelah tersedia, serta data tambahan yang disepakati) ke tabel kanonis yang menghubungkan path audio, transkrip mentah, speaker, dan asal data.
+**Implementasi:** menghasilkan `data/processed/canonical_manifest.csv` dan `data/processed/merge_report.json`. Jalankan ulang setelah dataset berubah dengan `python -m src.data.merge_datasets`.
+
+Satukan metadata dataset Sundanese yang tersedia (K04, K08, serta data tambahan yang disepakati) ke tabel kanonis yang menghubungkan path audio, transkrip mentah, speaker, dan asal data.
 
 **Kriteria penerimaan**
 - Setiap baris memiliki path audio, transkrip, speaker ID, dan source ID yang terlacak.
@@ -46,6 +48,7 @@ Validasi keberadaan dan keterbacaan audio, kecocokan pasangan transkrip-audio, m
 Buat split reproducible dengan speaker testing tidak muncul pada training, serta dokumentasikan strategi dan keterbatasan ukuran korpus.
 
 **Kriteria penerimaan**
+- pastikan pembagian dataset berdasarkan distribusi pitch dan distribusi panjang audio
 - Seed dan konfigurasi split tersimpan dan menghasilkan split yang sama saat diulang.
 - Tidak ada speaker atau duplikat audio yang melintasi split.
 - Jumlah record, speaker, dan distribusi sumber per split dilaporkan; keterbatasan distribusi ditandai.
