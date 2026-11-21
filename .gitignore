@@ -2,3 +2,7 @@ dataset_K04
 dataset_K08
 __pycache__/
 *.py[cod]
+
+dataset.zip
+__pycache__/
+*.pyc
