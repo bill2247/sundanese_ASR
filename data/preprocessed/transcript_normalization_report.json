@@ -1,0 +1,155 @@
+{
+  "stage": "transcript",
+  "input_manifest": "data/splits/manifest.csv",
+  "input_manifest_sha256": "1f3142bee72c2579bda370dc59672679492c89824799a134cb3821acdf98b2fc",
+  "curation_file": "data/curation/excluded_records.csv",
+  "curation_file_sha256": "4bed44d1efd9cf914ac567b78dfc37c683c3b6dce81f468e370ee9d86d87217a",
+  "limit": null,
+  "config": {
+    "preset": "default",
+    "exclude_on_warnings": [
+      "empty_transcript",
+      "contains_digits",
+      "unexpected_characters"
+    ],
+    "normalization": {
+      "unicode_form": "NFC",
+      "tag_policy": "unwrap",
+      "non_speech_tags": [
+        "noise",
+        "unclear",
+        "overlap",
+        "s"
+      ],
+      "lowercase": true,
+      "remove_punctuation": true,
+      "hyphen": "space",
+      "apostrophe": "remove",
+      "fold_accents": false,
+      "remove_fillers": false,
+      "filler_words": [
+        "e",
+        "ee",
+        "eee",
+        "em",
+        "emm",
+        "hm",
+        "hmm",
+        "mm",
+        "uh",
+        "um"
+      ]
+    }
+  },
+  "counts": {
+    "input_records": 2206,
+    "ok": 2185,
+    "excluded": 21,
+    "changed_by_normalization": 1615
+  },
+  "warnings": {
+    "contains_digits": 15
+  },
+  "excluded_by_reason": {
+    "contains_digits": 15,
+    "wrong_transcript": 6
+  },
+  "excluded_by_split": {
+    "train": 16,
+    "validation": 5
+  },
+  "characters_by_split": {
+    "test": {
+      " ": 3334,
+      "a": 4060,
+      "b": 617,
+      "c": 118,
+      "d": 670,
+      "e": 1011,
+      "f": 10,
+      "g": 1051,
+      "h": 576,
+      "i": 1314,
+      "j": 309,
+      "k": 878,
+      "l": 563,
+      "m": 510,
+      "n": 2187,
+      "o": 445,
+      "p": 472,
+      "r": 783,
+      "s": 864,
+      "t": 743,
+      "u": 1477,
+      "v": 3,
+      "w": 194,
+      "y": 243,
+      "é": 388
+    },
+    "train": {
+      " ": 14009,
+      "a": 15776,
+      "b": 2330,
+      "c": 395,
+      "d": 2416,
+      "e": 4599,
+      "f": 125,
+      "g": 3824,
+      "h": 2425,
+      "i": 5894,
+      "j": 997,
+      "k": 3505,
+      "l": 2217,
+      "m": 2399,
+      "n": 8392,
+      "o": 1919,
+      "p": 2002,
+      "q": 3,
+      "r": 3216,
+      "s": 3852,
+      "t": 3510,
+      "u": 5272,
+      "v": 28,
+      "w": 550,
+      "x": 5,
+      "y": 1108,
+      "z": 4,
+      "é": 1391
+    },
+    "validation": {
+      " ": 3536,
+      "a": 3767,
+      "b": 578,
+      "c": 102,
+      "d": 586,
+      "e": 1302,
+      "f": 22,
+      "g": 990,
+      "h": 492,
+      "i": 1549,
+      "j": 299,
+      "k": 904,
+      "l": 540,
+      "m": 505,
+      "n": 2129,
+      "o": 446,
+      "p": 472,
+      "r": 873,
+      "s": 984,
+      "t": 929,
+      "u": 1456,
+      "v": 5,
+      "w": 136,
+      "y": 309,
+      "z": 2,
+      "é": 273
+    }
+  },
+  "characters_missing_from_train": {
+    "test": [],
+    "validation": []
+  },
+  "environment": {
+    "python": "3.14.0"
+  }
+}

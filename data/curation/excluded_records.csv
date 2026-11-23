@@ -1,0 +1,7 @@
+record_id,reason,note
+K04:S11:S11_T01_0006.wav,wrong_transcript,"English text (""My name is Abdi Linggina from Bandung."") for audio with normal speech level; looks like an automatic translation, not a Sundanese transcription"
+K04:S11:S11_T01_0008.wav,wrong_transcript,"English text (""Now, I'm going to find out what's going on in the chat..."") typical of ASR hallucination; audio has normal speech level"
+K04:S11:S11_T01_0010.wav,wrong_transcript,"English text (""Thank you so much for watching and see you in the next video."") typical of ASR hallucination; audio has normal speech level"
+K04:S11:S11_T01_0014.wav,wrong_transcript,"English text (""We'll see you in the next video."") typical of ASR hallucination; audio has normal speech level"
+K04:S11:S11_T01_0017.wav,wrong_transcript,"English text (""See you next time."") typical of ASR hallucination; audio has normal speech level"
+K04:S11:S11_T01_0019.wav,wrong_transcript,"English text (""I would like to thank you for the support of the campus."") for audio with normal speech level; looks like an automatic translation"

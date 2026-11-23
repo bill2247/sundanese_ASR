@@ -1,0 +1,31 @@
+{
+  "input_records": 2206,
+  "final_records": 2164,
+  "excluded_records": 42,
+  "audio_written": true,
+  "by_split": {
+    "test": {
+      "input": 311,
+      "final": 311,
+      "final_speakers": 3,
+      "final_duration_seconds": 1793.523
+    },
+    "train": {
+      "input": 1536,
+      "final": 1499,
+      "final_speakers": 14,
+      "final_duration_seconds": 8554.609
+    },
+    "validation": {
+      "input": 359,
+      "final": 354,
+      "final_speakers": 4,
+      "final_duration_seconds": 2207.624
+    }
+  },
+  "exclusions_by_stage_reason": {
+    "audio:excluded_quality": 21,
+    "transcript:contains_digits": 15,
+    "transcript:wrong_transcript": 6
+  }
+}
