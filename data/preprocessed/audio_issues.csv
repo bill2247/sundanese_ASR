@@ -1,0 +1,42 @@
+record_id,audio_path,status,issues,error_reason,error_message
+K04:S03:S03_T02_020.WAV,dataset_K04/audio/S03/S03_T02_020.WAV,ok,long_trailing_silence,,
+K04:S03:S03_T03_037.WAV,dataset_K04/audio/S03/S03_T03_037.WAV,ok,long_trailing_silence,,
+K04:S04:S04_T02_023.WAV,dataset_K04/audio/S04/S04_T02_023.WAV,ok,long_trailing_silence,,
+K04:S04:S04_T04_042.WAV,dataset_K04/audio/S04/S04_T04_042.WAV,ok,long_trailing_silence,,
+K04:S04:S04_T05_049.WAV,dataset_K04/audio/S04/S04_T05_049.WAV,ok,long_trailing_silence,,
+K04:S04:S04_T05_070.WAV,dataset_K04/audio/S04/S04_T05_070.WAV,ok,long_trailing_silence,,
+K04:S05:S05_T01_017.WAV,dataset_K04/audio/S05/S05_T01_017.WAV,ok,long_trailing_silence,,
+K04:S05:S05_T02_024.WAV,dataset_K04/audio/S05/S05_T02_024.WAV,ok,long_trailing_silence,,
+K04:S05:S05_T02_025.WAV,dataset_K04/audio/S05/S05_T02_025.WAV,ok,long_leading_silence,,
+K04:S05:S05_T02_028.WAV,dataset_K04/audio/S05/S05_T02_028.WAV,ok,long_leading_silence,,
+K04:S06:S06_T01_016.wav,dataset_K04/audio/S06/S06_T01_016.wav,ok,gain_limited,,
+K04:S06:S06_T04_010.wav,dataset_K04/audio/S06/S06_T04_010.wav,ok,gain_limited,,
+K04:S07:S07_T03_016.wav,dataset_K04/audio/S07/S07_T03_016.wav,ok,long_trailing_silence,,
+K04:S09:S09_T01_031.wav,dataset_K04/audio/S09/S09_T01_031.wav,ok,too_short,,
+K04:S09:S09_T04_028.wav,dataset_K04/audio/S09/S09_T04_028.wav,ok,clipping,,
+K04:S11:S11_T01_0007.wav,dataset_K04/audio/S11/S11_T01_0007.wav,ok,long_trailing_silence,,
+K04:S11:S11_T02_0020.wav,dataset_K04/audio/S11/S11_T02_0020.wav,excluded,,excluded_quality,metadata quality = Reject
+K04:S11:S11_T02_0021.wav,dataset_K04/audio/S11/S11_T02_0021.wav,excluded,,excluded_quality,metadata quality = Reject
+K04:S11:S11_T02_0022.wav,dataset_K04/audio/S11/S11_T02_0022.wav,excluded,,excluded_quality,metadata quality = Reject
+K04:S11:S11_T02_0023.wav,dataset_K04/audio/S11/S11_T02_0023.wav,excluded,,excluded_quality,metadata quality = Reject
+K04:S11:S11_T02_0024.wav,dataset_K04/audio/S11/S11_T02_0024.wav,excluded,,excluded_quality,metadata quality = Reject
+K04:S11:S11_T02_0025.wav,dataset_K04/audio/S11/S11_T02_0025.wav,excluded,,excluded_quality,metadata quality = Reject
+K04:S11:S11_T02_0026.wav,dataset_K04/audio/S11/S11_T02_0026.wav,excluded,,excluded_quality,metadata quality = Reject
+K04:S11:S11_T02_0027.wav,dataset_K04/audio/S11/S11_T02_0027.wav,excluded,,excluded_quality,metadata quality = Reject
+K04:S11:S11_T02_0028.wav,dataset_K04/audio/S11/S11_T02_0028.wav,excluded,,excluded_quality,metadata quality = Reject
+K04:S11:S11_T02_0029.wav,dataset_K04/audio/S11/S11_T02_0029.wav,excluded,,excluded_quality,metadata quality = Reject
+K04:S11:S11_T02_0030.wav,dataset_K04/audio/S11/S11_T02_0030.wav,excluded,,excluded_quality,metadata quality = Reject
+K04:S11:S11_T02_0031.wav,dataset_K04/audio/S11/S11_T02_0031.wav,excluded,,excluded_quality,metadata quality = Reject
+K04:S11:S11_T02_0032.wav,dataset_K04/audio/S11/S11_T02_0032.wav,excluded,,excluded_quality,metadata quality = Reject
+K04:S11:S11_T02_0033.wav,dataset_K04/audio/S11/S11_T02_0033.wav,excluded,,excluded_quality,metadata quality = Reject
+K04:S11:S11_T02_0034.wav,dataset_K04/audio/S11/S11_T02_0034.wav,excluded,,excluded_quality,metadata quality = Reject
+K04:S11:S11_T02_0035.wav,dataset_K04/audio/S11/S11_T02_0035.wav,excluded,,excluded_quality,metadata quality = Reject
+K04:S11:S11_T02_0036.wav,dataset_K04/audio/S11/S11_T02_0036.wav,excluded,,excluded_quality,metadata quality = Reject
+K04:S11:S11_T02_0037.wav,dataset_K04/audio/S11/S11_T02_0037.wav,excluded,,excluded_quality,metadata quality = Reject
+K04:S11:S11_T02_0038.wav,dataset_K04/audio/S11/S11_T02_0038.wav,excluded,,excluded_quality,metadata quality = Reject
+K04:S11:S11_T02_0039.wav,dataset_K04/audio/S11/S11_T02_0039.wav,excluded,,excluded_quality,metadata quality = Reject
+K04:S11:S11_T02_0040.wav,dataset_K04/audio/S11/S11_T02_0040.wav,excluded,,excluded_quality,metadata quality = Reject
+K04:S11:S11_T03_0045.wav,dataset_K04/audio/S11/S11_T03_0045.wav,ok,long_leading_silence,,
+K04:S11:S11_T03_0054.wav,dataset_K04/audio/S11/S11_T03_0054.wav,ok,long_trailing_silence,,
+K04:S11:S11_T04_0077.wav,dataset_K04/audio/S11/S11_T04_0077.wav,ok,long_leading_silence,,
+K04:S11:S11_T05_0092.wav,dataset_K04/audio/S11/S11_T05_0092.wav,ok,long_trailing_silence,,

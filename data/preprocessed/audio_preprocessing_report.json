@@ -1,0 +1,69 @@
+{
+  "stage": "audio",
+  "input_manifest": "data/splits/manifest.csv",
+  "input_manifest_sha256": "1f3142bee72c2579bda370dc59672679492c89824799a134cb3821acdf98b2fc",
+  "data_root": ".",
+  "limit": null,
+  "write_audio": true,
+  "config": {
+    "target_sample_rate": 16000,
+    "channel_policy": "mean",
+    "normalization": {
+      "remove_dc": true,
+      "method": "peak",
+      "target_peak_dbfs": -1.0,
+      "target_rms_dbfs": -23.0,
+      "max_gain_db": 30.0,
+      "trim_silence": false,
+      "trim_padding_seconds": 0.1,
+      "frame_seconds": 0.025,
+      "hop_seconds": 0.01,
+      "silence_top_db": 40.0,
+      "clip_threshold": 0.999,
+      "clip_fraction_warning": 0.001,
+      "near_silent_peak_dbfs": -40.0,
+      "min_duration_seconds": 0.5,
+      "max_edge_silence_seconds": 2.0,
+      "dc_offset_warning": 0.01
+    },
+    "exclude_quality": [
+      "Reject"
+    ]
+  },
+  "counts": {
+    "input_records": 2206,
+    "ok": 2185,
+    "failed": 0,
+    "excluded": 21,
+    "resampled": 245,
+    "records_with_issues": 20
+  },
+  "input_formats": {
+    "16000Hz/1ch/16bit": 1940,
+    "48000Hz/1ch/16bit": 245
+  },
+  "path_resolution": {
+    "exact": 2023,
+    "filename_search": 162
+  },
+  "excluded_by_quality": {
+    "Reject": 21
+  },
+  "excluded_by_split": {
+    "train": 21
+  },
+  "error_reasons": {},
+  "quality_issues": {
+    "clipping": 1,
+    "gain_limited": 2,
+    "long_leading_silence": 4,
+    "long_trailing_silence": 12,
+    "too_short": 1
+  },
+  "output_total_duration_seconds": 12702.441,
+  "environment": {
+    "python": "3.14.0",
+    "numpy": "2.4.3",
+    "scipy": "1.17.1"
+  }
+}
