@@ -10,6 +10,9 @@ Stages (run all with ``python -m src.preprocessing.preprocess_pipeline``):
    normalization raises a blocking warning (e.g. digits).
 3. **combine**: join both by ``record_id``. A record is usable only when both
    stages are ``ok``.
+4. **tokenizer**: rebuild the CTC character vocabulary from the *train*
+   rows of the combined manifest (``src.tokenizer.build_vocabulary``) into
+   ``--tokenizer-dir`` (default ``data/tokenizer``).
 """
 
 from __future__ import annotations
@@ -31,6 +34,7 @@ import scipy
 from .audio_loader import AudioData, AudioLoadError, load_audio, read_manifest, save_wav_pcm16
 from .normalize_audio import NORMALIZATION_METHODS, AudioNormalizationConfig, analyze_signal, normalize_signal
 from .resample_audio import CHANNEL_POLICIES, TARGET_SAMPLE_RATE, resample, to_mono
+from ..tokenizer.build_vocabulary import build_vocabulary
 from ..tokenizer.normalize_transcript import PRESETS, get_preset, normalize_transcript_detailed
 
 
@@ -473,6 +477,10 @@ def main() -> None:
     text.add_argument("--curation-file", type=Path, default=DEFAULT_CURATION_FILE,
                       help="CSV of manually reviewed records to exclude (record_id,reason,note)")
     text.add_argument("--no-curation", action="store_true", help="ignore the curation file")
+
+    tok = parser.add_argument_group("tokenizer")
+    tok.add_argument("--tokenizer-dir", type=Path, default=Path("data/tokenizer"))
+    tok.add_argument("--skip-tokenizer", action="store_true", help="do not rebuild the vocabulary")
     args = parser.parse_args()
 
     exit_code = 0
@@ -507,6 +515,18 @@ def main() -> None:
     if (args.output_dir / "audio_manifest.csv").exists() and (args.output_dir / "transcript_manifest.csv").exists():
         summary = combine_stages(args.output_dir)
         print("[combined]", json.dumps(summary, indent=2))
+        if args.limit is not None:
+            print("[tokenizer] skipped: --limit gives a partial training split", file=sys.stderr)
+        elif not args.skip_tokenizer:
+            report = build_vocabulary(
+                args.output_dir / "preprocessed_manifest.csv", args.tokenizer_dir,
+                normalization_preset=args.transcript_preset,
+            )
+            print("[tokenizer]", json.dumps({
+                "vocab_size": report["vocab_size"],
+                "unknown_characters": {s: c["unknown_characters"] for s, c in report["coverage"].items()},
+                "ctc_length_violations": len(report["ctc_length_check"]["violations"]),
+            }, indent=2, ensure_ascii=False))
     else:
         print("[combined] skipped: run both stages to build preprocessed_manifest.csv", file=sys.stderr)
     sys.exit(exit_code)

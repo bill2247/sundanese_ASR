@@ -1,0 +1,65 @@
+{
+  "vocab_size": 29,
+  "special_tokens": {
+    "pad_and_ctc_blank": "[PAD]",
+    "unk": "[UNK]",
+    "word_delimiter": "|"
+  },
+  "train_utterances": 1499,
+  "train_character_counts": {
+    "a": 15722,
+    "b": 2323,
+    "c": 387,
+    "d": 2402,
+    "e": 4497,
+    "f": 110,
+    "g": 3812,
+    "h": 2391,
+    "i": 5854,
+    "j": 997,
+    "k": 3495,
+    "l": 2191,
+    "m": 2381,
+    "n": 8346,
+    "o": 1862,
+    "p": 1991,
+    "r": 3176,
+    "s": 3790,
+    "t": 3441,
+    "u": 5244,
+    "v": 23,
+    "w": 537,
+    "x": 2,
+    "y": 1088,
+    "z": 4,
+    "é": 1391
+  },
+  "dropped_by_min_count": {},
+  "coverage": {
+    "test": {
+      "utterances": 311,
+      "characters": 19486,
+      "unknown_characters": {},
+      "unknown_rate": 0.0,
+      "roundtrip_failures": 0
+    },
+    "train": {
+      "utterances": 1499,
+      "characters": 77457,
+      "unknown_characters": {},
+      "unknown_rate": 0.0,
+      "roundtrip_failures": 0
+    },
+    "validation": {
+      "utterances": 354,
+      "characters": 19650,
+      "unknown_characters": {},
+      "unknown_rate": 0.0,
+      "roundtrip_failures": 0
+    }
+  },
+  "ctc_length_check": {
+    "frame_rate_note": "wav2vec 2.0 conv encoder, 16 kHz input (~49.9 frames/s)",
+    "violations": []
+  }
+}
