@@ -6,3 +6,4 @@ __pycache__/
 dataset.zip
 __pycache__/
 *.pyc
+experiments/fine_tuning/runs/
