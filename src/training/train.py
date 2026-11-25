@@ -1,0 +1,174 @@
+import argparse
+from hashlib import file_digest
+from importlib.metadata import version
+import json
+import math
+from pathlib import Path
+
+import torch
+from torch.utils.data import DataLoader
+
+from ..models.load_pretrained import load_checkpoint, load_pretrained
+from ..models.model_config import BASE_MODEL, BASE_REVISION
+from ..models.wav2vec_ctc import freeze_features
+from ..preprocessing.audio_loader import AudioLoadError
+from ..tokenizer.tokenizer import CTCTokenizer
+from .batches import AudioSet, Collate, read_manifest
+from .callbacks import metric_key
+from .save_checkpoint import save_json, save_model, save_state
+from .trainer import train_epoch, validate
+
+
+def positive(value: str) -> int:
+    number = int(value)
+    if number < 1:
+        raise argparse.ArgumentTypeError("expected a positive integer")
+    return number
+
+
+def make_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description="Fine-tune wav2vec 2.0 with the Sundanese CTC tokenizer")
+    parser.add_argument("--manifest", type=Path, default=Path("data/preprocessed/preprocessed_manifest.csv"))
+    parser.add_argument("--tokenizer", type=Path, default=Path("data/tokenizer"))
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--model", default=BASE_MODEL)
+    parser.add_argument("--revision")
+    parser.add_argument("--epochs", type=positive, default=5)
+    parser.add_argument("--batch-size", type=positive, default=2)
+    parser.add_argument("--accumulation", type=positive, default=4)
+    parser.add_argument("--learning-rate", type=float, default=3e-5)
+    parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--encoder", choices=("frozen", "unfrozen"), default="frozen")
+    parser.add_argument("--device", choices=("auto", "cpu", "mps", "cuda"), default="auto")
+    parser.add_argument("--train-limit", type=positive)
+    parser.add_argument("--validation-limit", type=positive)
+    parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--no-state", action="store_true")
+    parser.add_argument("--test", action="store_true")
+    return parser
+
+
+def select_device(name: str) -> torch.device:
+    available = {"cuda": torch.cuda.is_available(), "mps": torch.backends.mps.is_available(), "cpu": True}
+    if name == "auto":
+        name = next(key for key, usable in available.items() if usable)
+    if not available[name]:
+        raise ValueError(f"Requested device is unavailable: {name}")
+    return torch.device(name)
+
+
+def make_loader(data, options, collate, seed=None):
+    generator = torch.Generator().manual_seed(seed) if seed is not None else None
+    return DataLoader(data, batch_size=options.batch_size, collate_fn=collate, shuffle=seed is not None,
+                      generator=generator)
+
+
+def run_settings(options, device, tokenizer, revision, counts):
+    fields = ("model", "batch_size", "accumulation", "learning_rate", "seed", "encoder",
+              "train_limit", "validation_limit", "no_state")
+    with options.manifest.open("rb") as stream:
+        digest = file_digest(stream, "sha256").hexdigest()
+    return {
+        **{field: getattr(options, field) for field in fields},
+        "revision": revision,
+        "device": str(device),
+        "manifest_sha256": digest,
+        "records": counts,
+        "tokenizer": {"vocab": tokenizer.vocab, "blank": tokenizer.blank_id,
+                      "normalization": tokenizer.normalization_preset},
+        "optimizer": "AdamW",
+        "gradient_checkpointing": True,
+        "gradient_clip": 1.0,
+        "versions": {library: version(library) for library in ("torch", "transformers", "numpy", "scipy")},
+    }
+
+
+def run_train(options) -> list[dict]:
+    if not math.isfinite(options.learning_rate) or options.learning_rate <= 0:
+        raise ValueError("Learning rate must be finite and positive")
+    if options.resume and options.no_state:
+        raise ValueError("--resume requires saved training state")
+    directory = options.output
+    state = directory / "last.pt"
+    if options.resume and not state.is_file():
+        raise FileNotFoundError(state)
+    if not options.resume and directory.exists() and any(directory.iterdir()):
+        raise ValueError(f"{directory}: choose an empty output directory or use --resume")
+
+    device = select_device(options.device)
+    splits = read_manifest(options.manifest)
+    train = AudioSet(splits["train"], options.train_limit, options.seed)
+    validation = AudioSet(splits["validation"], options.validation_limit, options.seed)
+    tokenizer = CTCTokenizer.load(options.tokenizer)
+    revision = options.revision or (BASE_REVISION if options.model == BASE_MODEL else None)
+    settings = run_settings(options, device, tokenizer, revision, {"train": len(train), "validation": len(validation)})
+    directory.mkdir(parents=True, exist_ok=True)
+    settings_file = directory / "run.json"
+    if options.resume and json.loads(settings_file.read_text()) != settings:
+        raise ValueError(f"{settings_file}: configuration changed since the saved run")
+
+    torch.manual_seed(options.seed)
+    model, features = load_pretrained(options.model, revision, tokenizer)
+    trainable = freeze_features(model, options.encoder == "frozen")
+    model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+    model.to(device)
+    optimizer = torch.optim.AdamW((p for p in model.parameters() if p.requires_grad), lr=options.learning_rate)
+    collate = Collate(features, tokenizer)
+    valid_batches = make_loader(validation, options, collate)
+    best = directory / "best"
+    best.mkdir(exist_ok=True)
+    history = []
+    if options.resume:
+        previous = torch.load(state, map_location="cpu", weights_only=True)
+        model.load_state_dict(previous["model"])
+        optimizer.load_state_dict(previous["optimizer"])
+        history = previous["history"]
+        del previous
+    else:
+        save_json(settings_file, settings)
+    best_key = min((metric_key(row) for row in history), default=(math.inf, math.inf, math.inf))
+    for epoch in range(len(history) + 1, options.epochs + 1):
+        torch.manual_seed(options.seed + epoch)
+        batches = make_loader(train, options, collate, options.seed + epoch)
+        train_loss = train_epoch(model, batches, optimizer, device, options.accumulation)
+        metrics = validate(model, valid_batches, device, tokenizer)
+        row = {"epoch": epoch, "train_loss": train_loss, **metrics, "feature_parameters": trainable}
+        if not all(math.isfinite(value) for value in row.values()):
+            raise ValueError(f"Non-finite metrics at epoch {epoch}: {row}")
+        history.append(row)
+        if metric_key(row) < best_key:
+            best_key = metric_key(row)
+            save_model(best, model, features, tokenizer)
+        if not options.no_state:
+            save_state(state, model, optimizer, history)
+        save_json(directory / "history.json", history)
+        print(json.dumps(row), flush=True)
+    return history
+
+
+def run_test(options) -> None:
+    device = select_device(options.device)
+    records = read_manifest(options.manifest)["test"]
+    model, features, tokenizer = load_checkpoint(options.output / "best")
+    model.to(device)
+    batches = make_loader(AudioSet(records, None, options.seed), options, Collate(features, tokenizer))
+    examples = []
+    metrics = validate(model, batches, device, tokenizer, examples)
+    save_json(options.output / "test.json", {**metrics, "records": len(records), "predictions": examples})
+    print(json.dumps(metrics), flush=True)
+
+
+def main() -> None:
+    parser = make_parser()
+    options = parser.parse_args()
+    try:
+        if options.test:
+            run_test(options)
+        else:
+            run_train(options)
+    except (AudioLoadError, ValueError, OSError) as error:
+        parser.exit(1, f"{error}\n")
+
+
+if __name__ == "__main__":
+    main()

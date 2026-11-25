@@ -1,0 +1,97 @@
+import csv
+from dataclasses import dataclass
+from pathlib import Path
+from random import Random
+
+import torch
+from torch import Tensor
+from torch.utils.data import Dataset
+from transformers import Wav2Vec2FeatureExtractor
+
+from ..models.model_config import SAMPLE_RATE
+from ..preprocessing.audio_loader import load_wav
+from ..tokenizer.build_vocabulary import ctc_min_frames
+from ..tokenizer.tokenizer import CTCTokenizer
+
+
+SPLITS = ("train", "validation", "test")
+FIELDS = ("record_id", "speaker_id", "split", "processed_audio_path", "sample_rate", "transcript_normalized")
+
+
+@dataclass(frozen=True)
+class Utterance:
+    record_id: str
+    path: Path
+    text: str
+
+
+@dataclass
+class Batch:
+    audio: Tensor
+    mask: Tensor
+    labels: Tensor
+    target_lengths: Tensor
+    minimum_frames: Tensor
+    records: list[Utterance]
+
+
+def read_manifest(path: Path) -> dict[str, list[Utterance]]:
+    splits: dict[str, list[Utterance]] = {split: [] for split in SPLITS}
+    speakers: dict[str, str] = {}
+    seen: set[str] = set()
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        reader = csv.DictReader(stream)
+        missing = set(FIELDS).difference(reader.fieldnames or ())
+        if missing:
+            raise ValueError(f"{path}: missing fields {', '.join(sorted(missing))}")
+        for number, row in enumerate(reader, start=2):
+            if any(not row[field] or not row[field].strip() for field in FIELDS):
+                raise ValueError(f"{path}:{number}: incomplete training record")
+            record_id, speaker, split = (row[field].strip() for field in FIELDS[:3])
+            if record_id in seen or split not in splits or row["sample_rate"].strip() != str(SAMPLE_RATE):
+                raise ValueError(f"{path}:{number}: invalid record ID, split, or sample rate")
+            if speakers.setdefault(speaker, split) != split:
+                raise ValueError(f"{path}:{number}: speaker {speaker} appears in multiple splits")
+            seen.add(record_id)
+            splits[split].append(Utterance(
+                record_id, path.parent / row["processed_audio_path"], row["transcript_normalized"].strip()
+            ))
+    return splits
+
+
+class AudioSet(Dataset):
+    def __init__(self, records: list[Utterance], limit: int | None, seed: int):
+        if not records:
+            raise ValueError("Selected split has no records")
+        self.records = Random(seed).sample(records, limit) if limit and limit < len(records) else records
+
+    def __len__(self) -> int:
+        return len(self.records)
+
+    def __getitem__(self, index: int):
+        record = self.records[index]
+        audio = load_wav(record.path, record.record_id)
+        if (audio.sample_rate, audio.num_channels, audio.bit_depth) != (SAMPLE_RATE, 1, 16):
+            raise ValueError(f"{record.path}: expected a 16 kHz mono PCM16 WAV")
+        return record, audio.waveform[0]
+
+
+class Collate:
+    def __init__(self, features: Wav2Vec2FeatureExtractor, tokenizer: CTCTokenizer):
+        self.features = features
+        self.tokenizer = tokenizer
+
+    def __call__(self, samples) -> Batch:
+        records, signals = zip(*samples)
+        labels = [self.tokenizer.encode(record.text) for record in records]
+        encoded = self.features(
+            list(signals), sampling_rate=SAMPLE_RATE, padding=True, return_attention_mask=True, return_tensors="pt"
+        )
+        return Batch(
+            audio=encoded.input_values,
+            mask=encoded.attention_mask,
+            labels=torch.tensor([label for row in labels for label in row], dtype=torch.long),
+            target_lengths=torch.tensor([len(row) for row in labels], dtype=torch.long),
+            minimum_frames=torch.tensor([ctc_min_frames(row) for row in labels], dtype=torch.long),
+            records=list(records),
+        )
