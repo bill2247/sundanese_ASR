@@ -1,0 +1,7 @@
+numpy==2.2.6
+scipy==1.15.3
+torch==2.7.1
+transformers==4.57.6
+huggingface-hub==0.36.2
+matplotlib==3.11.2
+gradio==5.50.0
