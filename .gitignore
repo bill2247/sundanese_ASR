@@ -7,3 +7,4 @@ dataset.zip
 __pycache__/
 *.pyc
 experiments/fine_tuning/runs/
+.DS_Store
