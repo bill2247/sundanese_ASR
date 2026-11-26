@@ -76,8 +76,8 @@ PRESETS: dict[str, TranscriptNormalizationConfig] = {
     "minimal": TranscriptNormalizationConfig(
         tag_policy="keep", lowercase=False, remove_punctuation=False, hyphen="keep", apostrophe="keep"
     ),
-    "default": TranscriptNormalizationConfig(),
-    "no_fillers": TranscriptNormalizationConfig(remove_fillers=True),
+    "default": TranscriptNormalizationConfig(fold_e_circumflex=True),
+    "no_fillers": TranscriptNormalizationConfig(fold_e_circumflex=True, remove_fillers=True),
     "fold_e_circumflex": TranscriptNormalizationConfig(fold_e_circumflex=True),
     "fold_accents": TranscriptNormalizationConfig(fold_accents=True),
     "aggressive": TranscriptNormalizationConfig(remove_fillers=True, fold_accents=True),
