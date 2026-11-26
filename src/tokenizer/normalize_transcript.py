@@ -11,6 +11,7 @@ FILLER_WORDS = ("e", "ee", "eee", "em", "emm", "hm", "hmm", "mm", "uh", "um")
 TAG_POLICIES = ("unwrap", "remove", "keep")
 HYPHEN_POLICIES = ("space", "remove", "keep")
 APOSTROPHE_POLICIES = ("remove", "keep")
+SUNDANESE_ACCENTED = "éê"
 
 _TAG_RE = re.compile(r"\[([^\[\]]*)\]")
 _HYPHENS = "-‐‑"  # hyphen-minus, hyphen, non-breaking hyphen
@@ -29,7 +30,8 @@ class TranscriptNormalizationConfig:
     remove_punctuation: bool = True
     hyphen: str = "space"
     apostrophe: str = "remove"
-    fold_accents: bool = False  # é -> e
+    fold_accents: bool = False  # é -> e, ê -> e
+    fold_e_circumflex: bool = False  # ê -> e only
     remove_fillers: bool = False
     filler_words: tuple[str, ...] = FILLER_WORDS
 
@@ -47,12 +49,20 @@ class TranscriptNormalizationConfig:
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
 
+    def kept_accented_characters(self) -> str:
+        # é = taling /ɛ/; ê = pepet /ə/ in orthographies that mark it (plain "e" otherwise)
+        if self.fold_accents:
+            return ""
+        if self.fold_e_circumflex:
+            return SUNDANESE_ACCENTED.replace("ê", "")
+        return SUNDANESE_ACCENTED
+
     def expected_characters(self) -> set[str]:
         chars = set("abcdefghijklmnopqrstuvwxyz ")
-        if not self.fold_accents:
-            chars.add("é")
+        accented = self.kept_accented_characters()
+        chars |= set(accented)
         if not self.lowercase:
-            chars |= set("ABCDEFGHIJKLMNOPQRSTUVWXYZÉ")
+            chars |= set("ABCDEFGHIJKLMNOPQRSTUVWXYZ") | set(accented.upper())
         if self.hyphen == "keep":
             chars.add("-")
         if self.apostrophe == "keep":
@@ -68,6 +78,7 @@ PRESETS: dict[str, TranscriptNormalizationConfig] = {
     ),
     "default": TranscriptNormalizationConfig(),
     "no_fillers": TranscriptNormalizationConfig(remove_fillers=True),
+    "fold_e_circumflex": TranscriptNormalizationConfig(fold_e_circumflex=True),
     "fold_accents": TranscriptNormalizationConfig(fold_accents=True),
     "aggressive": TranscriptNormalizationConfig(remove_fillers=True, fold_accents=True),
 }
@@ -128,6 +139,8 @@ def normalize_transcript_detailed(
     if config.remove_punctuation:
         out = "".join(_SEPARATORS.get(ch, ch) for ch in out)
         out = _strip_punctuation(out, config)
+    if config.fold_e_circumflex:
+        out = out.replace("ê", "e").replace("Ê", "E")
     if config.fold_accents:
         out = _fold_accents(out)
     tokens = out.split()
