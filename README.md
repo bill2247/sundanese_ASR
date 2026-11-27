@@ -1,30 +1,30 @@
 # Sundanese ASR
 
-Sistem pengenalan ucapan (Automatic Speech Recognition) bahasa Sunda untuk Tugas Besar Fase 2 IF4071 Pemrosesan Ucapan, Semester 1 2026/2027. Model menggunakan wav2vec 2.0 (`facebook/wav2vec2-base`) yang di-fine-tune dengan CTC pada korpus Fase 1 kelompok K04 dan K08.
+Sistem pengenalan ucapan (Automatic Speech Recognition) bahasa Sunda untuk Tugas Besar Fase 2 IF4071 Pemrosesan Ucapan, Semester 1 2026/2027. Pipeline menyesuaikan model wav2vec 2.0 dengan CTC pada korpus Fase 1 kelompok K04 dan K08. Model awal bawaan adalah `facebook/mms-300m`.
 
 Repository ini mencakup seluruh pipeline: integrasi dataset, preprocessing audio dan transkrip, tokenizer CTC, fine-tuning, evaluasi WER/CER dan error analysis, inference, demo web, serta benchmark efisiensi inference.
 
 ## Status
 
-| Bagian | Status |
-| ------ | ------ |
-| Integrasi dataset, split speaker-independent, statistik | Selesai |
-| Preprocessing audio, normalisasi transkrip, tokenizer | Selesai |
+| Bagian                                                         | Status                                             |
+| -------------------------------------------------------------- | -------------------------------------------------- |
+| Integrasi dataset, split speaker-independent, statistik        | Selesai                                            |
+| Preprocessing audio, normalisasi transkrip, tokenizer          | Selesai                                            |
 | Pipeline fine-tuning, E2 (learning rate), E3 (feature encoder) | Pipeline selesai; eksperimen baru pada skala pilot |
-| Evaluasi WER/CER dan error analysis | Selesai |
-| Inference, demo, E6 (efisiensi inference) | Selesai |
-| E4 (jumlah data training), E5 (normalisasi transkrip) | Belum tersedia di repository |
-| Checkpoint final | Belum tersedia (lihat [Hasil](#hasil)) |
+| Evaluasi WER/CER dan error analysis                            | Selesai                                            |
+| Inference, demo, E6 (efisiensi inference)                      | Selesai                                            |
+| E4 (jumlah data training), E5 (normalisasi transkrip)          | Belum tersedia di repository                       |
+| Checkpoint final                                               | Belum tersedia (lihat [Hasil](#hasil))             |
 
 ## Pembagian tugas
 
-| Fokus | Penanggung jawab | Kode utama | Dokumentasi |
-| ----- | ---------------- | ---------- | ----------- |
-| Data integration, E4 | Sabilul Huda | `src/data/` | [docs/dataset_inventory.md](docs/dataset_inventory.md), [docs/dataset_statistics.md](docs/dataset_statistics.md) |
-| Preprocessing dan tokenizer, E5 | Ranashahira Reztaputri | `src/preprocessing/`, `src/tokenizer/` | `data/preprocessed/*.json`, `data/tokenizer/vocabulary_report.json` |
-| Model dan fine-tuning, E2, E3 | Rusmn | `src/models/`, `src/training/`, `experiments/fine_tuning/` | [experiments/fine_tuning/README.md](experiments/fine_tuning/README.md) |
-| Evaluasi dan error analysis | Nayla Zahira | `src/evaluation/`, `experiments/error_analysis/` | Laporan hasil pada `experiments/error_analysis/results/` |
-| Inference, integrasi, E6 | Mayla Yaffa | `src/inference/`, `src/demo/`, `experiments/inference_efficiency/` | Hasil E6 pada [experiments/inference_efficiency/results/summary.md](experiments/inference_efficiency/results/summary.md) |
+| Fokus                           | Penanggung jawab       | Kode utama                                                         | Dokumentasi                                                                                                              |
+| ------------------------------- | ---------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| Data integration, E4            | Sabilul Huda           | `src/data/`                                                        | [docs/dataset_inventory.md](docs/dataset_inventory.md), [docs/dataset_statistics.md](docs/dataset_statistics.md)         |
+| Preprocessing dan tokenizer, E5 | Ranashahira Reztaputri | `src/preprocessing/`, `src/tokenizer/`                             | `data/preprocessed/*.json`, `data/tokenizer/vocabulary_report.json`                                                      |
+| Model dan fine-tuning, E2, E3   | Muh. Rusmin Nurwadin   | `src/models/`, `src/training/`, `experiments/fine_tuning/`         | [experiments/fine_tuning/README.md](experiments/fine_tuning/README.md)                                                   |
+| Evaluasi dan error analysis     | Nayla Zahira           | `src/evaluation/`, `experiments/error_analysis/`                   | Laporan hasil pada `experiments/error_analysis/results/`                                                                 |
+| Inference, integrasi, E6        | Mayla Yaffa            | `src/inference/`, `src/demo/`, `experiments/inference_efficiency/` | Hasil E6 pada [experiments/inference_efficiency/results/summary.md](experiments/inference_efficiency/results/summary.md) |
 
 Rincian tugas tercantum pada [pembagian_tugas.md](pembagian_tugas.md), backlog per fokus pada [tickets/](tickets/), dan spesifikasi tugas pada [spesifikasi.md](spesifikasi.md).
 
@@ -80,16 +80,18 @@ Manifest, split, laporan preprocessing, dan tokenizer hasil pipeline sudah tersi
 
 Ringkasan korpus (detail pada [docs/dataset_statistics.md](docs/dataset_statistics.md)):
 
-| Ukuran | Nilai |
-| ------ | ----- |
-| Ujaran | 2.206 (K04: 1.456, K08: 750) |
-| Speaker | 21 (K04: 11, K08: 10) |
-| Total durasi | 3,56 jam |
-| Split setelah preprocessing | train 1.499, validation 354, test 311 ujaran |
-| Speaker per split | train 14, validation 4, test 3 (speaker-independent) |
-| Vocabulary CTC | 29 token: `[PAD]` (blank), `[UNK]`, `\|` (pemisah kata), a–z, é |
+| Ukuran                      | Nilai                                                           |
+| --------------------------- | --------------------------------------------------------------- |
+| Ujaran                      | 2.206 (K04: 1.456, K08: 750)                                    |
+| Speaker                     | 21 (K04: 11, K08: 10)                                           |
+| Total durasi                | 3,56 jam                                                        |
+| Split setelah preprocessing | train 1.499, validation 354, test 311 ujaran                    |
+| Speaker per split           | train 14, validation 4, test 3 (speaker-independent)            |
+| Vocabulary CTC              | 29 token: `[PAD]` (blank), `[UNK]`, `\|` (pemisah kata), a–z, é |
 
 ## Menjalankan pipeline
+
+[Notebook eksperimen](notebook/asr_experiment_pipeline.ipynb) memuat EDA dan menjalankan modul proyek dari persiapan data hingga demo. Pilihan model dan jadwal pelatihan CTC tersedia pada sel konfigurasi.
 
 Semua perintah dijalankan dari root repository dengan virtual environment aktif.
 
@@ -229,13 +231,13 @@ tickets/             backlog per fokus
 
 ## Referensi
 
-| Komponen | Versi / sumber |
-| -------- | -------------- |
-| Model pretrained | [`facebook/wav2vec2-base`](https://huggingface.co/facebook/wav2vec2-base/tree/0b5b8e868dd84f03fd87d01f9c4ff0f080fecfe8), revisi `0b5b8e868dd84f03fd87d01f9c4ff0f080fecfe8` |
-| wav2vec 2.0 | Baevski, A., Zhou, H., Mohamed, A., & Auli, M. (2020). [wav2vec 2.0: A Framework for Self-Supervised Learning of Speech Representations](https://arxiv.org/abs/2006.11477). NeurIPS 2020. |
-| CTC | Graves, A., Fernández, S., Gomez, F., & Schmidhuber, J. (2006). Connectionist Temporal Classification: Labelling Unsegmented Sequence Data with Recurrent Neural Networks. ICML 2006. |
-| PyTorch | 2.7.1, [`torch.nn.CTCLoss`](https://docs.pytorch.org/docs/stable/generated/torch.nn.CTCLoss.html) |
-| Hugging Face Transformers | 4.57.6, [Wav2Vec2](https://huggingface.co/docs/transformers/en/model_doc/wav2vec2) |
-| NumPy / SciPy | 2.2.6 / 1.15.3 (`scipy.signal.resample_poly` untuk resampling) |
-| Gradio | 5.50.0 (demo) |
-| Matplotlib | 3.11.2 (grafik benchmark) |
+| Komponen                  | Versi / sumber                                                                                                                                                                            |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Model pralatih | [MMS-300M](https://huggingface.co/facebook/mms-300m), [MMS-1B](https://huggingface.co/facebook/mms-1b), dan [wav2vec2-base](https://huggingface.co/facebook/wav2vec2-base). Revisi tercatat di `src/models/model_config.py`. |
+| wav2vec 2.0               | Baevski, A., Zhou, H., Mohamed, A., & Auli, M. (2020). [wav2vec 2.0: A Framework for Self-Supervised Learning of Speech Representations](https://arxiv.org/abs/2006.11477). NeurIPS 2020. |
+| CTC                       | Graves, A., Fernández, S., Gomez, F., & Schmidhuber, J. (2006). Connectionist Temporal Classification: Labelling Unsegmented Sequence Data with Recurrent Neural Networks. ICML 2006.     |
+| PyTorch                   | 2.7.1, [`torch.nn.CTCLoss`](https://docs.pytorch.org/docs/stable/generated/torch.nn.CTCLoss.html)                                                                                         |
+| Hugging Face Transformers | 4.57.6, [Wav2Vec2](https://huggingface.co/docs/transformers/en/model_doc/wav2vec2)                                                                                                        |
+| NumPy / SciPy             | 2.2.6 / 1.15.3 (`scipy.signal.resample_poly` untuk resampling)                                                                                                                            |
+| Gradio                    | 5.50.0 (demo)                                                                                                                                                                             |
+| Matplotlib                | 3.11.2 (grafik benchmark)                                                                                                                                                                 |
