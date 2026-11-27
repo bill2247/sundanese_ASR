@@ -66,10 +66,6 @@ Training menggunakan AdamW, gradient accumulation, gradient clipping, dan gradie
 
 Versi dependensi utama tercantum pada [requirements-fine-tuning.txt](../../requirements-fine-tuning.txt).
 
-## Notebook eksperimen
-
-Pipeline Anggota 1 sampai 5 juga tersedia dalam [notebooks/asr_experiment_pipeline.ipynb](../../notebook/asr_experiment_pipeline.ipynb). Notebook memanggil modul proyek untuk EDA, preprocessing, tokenizer, pelatihan, evaluasi, dan demo. Flag pada sel konfigurasi mengatur tahap yang dijalankan.
-
 ## Validasi pipeline
 
 Manifest hasil preprocessing memuat 2.164 pasangan audio dan transkripsi. Seluruh audio keluaran menggunakan format mono PCM16 pada 16 kHz. Data terbagi menjadi 1.499 rekaman training, 354 validation, dan 311 test dengan _speaker-independent split_.
@@ -77,8 +73,6 @@ Manifest hasil preprocessing memuat 2.164 pasangan audio dan transkripsi. Seluru
 Vocabulary berisi 29 token dan dibangun dari training split. Pemeriksaan _round-trip tokenizer_ dan pemeriksaan panjang input CTC tidak menemukan pelanggaran. Empat unit test mencakup pemuatan ulang checkpoint, matriks E2 dan E3, validasi speaker split, serta CTC decoding pada batch dengan padding.
 
 ## Eksperimen E2 dan E3
-
-Konfigurasi, riwayat validasi, dan ringkasan E2/E3 untuk checkpoint MMS-300M delapan epoch tersedia pada [hasil fine-tuning MMS-300M](results/mms-300m-staged-v1/README.md).
 
 ### Pilot lokal dengan wav2vec2-base
 

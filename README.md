@@ -91,8 +91,6 @@ Ringkasan korpus (detail pada [docs/dataset_statistics.md](docs/dataset_statisti
 
 ## Menjalankan pipeline
 
-[Notebook eksperimen](notebook/asr_experiment_pipeline.ipynb) memuat EDA dan menjalankan modul proyek dari persiapan data hingga demo. Pilihan model dan jadwal pelatihan CTC tersedia pada sel konfigurasi.
-
 Semua perintah dijalankan dari root repository dengan virtual environment aktif.
 
 ### 1. Integrasi dan split dataset
