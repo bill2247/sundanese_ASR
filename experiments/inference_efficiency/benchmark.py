@@ -54,7 +54,9 @@ def environment(loaded: LoadedModel) -> dict:
     }
 
 
-def read_audio(manifest: Path, raw_manifest: Path, split: str, limit: int | None) -> list[dict]:
+def read_audio(
+    manifest: Path, raw_manifest: Path, split: str, limit: int | None, data_root: Path = Path(".")
+) -> list[dict]:
     """Test-split records from the preprocessed manifest, loaded from their raw source files."""
     with manifest.open(encoding="utf-8-sig", newline="") as stream:
         ids = [row["record_id"] for row in csv.DictReader(stream) if row["split"] == split]
@@ -65,7 +67,7 @@ def read_audio(manifest: Path, raw_manifest: Path, split: str, limit: int | None
         raise ValueError(f"{raw_manifest}: no raw audio path for {len(missing)} records, e.g. {missing[:3]}")
     records = []
     for record_id in ids[:limit]:
-        audio = load_audio(raw_paths[record_id], ".", record_id)
+        audio = load_audio(raw_paths[record_id], data_root, record_id)
         records.append({"record_id": record_id, "waveform": audio.waveform, "sample_rate": audio.sample_rate,
                         "duration_seconds": audio.duration_seconds, "synthetic": False})
     if not records:
@@ -289,6 +291,7 @@ def make_parser() -> argparse.ArgumentParser:
     parser.add_argument("--manifest", type=Path, default=Path("data/preprocessed/preprocessed_manifest.csv"))
     parser.add_argument("--raw-manifest", type=Path, default=Path("data/splits/manifest.csv"),
                         help="manifest with raw audio_path per record_id")
+    parser.add_argument("--data-root", type=Path, default=Path("."), help="root for raw audio paths")
     parser.add_argument("--split", choices=SPLITS, default="test")
     parser.add_argument("--output", type=Path, default=Path("experiments/inference_efficiency/results"))
     parser.add_argument("--warmup", type=int, default=3)
@@ -316,7 +319,7 @@ def run(options) -> dict:
     loaded = load_model(options.checkpoint, options.device, options.decoder)
     load_seconds = perf_counter() - began
     print(f"model loaded in {load_seconds:.2f} s on {loaded.device}", flush=True)
-    records = read_audio(options.manifest, options.raw_manifest, options.split, options.limit)
+    records = read_audio(options.manifest, options.raw_manifest, options.split, options.limit, options.data_root)
     synthetic = synthetic_records(records, options.synthetic, options.synthetic_count, options.seed)
 
     warm_up(loaded, records, options.warmup)
