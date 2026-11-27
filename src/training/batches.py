@@ -77,15 +77,17 @@ class AudioSet(Dataset):
 
 
 class Collate:
-    def __init__(self, features: Wav2Vec2FeatureExtractor, tokenizer: CTCTokenizer):
+    def __init__(self, features: Wav2Vec2FeatureExtractor, tokenizer: CTCTokenizer, pad_samples: int | None = None):
         self.features = features
+        self.pad_samples = pad_samples
         self.tokenizer = tokenizer
 
     def __call__(self, samples) -> Batch:
         records, signals = zip(*samples)
         labels = [self.tokenizer.encode(record.text) for record in records]
         encoded = self.features(
-            list(signals), sampling_rate=SAMPLE_RATE, padding=True, return_attention_mask=True, return_tensors="pt"
+            list(signals), sampling_rate=SAMPLE_RATE, padding=True, pad_to_multiple_of=self.pad_samples,
+            return_attention_mask=True, return_tensors="pt"
         )
         return Batch(
             audio=encoded.input_values,

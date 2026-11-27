@@ -9,7 +9,7 @@ import torch
 from torch.utils.data import DataLoader
 
 from ..models.load_pretrained import load_checkpoint, load_pretrained
-from ..models.model_config import BASE_MODEL, BASE_REVISION
+from ..models.model_config import BASE_MODEL, MODEL_REVISIONS
 from ..models.wav2vec_ctc import freeze_features
 from ..preprocessing.audio_loader import AudioLoadError
 from ..tokenizer.tokenizer import CTCTokenizer
@@ -26,6 +26,13 @@ def positive(value: str) -> int:
     return number
 
 
+def nonnegative(value: str) -> int:
+    number = int(value)
+    if number < 0:
+        raise argparse.ArgumentTypeError("expected a non-negative integer")
+    return number
+
+
 def make_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Fine-tune wav2vec 2.0 with the Sundanese CTC tokenizer")
     parser.add_argument("--manifest", type=Path, default=Path("data/preprocessed/preprocessed_manifest.csv"))
@@ -37,6 +44,10 @@ def make_parser() -> argparse.ArgumentParser:
     parser.add_argument("--batch-size", type=positive, default=2)
     parser.add_argument("--accumulation", type=positive, default=4)
     parser.add_argument("--learning-rate", type=float, default=3e-5)
+    parser.add_argument("--head-epochs", type=nonnegative, default=0,
+                        help="number of initial epochs that train only the CTC head")
+    parser.add_argument("--head-learning-rate", type=float, default=1e-3)
+    parser.add_argument("--pad-samples", type=positive, help="pad audio to a multiple of this sample count")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--encoder", choices=("frozen", "unfrozen"), default="frozen")
     parser.add_argument("--device", choices=("auto", "cpu", "mps", "cuda"), default="auto")
@@ -70,6 +81,9 @@ def run_settings(options, device, tokenizer, revision, counts):
         digest = file_digest(stream, "sha256").hexdigest()
     return {
         **{field: getattr(options, field) for field in fields},
+        **({"head_epochs": options.head_epochs, "head_learning_rate": options.head_learning_rate}
+           if options.head_epochs else {}),
+        **({"pad_samples": options.pad_samples} if options.pad_samples else {}),
         "revision": revision,
         "device": str(device),
         "manifest_sha256": digest,
@@ -83,9 +97,25 @@ def run_settings(options, device, tokenizer, revision, counts):
     }
 
 
+def make_optimizer(model, options, head_only):
+    if head_only:
+        model.freeze_base_model()
+        rate = options.head_learning_rate
+    else:
+        if options.head_epochs:
+            model.wav2vec2.requires_grad_(True)
+        freeze_features(model, options.encoder == "frozen")
+        rate = options.learning_rate
+    return torch.optim.AdamW((p for p in model.parameters() if p.requires_grad), lr=rate)
+
+
 def run_train(options) -> list[dict]:
     if not math.isfinite(options.learning_rate) or options.learning_rate <= 0:
         raise ValueError("Learning rate must be finite and positive")
+    if options.head_epochs > options.epochs:
+        raise ValueError("--head-epochs cannot exceed --epochs")
+    if options.head_epochs and (not math.isfinite(options.head_learning_rate) or options.head_learning_rate <= 0):
+        raise ValueError("Head learning rate must be finite and positive")
     if options.resume and options.no_state:
         raise ValueError("--resume requires saved training state")
     directory = options.output
@@ -100,7 +130,7 @@ def run_train(options) -> list[dict]:
     train = AudioSet(splits["train"], options.train_limit, options.seed)
     validation = AudioSet(splits["validation"], options.validation_limit, options.seed)
     tokenizer = CTCTokenizer.load(options.tokenizer)
-    revision = options.revision or (BASE_REVISION if options.model == BASE_MODEL else None)
+    revision = options.revision or MODEL_REVISIONS.get(options.model)
     settings = run_settings(options, device, tokenizer, revision, {"train": len(train), "validation": len(validation)})
     directory.mkdir(parents=True, exist_ok=True)
     settings_file = directory / "run.json"
@@ -109,30 +139,41 @@ def run_train(options) -> list[dict]:
 
     torch.manual_seed(options.seed)
     model, features = load_pretrained(options.model, revision, tokenizer)
-    trainable = freeze_features(model, options.encoder == "frozen")
     model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
     model.to(device)
-    optimizer = torch.optim.AdamW((p for p in model.parameters() if p.requires_grad), lr=options.learning_rate)
-    collate = Collate(features, tokenizer)
+    collate = Collate(features, tokenizer, options.pad_samples)
     valid_batches = make_loader(validation, options, collate)
     best = directory / "best"
     best.mkdir(exist_ok=True)
     history = []
+    previous = None
     if options.resume:
         previous = torch.load(state, map_location="cpu", weights_only=True)
         model.load_state_dict(previous["model"])
-        optimizer.load_state_dict(previous["optimizer"])
         history = previous["history"]
-        del previous
     else:
         save_json(settings_file, settings)
+    head_only = len(history) < options.head_epochs
+    optimizer = make_optimizer(model, options, head_only)
+    # The encoder starts with a fresh optimizer on the first fine-tuning epoch.
+    if previous is not None and head_only == (len(history) <= options.head_epochs):
+        optimizer.load_state_dict(previous["optimizer"])
+    del previous
+
     best_key = min((metric_key(row) for row in history), default=(math.inf, math.inf, math.inf))
     for epoch in range(len(history) + 1, options.epochs + 1):
+        if head_only and epoch > options.head_epochs:
+            head_only = False
+            optimizer = make_optimizer(model, options, head_only)
+        trainable = sum(parameter.numel() for parameter in model.wav2vec2.feature_extractor.parameters()
+                        if parameter.requires_grad)
         torch.manual_seed(options.seed + epoch)
         batches = make_loader(train, options, collate, options.seed + epoch)
-        train_loss = train_epoch(model, batches, optimizer, device, options.accumulation)
+        train_loss = train_epoch(model, batches, optimizer, device, options.accumulation, head_only=head_only)
         metrics = validate(model, valid_batches, device, tokenizer)
         row = {"epoch": epoch, "train_loss": train_loss, **metrics, "feature_parameters": trainable}
+        if options.head_epochs:
+            row["head_only"] = head_only
         if not all(math.isfinite(value) for value in row.values()):
             raise ValueError(f"Non-finite metrics at epoch {epoch}: {row}")
         history.append(row)
@@ -151,7 +192,7 @@ def run_test(options) -> None:
     records = read_manifest(options.manifest)["test"]
     model, features, tokenizer = load_checkpoint(options.output / "best")
     model.to(device)
-    batches = make_loader(AudioSet(records, None, options.seed), options, Collate(features, tokenizer))
+    batches = make_loader(AudioSet(records, None, options.seed), options, Collate(features, tokenizer, options.pad_samples))
     examples = []
     metrics = validate(model, batches, device, tokenizer, examples)
     save_json(options.output / "test.json", {**metrics, "records": len(records), "predictions": examples})
