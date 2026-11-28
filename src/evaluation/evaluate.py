@@ -1,4 +1,5 @@
 from __future__ import annotations
+import argparse
 import csv
 import hashlib
 import json
@@ -55,17 +56,22 @@ def canonical_label(value: str) -> str:
     text = (value or "").strip().strip("[]").replace("--", "-")
     return "" if text in ("", "-") else text.lower()
 
-def load_references() -> Dict[str, dict]:
+def load_references(
+    manifest: Path | None = None, metadata: Path | None = None, audio_report: Path | None = None
+) -> Dict[str, dict]:
+    manifest = MANIFEST if manifest is None else manifest
+    metadata = METADATA if metadata is None else metadata
+    audio_report = AUDIO_REPORT if audio_report is None else audio_report
     references: Dict[str, dict] = {}
-    for row in _read_csv(MANIFEST):
+    for row in _read_csv(manifest):
         if row["split"] != SPLIT:
             continue
         if row["record_id"] in references:
-            raise EvaluationError(f"{MANIFEST}: duplicate record_id {row['record_id']}")
+            raise EvaluationError(f"{manifest}: duplicate record_id {row['record_id']}")
         references[row["record_id"]] = dict(row)
     if not references:
-        raise EvaluationError(f"{MANIFEST}: no records in split {SPLIT!r}")
-    for row in _read_csv(METADATA):
+        raise EvaluationError(f"{manifest}: no records in split {SPLIT!r}")
+    for row in _read_csv(metadata):
         record = references.get(row["record_id"])
         if record is None:
             continue
@@ -74,20 +80,21 @@ def load_references() -> Dict[str, dict]:
         record["environment"] = canonical_environment(record["environment"])
         for name in ("quality", "native_status", "events", "gender"):
             record[name] = canonical_label(record[name])
-    for row in _read_csv(AUDIO_REPORT):
+    for row in _read_csv(audio_report):
         record = references.get(row["record_id"])
         if record is not None:
             record["audio_issues"] = row.get("issues", "")
     return references
 
-def reference_text(row: dict) -> str:
-    return normalize_transcript(row["transcript_raw"], NORMALIZATION)
+def reference_text(row: dict, normalization: str | None = None) -> str:
+    return normalize_transcript(row["transcript_raw"], normalization or NORMALIZATION)
 
-def train_word_counts() -> Counter:
+def train_word_counts(manifest: Path | None = None, normalization: str | None = None) -> Counter:
+    manifest = MANIFEST if manifest is None else manifest
     counts: Counter = Counter()
-    for row in _read_csv(MANIFEST):
+    for row in _read_csv(manifest):
         if row["split"] == "train":
-            counts.update(reference_text(row).split())
+            counts.update(reference_text(row, normalization).split())
     return counts
 
 def load_predictions(path: Path) -> Dict[str, str]:
@@ -102,7 +109,10 @@ def load_predictions(path: Path) -> Dict[str, str]:
         predictions[record_id] = row["prediction"] or ""
     return predictions
 
-def score(references: Dict[str, dict], predictions: Dict[str, str]) -> List[ScoredUtterance]:
+def score(
+    references: Dict[str, dict], predictions: Dict[str, str], normalization: str | None = None
+) -> List[ScoredUtterance]:
+    normalization = normalization or NORMALIZATION
     extra = sorted(set(predictions) - set(references))
     missing = sorted(set(references) - set(predictions))
     if extra or missing:
@@ -111,8 +121,8 @@ def score(references: Dict[str, dict], predictions: Dict[str, str]) -> List[Scor
     utterances = []
     for record_id in sorted(references):
         row = references[record_id]
-        reference = reference_text(row)
-        hypothesis = normalize_transcript(predictions[record_id], NORMALIZATION)
+        reference = reference_text(row, normalization)
+        hypothesis = normalize_transcript(predictions[record_id], normalization)
         metadata = {key: value for key, value in row.items() if not key.startswith("transcript_")}
         utterances.append(ScoredUtterance(record_id, reference, hypothesis, align_words(reference, hypothesis), align_characters(reference, hypothesis), metadata))
     return utterances
@@ -249,9 +259,15 @@ def write_outputs(output: Path, metrics: dict, analysis: dict, utterances: Seque
                                     ensure_ascii=False) + "\n")
     (output / "report.md").write_text(render_report(metrics, analysis, select_examples(utterances, EXAMPLES)), encoding="utf-8")
 
-def evaluate(predictions_path: Path, references: Dict[str, dict], train_counts: Counter) -> dict:
+def evaluate(
+    predictions_path: Path, references: Dict[str, dict], train_counts: Counter, *,
+    manifest: Path | None = None, output: Path | None = None, normalization: str | None = None
+) -> dict:
+    manifest = MANIFEST if manifest is None else manifest
+    output = RESULTS if output is None else output
+    normalization = normalization or NORMALIZATION
     run = predictions_path.parent
-    utterances = score(references, load_predictions(predictions_path))
+    utterances = score(references, load_predictions(predictions_path), normalization)
     words, chars = ErrorStats(), ErrorStats()
     for u in utterances:
         words.add(u.words)
@@ -264,26 +280,37 @@ def evaluate(predictions_path: Path, references: Dict[str, dict], train_counts: 
         "duration_seconds": round(sum(float(u.metadata["duration_seconds"]) for u in utterances), 3),
         "wer": words.to_dict(),
         "cer": chars.to_dict(),
-        "normalization": {"preset": NORMALIZATION, "config": get_preset(NORMALIZATION).to_dict()},
+        "normalization": {"preset": normalization, "config": get_preset(normalization).to_dict()},
         "decoding": DECODING,
         "checkpoint": (run / "best").as_posix(),
         "predictions": {"path": predictions_path.as_posix(), "sha256": _sha256(predictions_path)},
-        "manifest": {"path": MANIFEST.as_posix(), "sha256": _sha256(MANIFEST)},
+        "manifest": {"path": manifest.as_posix(), "sha256": _sha256(manifest)},
         "generated_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
     }
-    write_outputs(RESULTS / f"{run.name}-{SPLIT}", metrics, classify(utterances, train_counts, TOP), utterances)
+    write_outputs(output / f"{run.name}-{SPLIT}", metrics, classify(utterances, train_counts, TOP), utterances)
     return metrics
 
 def main() -> None:
-    files = sorted(RUNS.glob(f"*/{SPLIT}.json"))
+    parser = argparse.ArgumentParser(description="Evaluate ASR predictions against the test split")
+    parser.add_argument("--predictions", type=Path, help="evaluate one test.json")
+    parser.add_argument("--manifest", type=Path, default=MANIFEST)
+    parser.add_argument("--metadata", type=Path, default=METADATA)
+    parser.add_argument("--audio-report", type=Path, default=AUDIO_REPORT)
+    parser.add_argument("--output", type=Path, default=RESULTS)
+    opts = parser.parse_args()
+    files = [opts.predictions] if opts.predictions else sorted(RUNS.glob(f"*/{SPLIT}.json"))
     if not files:
-        raise SystemExit(f"No {SPLIT}.json found under {RUNS}; run src.training.train --test first")
-    references = load_references()
-    train_counts = train_word_counts()
-    for path in files:
-        metrics = evaluate(path, references, train_counts)
-        print(json.dumps({"run": metrics["label"], "utterances": metrics["utterances"],
-                          "wer": metrics["wer"]["rate"], "cer": metrics["cer"]["rate"]}))
+        parser.exit(1, f"No {SPLIT}.json found under {RUNS}; run src.training.train --test first\n")
+    try:
+        references = load_references(opts.manifest, opts.metadata, opts.audio_report)
+        train_counts = train_word_counts(opts.manifest)
+        for path in files:
+            metrics = evaluate(path, references, train_counts, manifest=opts.manifest, output=opts.output)
+            print(json.dumps({"run": metrics["label"], "utterances": metrics["utterances"],
+                              "wer": metrics["wer"]["rate"], "cer": metrics["cer"]["rate"]}))
+    except (EvaluationError, OSError) as error:
+        parser.exit(1, f"{error}\n")
+
 
 if __name__ == "__main__":
     main()

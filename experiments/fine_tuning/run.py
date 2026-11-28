@@ -21,7 +21,8 @@ def run_case(options, name: str, rate: float, encoder: str) -> dict:
     history = run_train(case)
     if select_device(options.device).type == "mps":
         torch.mps.empty_cache()
-    return {"run": name, "learning_rate": rate, "encoder": encoder, **min(history, key=metric_key)}
+    fine_tuning = (row for row in history if row["epoch"] > case.head_epochs)
+    return {"run": name, "learning_rate": rate, "encoder": encoder, **min(fine_tuning, key=metric_key)}
 
 
 def run_matrix(options) -> dict:
@@ -29,6 +30,8 @@ def run_matrix(options) -> dict:
         raise ValueError(f"{options.output}: choose an empty directory for the experiment")
     if options.resume or options.test:
         raise ValueError("Run --resume or --test through src.training.train with the individual run directory")
+    if options.head_epochs >= options.epochs:
+        raise ValueError("E2/E3 needs at least one epoch after CTC head training")
     options.output.mkdir(parents=True, exist_ok=True)
     results = {"e2": [], "e3": []}
     summary = options.output / "results.json"

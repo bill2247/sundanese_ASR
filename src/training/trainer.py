@@ -9,9 +9,11 @@ from .callbacks import ErrorRates
 
 def train_epoch(
     model: Wav2Vec2ForCTC, batches: DataLoader, optimizer: torch.optim.Optimizer,
-    device: torch.device, accumulation: int,
+    device: torch.device, accumulation: int, *, head_only: bool = False,
 ) -> float:
     model.train()
+    if head_only:
+        model.wav2vec2.eval()
     total = 0.0
     optimizer.zero_grad(set_to_none=True)
     for index, batch in enumerate(batches):

@@ -3,8 +3,13 @@ from transformers import Wav2Vec2Config
 from ..tokenizer.tokenizer import CTCTokenizer
 
 
-BASE_MODEL = "facebook/wav2vec2-base"
-BASE_REVISION = "0b5b8e868dd84f03fd87d01f9c4ff0f080fecfe8"
+MODEL_REVISIONS = {
+    "facebook/mms-300m": "4ee317ce793c53dbc041fc4376c7558292dd38dc",
+    "facebook/mms-1b": "0d2f7adb9903d98894d70ae11f7fbdfc8cb71a69",
+    "facebook/wav2vec2-base": "0b5b8e868dd84f03fd87d01f9c4ff0f080fecfe8",
+}
+BASE_MODEL = "facebook/mms-300m"
+BASE_REVISION = MODEL_REVISIONS[BASE_MODEL]
 SAMPLE_RATE = 16_000
 
 
