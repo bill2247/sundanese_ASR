@@ -1,4 +1,4 @@
-# Evaluation report: predictions
+# Arsip evaluasi sebelum koreksi · predictions
 
 > Arsip Speech ASR 5.0 menggunakan referensi uji sebelum koreksi. Lihat [evaluasi pada referensi terkoreksi](../../../../../../../error_analysis/results/mms-1b-refinement/analisis/tambahan/normalisasi_audio-test/report.md) untuk skor akhir pada kondisi yang sama.
 

@@ -1,6 +1,6 @@
 # Ringkasan eksperimen Speech ASR 5.0
 
-Checkpoint utama MMS-1B dipilih pada epoch ke-21. Pada 311 ujaran uji, arsip Kaggle mencatat WER 39,40% dan CER 21,21%. Evaluasi ulang dengan referensi terkoreksi menghasilkan **WER 26,87% dan CER 7,38%** dari prediksi yang sama. Skor terkoreksi berasal dari 757 substitusi, 55 penghapusan, dan 159 penyisipan kata. [Hasil awal](analysis/training-test/metrics.json) · [Evaluasi akhir](../../../error_analysis/results/mms-1b-refinement/ringkasan_evaluasi.md)
+Speech ASR 5.0 memilih checkpoint MMS-1B epoch ke-21. Evaluasi akhir pada 311 ujaran dengan referensi terkoreksi menghasilkan **WER 26,87% dan CER 7,38%**. Skor terkoreksi berasal dari 757 substitusi, 55 penghapusan, dan 159 penyisipan kata. [Notebook pelatihan](../../../../notebooks/speech-asr%205.0.ipynb) · [Notebook evaluasi akhir](../../../../notebooks/asr_evaluasi_final_executed.ipynb)
 
 ![Galat transkripsi per korpus dan jumlah operasi penyuntingan kata](../../../error_analysis/results/mms-1b-refinement/grafik/05-evaluasi-uji.png)
 
@@ -15,4 +15,4 @@ Checkpoint utama MMS-1B dipilih pada epoch ke-21. Pada 311 ujaran uji, arsip Kag
 | [E5 · Normalisasi transkripsi](experiments/e5_normalisasi_transkripsi.md) | Aturan penilaian yang berbeda menghasilkan rentang 23,16 poin persentase pada WER dan 4,67 pada CER. |
 | [E6 · Efisiensi inferensi](experiments/e6_efisiensi_inferensi.md) | Checkpoint MMS-1B epoch ke-21 diukur pada CPU lokal. Median latensi berada pada rentang 27,72 sampai 29,92 detik untuk tiga ujaran. |
 
-Analisis berpasangan, laporan per ujaran, dan grafik dalam arsip Kaggle mencatat hasil dengan versi referensi pada saat run. Rincian evaluasi akhir tersedia dalam [arsip skor terkoreksi](../../../error_analysis/results/mms-1b-refinement/). Perbandingan dibatasi satu pembagian data menurut penutur dan satu seed per konfigurasi.
+Arsip Kaggle mencatat WER 39,40% dan CER 21,21% dengan referensi sebelum koreksi. Analisis berpasangan, laporan per ujaran, dan grafik arsip mengikuti versi referensi tersebut. [Metrik awal](analysis/training-test/metrics.json) Rincian evaluasi akhir tersedia dalam [arsip skor terkoreksi](../../../error_analysis/results/mms-1b-refinement/). Perbandingan dibatasi satu pembagian data menurut penutur dan satu seed per konfigurasi.

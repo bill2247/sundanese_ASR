@@ -14,13 +14,14 @@ Audio diubah menjadi mono 16 kHz. Ekstraktor konvolusional MMS-1B menghasilkan f
 
 *Alur pemrosesan audio, ekstraksi fitur, Transformer, dan dekode CTC.*
 
-## Notebook dan dataset
+## Notebook utama dan dataset
 
-| Notebook | Isi |
+| Acuan utama | Isi |
 | --- | --- |
-| [Speech ASR 5.0](notebooks/speech-asr%205.0.ipynb) | Persiapan data, seleksi konfigurasi, pelatihan, dan hasil awal Kaggle. [Versi Kaggle](https://www.kaggle.com/code/rusminnurwadin/speech-asr-5-0/notebook) |
+| [Speech ASR 5.0](notebooks/speech-asr%205.0.ipynb) | Prapemrosesan, seleksi konfigurasi, pelatihan, dan pemilihan checkpoint MMS-1B epoch ke-21. [Versi Kaggle](https://www.kaggle.com/code/rusminnurwadin/speech-asr-5-0/notebook) |
 | [Evaluasi akhir](notebooks/asr_evaluasi_final_executed.ipynb) | Skor pada referensi terkoreksi, analisis kesalahan, grafik E1 sampai E5, dan contoh ujaran. |
-| [Evaluasi ulang referensi](notebooks/asr_rescore_5_0_executed.ipynb) | Perbandingan skor sebelum dan sesudah koreksi pada prediksi yang sama. |
+
+[Notebook penghitungan ulang](notebooks/asr_rescore_5_0_executed.ipynb) melengkapi evaluasi akhir dengan perbandingan skor sebelum dan sesudah koreksi referensi.
 
 Dataset K04 dan K08 tersedia di [Google Drive](https://drive.google.com/file/d/1oW_2kR1rMIltoDMmbys3-8f0W2HJRr-C/view?usp=sharing). Lampiran dataset pada notebook Kaggle dapat memerlukan izin akses.
 

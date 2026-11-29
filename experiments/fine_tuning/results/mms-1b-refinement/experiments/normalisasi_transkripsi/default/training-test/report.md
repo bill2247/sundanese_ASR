@@ -1,4 +1,4 @@
-# Evaluation report: training
+# Arsip evaluasi sebelum koreksi · training
 
 > Arsip Speech ASR 5.0 menggunakan referensi uji sebelum koreksi. Lihat [evaluasi pada referensi terkoreksi](../../../../../../../error_analysis/results/mms-1b-refinement/analisis/model_utama/utama-test/report.md) untuk skor akhir pada kondisi yang sama.
 

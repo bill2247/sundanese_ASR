@@ -1,6 +1,8 @@
 # Fine-tuning MMS-1B dengan seleksi bertahap
 
-Notebook Speech ASR 5.0 menerima `sundanese_asr_mms_refinement.zip` dan `dataset.zip` saat dijalankan di Kaggle. Pada lingkungan lokal, notebook dapat memakai salinan repositori dan direktori korpus yang ditentukan melalui `PROJECT_ROOT` dan `CORPUS_ROOT`. Aktifkan GPU dan sambungan internet untuk mengunduh checkpoint pralatih. [Notebook dengan output sel](../notebooks/speech-asr%205.0.ipynb)
+Pelatihan MMS-1B dan pemilihan checkpoint epoch ke-21 tercatat di [Speech ASR 5.0](../notebooks/speech-asr%205.0.ipynb). Hasil uji yang dipakai pada laporan berasal dari [notebook evaluasi akhir](../notebooks/asr_evaluasi_final_executed.ipynb).
+
+Untuk mereproduksi pelatihan, Speech ASR 5.0 menerima `sundanese_asr_mms_refinement.zip` dan `dataset.zip` saat dijalankan di Kaggle. Pada lingkungan lokal, notebook dapat memakai salinan repositori dan direktori korpus yang ditentukan melalui `PROJECT_ROOT` dan `CORPUS_ROOT`. Aktifkan GPU dan sambungan internet untuk mengunduh checkpoint pralatih.
 
 Mode `all` menjalankan seluruh tahap. Jika tersedia dua GPU CUDA yang setara, kandidat dijalankan secara paralel dan adaptasi Sunda memakai GPU kedua saat model utama dilatih. Pemilihan konfigurasi memakai data validasi. Skor uji dihitung setelah checkpoint ditetapkan. Hasil evaluasi akhir memakai prediksi tersimpan dan referensi yang telah dikoreksi. [Ringkasan evaluasi akhir](../experiments/error_analysis/results/mms-1b-refinement/ringkasan_evaluasi.md)
 

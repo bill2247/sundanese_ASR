@@ -1,4 +1,4 @@
-# Evaluation report: data-25
+# Arsip evaluasi sebelum koreksi · data-25
 
 > Arsip Speech ASR 5.0 menggunakan referensi uji sebelum koreksi. Lihat [evaluasi pada referensi terkoreksi](../../../../../../../../error_analysis/results/mms-1b-refinement/analisis/e4/data-25-test/report.md) untuk skor akhir pada kondisi yang sama.
 

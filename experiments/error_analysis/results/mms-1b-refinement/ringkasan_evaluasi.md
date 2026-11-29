@@ -1,6 +1,6 @@
 # Evaluasi akhir pengenalan ucapan bahasa Sunda
 
-Checkpoint MMS-1B epoch ke-21 menghasilkan **WER 26,87% dan CER 7,38%** pada 311 ujaran dari tiga penutur uji K04 dan K08. Semua skor utama pada halaman ini memakai referensi uji yang telah dikoreksi dan normalisasi `default`. [Metrik model utama](analisis/model_utama/utama-test/metrics.json)
+Checkpoint MMS-1B epoch ke-21 menghasilkan **WER 26,87% dan CER 7,38%** pada 311 ujaran dari tiga penutur uji K04 dan K08. Semua skor utama pada halaman ini memakai referensi uji yang telah dikoreksi dan normalisasi `default`. [Notebook evaluasi akhir](../../../../notebooks/asr_evaluasi_final_executed.ipynb) · [Metrik model utama](analisis/model_utama/utama-test/metrics.json)
 
 ## Koreksi referensi uji
 
