@@ -1,7 +1,7 @@
 {
   "generated_at": "2026-11-27T17:18:57+00:00",
   "model": {
-    "checkpoint": "/tmp/sundanese-asr/runs/full/mms-300m-staged-v2/model/best",
+    "checkpoint": "runs/full/mms-300m-staged-v2/model/best",
     "device": "cuda",
     "decoder": "greedy",
     "decoding": "greedy CTC (argmax per frame, collapse repeats, drop blank)",
@@ -22,7 +22,7 @@
   },
   "protocol": {
     "timed": "preprocessing + forward pass + greedy decoding; file reading and model loading excluded",
-    "input": "raw test-split audio from /tmp/sundanese-asr/source/data/splits/manifest.csv",
+    "input": "raw test-split audio from data/splits/manifest.csv",
     "warmup": 3,
     "repeats": 5,
     "statistic": "median over repeats",

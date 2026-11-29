@@ -9,7 +9,7 @@
     },
     "adapter": {
       "label": "MMS-1B-all + sun (adapter fine-tuned)",
-      "source": "/Users/nayla/Documents/sundanese_ASR/experiments/fine_tuning/runs/full/e1-mms1b-all-adapter-sun",
+      "source": "experiments/fine_tuning/runs/full/e1-mms1b-all-adapter-sun",
       "settings": {
         "model": "facebook/mms-1b-all",
         "revision": "3d33597edbdaaba14a8e858e2c8caa76e3cec0cd",
@@ -35,7 +35,7 @@
     },
     "mms300m": {
       "label": "MMS-300M (fine-tuned)",
-      "source": "/Users/nayla/Documents/sundanese_ASR/asr-evaluation"
+      "source": "asr-evaluation"
     }
   },
   "evaluated": [

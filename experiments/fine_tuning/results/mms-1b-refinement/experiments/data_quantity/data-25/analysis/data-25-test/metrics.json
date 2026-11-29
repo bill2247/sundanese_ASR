@@ -58,11 +58,11 @@
   "decoding": "greedy CTC (argmax per frame, collapse repeats, drop blank)",
   "checkpoint": "facebook/mms-1b · 25% data latih",
   "predictions": {
-    "path": "/kaggle/working/asr-output/mms-1b-refinement/experiments/data_quantity/data-25/test.json",
+    "path": "asr-output/mms-1b-refinement/experiments/data_quantity/data-25/test.json",
     "sha256": "e7af490ed8ec98e3ee77c3ec733df198b27c7786607049c6c3f890c50c1d86be"
   },
   "manifest": {
-    "path": "/tmp/sundanese-asr-mms-refinement/runs/notebook_data/preprocessed_manifest.csv",
+    "path": "notebook_data/preprocessed_manifest.csv",
     "sha256": "776aae8b24183a0d6f958ee893a7034d7b361c7aa61362a37985d340c1ca4c27"
   },
   "generated_at": "2026-11-29T06:29:22+00:00"

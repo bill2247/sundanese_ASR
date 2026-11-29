@@ -3,7 +3,7 @@
 > Arsip Speech ASR 5.0 menggunakan referensi uji sebelum koreksi. Lihat [evaluasi pada referensi terkoreksi](../../../../../../../../error_analysis/results/mms-1b-refinement/analisis/e4/data-25-test/report.md) untuk skor akhir pada kondisi yang sama.
 
 - Split: `test` (311 utterances, 3 speakers, 29.9 min)
-- Predictions: `/kaggle/working/asr-output/mms-1b-refinement/experiments/data_quantity/data-25/test.json`
+- Predictions: `asr-output/mms-1b-refinement/experiments/data_quantity/data-25/test.json`
 - Checkpoint: `facebook/mms-1b · 25% data latih`
 - Decoding: greedy CTC (argmax per frame, collapse repeats, drop blank)
 - Normalization: `default` applied to reference and hypothesis

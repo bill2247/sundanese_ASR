@@ -58,11 +58,11 @@
   "decoding": "greedy CTC (argmax per frame, collapse repeats, drop blank)",
   "checkpoint": "facebook/mms-1b-all@3d33597edbdaaba14a8e858e2c8caa76e3cec0cd · sun",
   "predictions": {
-    "path": "/kaggle/working/asr-output/mms-1b-refinement/experiments/e1_baseline/predictions/test.json",
+    "path": "asr-output/mms-1b-refinement/experiments/e1_baseline/predictions/test.json",
     "sha256": "89aa4d1d665690c1c27c49670c242a5ede9862793d9cc47ad2d636a243d299f3"
   },
   "manifest": {
-    "path": "/tmp/sundanese-asr-mms-refinement/runs/notebook_data/preprocessed_manifest.csv",
+    "path": "notebook_data/preprocessed_manifest.csv",
     "sha256": "776aae8b24183a0d6f958ee893a7034d7b361c7aa61362a37985d340c1ca4c27"
   },
   "generated_at": "2026-11-29T06:25:41+00:00"

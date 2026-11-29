@@ -56,13 +56,13 @@
     }
   },
   "decoding": "greedy CTC (argmax per frame, collapse repeats, drop blank)",
-  "checkpoint": "/kaggle/working/asr-output/mms-1b-refinement/training/best",
+  "checkpoint": "asr-output/mms-1b-refinement/training/best",
   "predictions": {
-    "path": "/kaggle/working/asr-output/mms-1b-refinement/training/test.json",
+    "path": "asr-output/mms-1b-refinement/training/test.json",
     "sha256": "c06e5cd7692a0e987bcd02913438a44bafcf2f5f504ddaac962a550b17820754"
   },
   "manifest": {
-    "path": "/tmp/sundanese-asr-mms-refinement/runs/notebook_data/preprocessed_manifest.csv",
+    "path": "notebook_data/preprocessed_manifest.csv",
     "sha256": "776aae8b24183a0d6f958ee893a7034d7b361c7aa61362a37985d340c1ca4c27"
   },
   "generated_at": "2026-11-29T06:29:28+00:00"
