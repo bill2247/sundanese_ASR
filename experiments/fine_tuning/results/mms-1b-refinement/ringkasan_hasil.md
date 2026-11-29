@@ -2,11 +2,12 @@
 
 | Eksperimen | Keluaran | Status |
 | --- | --- | --- |
-| ASR siap pakai dan adaptasi | perbandingan_berpasangan.json | Lengkap |
+| ASR siap pakai dan adaptasi | [perbandingan_berpasangan.json](experiments/perbandingan_berpasangan.json), [laporan E1](experiments/e1_perbandingan_model.md) | Lengkap |
 | Laju belajar | [e2_e3.json](experiments/e2_e3.json), [laporan E2](experiments/e2_laju_belajar.md) | Lengkap |
 | Ekstraktor konvolusional | [e2_e3.json](experiments/e2_e3.json), [laporan E3](experiments/e3_ekstraktor.md) | Lengkap |
-| Jumlah data latih | e4_data_quantity.json | Lengkap |
-| Normalisasi transkripsi | e5_normalization.json | Lengkap |
+| Jumlah data latih | [e4_data_quantity.json](experiments/e4_data_quantity.json), [laporan E4](experiments/e4_jumlah_data.md) | Lengkap |
+| Normalisasi transkripsi | [e5_normalization.json](experiments/e5_normalization.json), [laporan E5](experiments/e5_normalisasi_transkripsi.md) | Lengkap |
+| Efisiensi inferensi | [Laporan E6](experiments/e6_efisiensi_inferensi.md) | Lengkap |
 
 Checkpoint epoch 21 mencapai WER 39.40% dan CER 21.21% pada 311 ujaran dari 3 penutur uji.
 

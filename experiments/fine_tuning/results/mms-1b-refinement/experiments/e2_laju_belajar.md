@@ -33,5 +33,5 @@ Laju `3e-5` dipakai pada pelatihan model utama karena memberikan WER validasi te
 ## Artefak
 
 - Data mentah E2 dan metrik per kondisi: [`e2_e3.json`](e2_e3.json).
-- Ringkasan angka E2 pada hasil evaluasi: [`ringkasan_evaluasi.md`](../../../error_analysis/results/mms-1b-refinement/ringkasan_evaluasi.md).
+- Ringkasan angka E2 pada hasil evaluasi: [`ringkasan_evaluasi.md`](../../../../error_analysis/results/mms-1b-refinement/ringkasan_evaluasi.md).
 - Konfigurasi pelatihan utama: [`training/run.json`](../training/run.json).
