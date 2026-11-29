@@ -1,0 +1,69 @@
+{
+  "label": "utama",
+  "split": "test",
+  "utterances": 311,
+  "speakers": 3,
+  "duration_seconds": 1793.523,
+  "wer": {
+    "rate": 0.4794943820224719,
+    "errors": 1707,
+    "reference_length": 3560,
+    "substitutions": 1445,
+    "deletions": 52,
+    "insertions": 210,
+    "correct": 2063,
+    "utterances": 311
+  },
+  "cer": {
+    "rate": 0.11450645258750917,
+    "errors": 2653,
+    "reference_length": 23169,
+    "substitutions": 937,
+    "deletions": 1118,
+    "insertions": 598,
+    "correct": 21114,
+    "utterances": 311
+  },
+  "normalization": {
+    "preset": "minimal",
+    "config": {
+      "unicode_form": "NFC",
+      "tag_policy": "keep",
+      "non_speech_tags": [
+        "noise",
+        "unclear",
+        "overlap",
+        "s"
+      ],
+      "lowercase": false,
+      "remove_punctuation": false,
+      "hyphen": "keep",
+      "apostrophe": "keep",
+      "fold_accents": false,
+      "remove_fillers": false,
+      "filler_words": [
+        "e",
+        "ee",
+        "eee",
+        "em",
+        "emm",
+        "hm",
+        "hmm",
+        "mm",
+        "uh",
+        "um"
+      ]
+    }
+  },
+  "decoding": "greedy CTC (argmax per frame, collapse repeats, drop blank)",
+  "checkpoint": "minimal",
+  "predictions": {
+    "path": "experiments/fine_tuning/results/mms-1b-refinement/training/test.json",
+    "sha256": "c06e5cd7692a0e987bcd02913438a44bafcf2f5f504ddaac962a550b17820754"
+  },
+  "manifest": {
+    "path": "/var/folders/1x/hfdcr7vd3mqb487l0z8bjxr40000gn/T/asr-rescore-jq7_86m4/sundanese_ASR/data/preprocessed/preprocessed_manifest.csv",
+    "sha256": "04c85989e0865ba1b193ba200d05175308618eb2a4635f7c544072c02f840739"
+  },
+  "generated_at": "2026-11-29T09:12:23+00:00"
+}

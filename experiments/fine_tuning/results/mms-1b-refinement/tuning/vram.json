@@ -1,0 +1,26 @@
+[
+  {
+    "top_layers": 8,
+    "encoder": "frozen",
+    "available": true,
+    "peak_vram_mib": 6235.0615234375
+  },
+  {
+    "top_layers": 16,
+    "encoder": "frozen",
+    "available": true,
+    "peak_vram_mib": 8698.17919921875
+  },
+  {
+    "top_layers": 24,
+    "encoder": "frozen",
+    "available": true,
+    "peak_vram_mib": 11161.6015625
+  },
+  {
+    "top_layers": 16,
+    "encoder": "unfrozen",
+    "available": true,
+    "peak_vram_mib": 8740.0185546875
+  }
+]

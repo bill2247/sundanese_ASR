@@ -1,0 +1,1714 @@
+{
+  "per_utterance": {
+    "wer": {
+      "count": 311,
+      "mean": 0.7511939715201624,
+      "median": 0.6521739130434783,
+      "min": 0.16666666666666666,
+      "max": 2.0,
+      "perfect": 0,
+      "at_least_100pct": 117
+    },
+    "cer": {
+      "count": 311,
+      "mean": 0.41267391435105705,
+      "median": 0.2894736842105263,
+      "min": 0.02857142857142857,
+      "max": 1.3076923076923077,
+      "perfect": 0,
+      "at_least_100pct": 13
+    },
+    "empty_hypotheses": 0
+  },
+  "words": {
+    "error_span_types": {
+      "other": 456,
+      "near_miss": 818,
+      "segmentation": 33
+    },
+    "error_span_examples": {
+      "other": [
+        {
+          "record_id": "K04:S08:S08_T01_001.wav",
+          "type": "other",
+          "reference": "Halo,",
+          "hypothesis": "alu",
+          "ops": "S"
+        },
+        {
+          "record_id": "K04:S08:S08_T01_003.wav",
+          "type": "other",
+          "reference": "abdi",
+          "hypothesis": "api",
+          "ops": "S"
+        },
+        {
+          "record_id": "K04:S08:S08_T01_005.wav",
+          "type": "other",
+          "reference": "nuju",
+          "hypothesis": "nujung",
+          "ops": "S"
+        },
+        {
+          "record_id": "K04:S08:S08_T01_006.wav",
+          "type": "other",
+          "reference": "Jadi,",
+          "hypothesis": "jadi",
+          "ops": "S"
+        },
+        {
+          "record_id": "K04:S08:S08_T01_008.wav",
+          "type": "other",
+          "reference": "kadang-kadang",
+          "hypothesis": "kadang kadan",
+          "ops": "SI"
+        },
+        {
+          "record_id": "K04:S08:S08_T01_009.wav",
+          "type": "other",
+          "reference": "Abdi",
+          "hypothesis": "abbdi",
+          "ops": "S"
+        },
+        {
+          "record_id": "K04:S08:S08_T01_009.wav",
+          "type": "other",
+          "reference": "Cirebon.",
+          "hypothesis": "cirbon",
+          "ops": "S"
+        },
+        {
+          "record_id": "K04:S08:S08_T01_010.wav",
+          "type": "other",
+          "reference": "Bapa abdi",
+          "hypothesis": "bapaabdi",
+          "ops": "DS"
+        },
+        {
+          "record_id": "K04:S08:S08_T01_010.wav",
+          "type": "other",
+          "reference": "Cirebon,",
+          "hypothesis": "cirebun",
+          "ops": "S"
+        },
+        {
+          "record_id": "K04:S08:S08_T01_011.wav",
+          "type": "other",
+          "reference": "",
+          "hypothesis": "itu",
+          "ops": "I"
+        },
+        {
+          "record_id": "K04:S08:S08_T01_011.wav",
+          "type": "other",
+          "reference": "ti",
+          "hypothesis": "tiga",
+          "ops": "S"
+        },
+        {
+          "record_id": "K04:S08:S08_T01_011.wav",
+          "type": "other",
+          "reference": "Jawa Tengah.",
+          "hypothesis": "ja",
+          "ops": "SD"
+        },
+        {
+          "record_id": "K04:S08:S08_T01_012.wav",
+          "type": "other",
+          "reference": "Bapa",
+          "hypothesis": "atengah bapah",
+          "ops": "IS"
+        },
+        {
+          "record_id": "K04:S08:S08_T01_013.wav",
+          "type": "other",
+          "reference": "",
+          "hypothesis": "ng",
+          "ops": "I"
+        },
+        {
+          "record_id": "K04:S08:S08_T01_013.wav",
+          "type": "other",
+          "reference": "ibu rumah tangga.",
+          "hypothesis": "iburu mahtang",
+          "ops": "SDS"
+        }
+      ],
+      "near_miss": [
+        {
+          "record_id": "K04:S08:S08_T01_001.wav",
+          "type": "near_miss",
+          "reference": "perkenalkeun,",
+          "hypothesis": "perkenalkeun",
+          "ops": "S"
+        },
+        {
+          "record_id": "K04:S08:S08_T01_001.wav",
+          "type": "near_miss",
+          "reference": "Sabil.",
+          "hypothesis": "sabil",
+          "ops": "S"
+        },
+        {
+          "record_id": "K04:S08:S08_T01_002.wav",
+          "type": "near_miss",
+          "reference": "Umur",
+          "hypothesis": "umur",
+          "ops": "S"
+        },
+        {
+          "record_id": "K04:S08:S08_T01_002.wav",
+          "type": "near_miss",
+          "reference": "taun.",
+          "hypothesis": "taun",
+          "ops": "S"
+        },
+        {
+          "record_id": "K04:S08:S08_T01_003.wav",
+          "type": "near_miss",
+          "reference": "Ayeuna",
+          "hypothesis": "ayeuna",
+          "ops": "S"
+        },
+        {
+          "record_id": "K04:S08:S08_T01_003.wav",
+          "type": "near_miss",
+          "reference": "kuliah",
+          "hypothesis": "kulia",
+          "ops": "S"
+        },
+        {
+          "record_id": "K04:S08:S08_T01_003.wav",
+          "type": "near_miss",
+          "reference": "Institut",
+          "hypothesis": "institeut",
+          "ops": "S"
+        },
+        {
+          "record_id": "K04:S08:S08_T01_003.wav",
+          "type": "near_miss",
+          "reference": "Téknologi",
+          "hypothesis": "teknologi",
+          "ops": "S"
+        },
+        {
+          "record_id": "K04:S08:S08_T01_003.wav",
+          "type": "near_miss",
+          "reference": "Bandung,",
+          "hypothesis": "bandung",
+          "ops": "S"
+        },
+        {
+          "record_id": "K04:S08:S08_T01_004.wav",
+          "type": "near_miss",
+          "reference": "Téknik",
+          "hypothesis": "teknik",
+          "ops": "S"
+        },
+        {
+          "record_id": "K04:S08:S08_T01_004.wav",
+          "type": "near_miss",
+          "reference": "Informatika.",
+          "hypothesis": "informatika",
+          "ops": "S"
+        },
+        {
+          "record_id": "K04:S08:S08_T01_005.wav",
+          "type": "near_miss",
+          "reference": "Abdi",
+          "hypothesis": "abdi",
+          "ops": "S"
+        },
+        {
+          "record_id": "K04:S08:S08_T01_005.wav",
+          "type": "near_miss",
+          "reference": "ayeuna",
+          "hypothesis": "ayana",
+          "ops": "S"
+        },
+        {
+          "record_id": "K04:S08:S08_T01_005.wav",
+          "type": "near_miss",
+          "reference": "genep.",
+          "hypothesis": "genep",
+          "ops": "S"
+        },
+        {
+          "record_id": "K04:S08:S08_T01_006.wav",
+          "type": "near_miss",
+          "reference": "sapopoéna",
+          "hypothesis": "sapopoena",
+          "ops": "S"
+        }
+      ],
+      "segmentation": [
+        {
+          "record_id": "K04:S08:S08_T02_007.wav",
+          "type": "segmentation",
+          "reference": "hudang",
+          "hypothesis": "hu dang",
+          "ops": "IS"
+        },
+        {
+          "record_id": "K04:S08:S08_T02_010.wav",
+          "type": "segmentation",
+          "reference": "dibawa",
+          "hypothesis": "di bawa",
+          "ops": "IS"
+        },
+        {
+          "record_id": "K08:S05:S05_T01_001.wav",
+          "type": "segmentation",
+          "reference": "hudang",
+          "hypothesis": "huda ng",
+          "ops": "SI"
+        },
+        {
+          "record_id": "K08:S05:S05_T01_002.wav",
+          "type": "segmentation",
+          "reference": "lumayan",
+          "hypothesis": "lu mayan",
+          "ops": "IS"
+        },
+        {
+          "record_id": "K08:S05:S05_T01_007.wav",
+          "type": "segmentation",
+          "reference": "ka geréja",
+          "hypothesis": "kage réja",
+          "ops": "SS"
+        },
+        {
+          "record_id": "K08:S05:S05_T01_008.wav",
+          "type": "segmentation",
+          "reference": "pangsibukna",
+          "hypothesis": "pang sibukna",
+          "ops": "IS"
+        },
+        {
+          "record_id": "K08:S05:S05_T01_009.wav",
+          "type": "segmentation",
+          "reference": "kamajuan",
+          "hypothesis": "ka majuan",
+          "ops": "IS"
+        },
+        {
+          "record_id": "K08:S05:S05_T02_001.wav",
+          "type": "segmentation",
+          "reference": "di imah",
+          "hypothesis": "dii mah",
+          "ops": "SS"
+        },
+        {
+          "record_id": "K08:S05:S05_T02_001.wav",
+          "type": "segmentation",
+          "reference": "kumaha",
+          "hypothesis": "ku maha",
+          "ops": "IS"
+        },
+        {
+          "record_id": "K08:S05:S05_T02_004.wav",
+          "type": "segmentation",
+          "reference": "naséhat",
+          "hypothesis": "na séhat",
+          "ops": "IS"
+        },
+        {
+          "record_id": "K08:S05:S05_T02_009.wav",
+          "type": "segmentation",
+          "reference": "ka luar",
+          "hypothesis": "kaluar",
+          "ops": "DS"
+        },
+        {
+          "record_id": "K08:S05:S05_T02_010.wav",
+          "type": "segmentation",
+          "reference": "nyieun kenangan",
+          "hypothesis": "nyieunkenangan",
+          "ops": "DS"
+        },
+        {
+          "record_id": "K08:S05:S05_T03_003.wav",
+          "type": "segmentation",
+          "reference": "ka jadi",
+          "hypothesis": "kajadi",
+          "ops": "DS"
+        },
+        {
+          "record_id": "K08:S05:S05_T03_003.wav",
+          "type": "segmentation",
+          "reference": "dibungkus",
+          "hypothesis": "di bungkus",
+          "ops": "IS"
+        },
+        {
+          "record_id": "K08:S05:S05_T03_007.wav",
+          "type": "segmentation",
+          "reference": "mun dahar",
+          "hypothesis": "mundahar",
+          "ops": "DS"
+        }
+      ]
+    },
+    "top_substitutions": [
+      {
+        "reference": "Abdi",
+        "hypothesis": "abdi",
+        "count": 15
+      },
+      {
+        "reference": "Mun",
+        "hypothesis": "mun",
+        "count": 15
+      },
+      {
+        "reference": "Nu",
+        "hypothesis": "nu",
+        "count": 12
+      },
+      {
+        "reference": "Ari",
+        "hypothesis": "ari",
+        "count": 10
+      },
+      {
+        "reference": "Di",
+        "hypothesis": "di",
+        "count": 9
+      },
+      {
+        "reference": "Lamun",
+        "hypothesis": "lamun",
+        "count": 8
+      },
+      {
+        "reference": "manéh",
+        "hypothesis": "anjeun",
+        "count": 8
+      },
+      {
+        "reference": "Aya",
+        "hypothesis": "aya",
+        "count": 7
+      },
+      {
+        "reference": "naon?",
+        "hypothesis": "naon",
+        "count": 7
+      },
+      {
+        "reference": "Kadang",
+        "hypothesis": "kadang",
+        "count": 7
+      },
+      {
+        "reference": "Ti",
+        "hypothesis": "ti",
+        "count": 7
+      },
+      {
+        "reference": "Tapi",
+        "hypothesis": "tapi",
+        "count": 6
+      },
+      {
+        "reference": "deui,",
+        "hypothesis": "deui",
+        "count": 6
+      },
+      {
+        "reference": "Sok",
+        "hypothesis": "sok",
+        "count": 6
+      },
+      {
+        "reference": "sorangan.",
+        "hypothesis": "sorangan",
+        "count": 6
+      },
+      {
+        "reference": "Naon",
+        "hypothesis": "naon",
+        "count": 6
+      },
+      {
+        "reference": "Ayeuna",
+        "hypothesis": "ayeuna",
+        "count": 5
+      },
+      {
+        "reference": "kuliah,",
+        "hypothesis": "kuliah",
+        "count": 5
+      },
+      {
+        "reference": "Cing",
+        "hypothesis": "cing",
+        "count": 5
+      },
+      {
+        "reference": "waé?",
+        "hypothesis": "waé",
+        "count": 5
+      },
+      {
+        "reference": "Sanggeus",
+        "hypothesis": "sanggeus",
+        "count": 5
+      },
+      {
+        "reference": "deui.",
+        "hypothesis": "deui",
+        "count": 5
+      },
+      {
+        "reference": "abdi,",
+        "hypothesis": "abdi",
+        "count": 4
+      },
+      {
+        "reference": "Bapa",
+        "hypothesis": "bapa",
+        "count": 4
+      },
+      {
+        "reference": "Indung.",
+        "hypothesis": "indung",
+        "count": 4
+      },
+      {
+        "reference": "Indung",
+        "hypothesis": "indung",
+        "count": 4
+      },
+      {
+        "reference": "pisan.",
+        "hypothesis": "pisan",
+        "count": 4
+      },
+      {
+        "reference": "Sanajan",
+        "hypothesis": "sanajan",
+        "count": 4
+      },
+      {
+        "reference": "Éta",
+        "hypothesis": "éta",
+        "count": 4
+      },
+      {
+        "reference": "Sunda",
+        "hypothesis": "sunda",
+        "count": 4
+      }
+    ],
+    "top_deletions": [
+      {
+        "word": "ka",
+        "count": 9
+      },
+      {
+        "word": "abdi",
+        "count": 7
+      },
+      {
+        "word": "keur",
+        "count": 5
+      },
+      {
+        "word": "di",
+        "count": 4
+      },
+      {
+        "word": "ku",
+        "count": 4
+      },
+      {
+        "word": "nu",
+        "count": 4
+      },
+      {
+        "word": "téh",
+        "count": 3
+      },
+      {
+        "word": "jeung",
+        "count": 3
+      },
+      {
+        "word": "rumah",
+        "count": 2
+      },
+      {
+        "word": "abdi.",
+        "count": 2
+      },
+      {
+        "word": "imah,",
+        "count": 2
+      },
+      {
+        "word": "wawuh,",
+        "count": 2
+      },
+      {
+        "word": "kuliah.",
+        "count": 2
+      },
+      {
+        "word": "ngan",
+        "count": 2
+      },
+      {
+        "word": "nyieun",
+        "count": 2
+      },
+      {
+        "word": "éta.",
+        "count": 2
+      },
+      {
+        "word": "babarengan.",
+        "count": 2
+      },
+      {
+        "word": "ngeunaan",
+        "count": 2
+      },
+      {
+        "word": "mah",
+        "count": 2
+      },
+      {
+        "word": "sok",
+        "count": 2
+      },
+      {
+        "word": "Bapa",
+        "count": 1
+      },
+      {
+        "word": "Tengah.",
+        "count": 1
+      },
+      {
+        "word": "leutik.",
+        "count": 1
+      },
+      {
+        "word": "hiji.",
+        "count": 1
+      },
+      {
+        "word": "Jawa,",
+        "count": 1
+      },
+      {
+        "word": "sering",
+        "count": 1
+      },
+      {
+        "word": "santai.",
+        "count": 1
+      },
+      {
+        "word": "ngarasa",
+        "count": 1
+      },
+      {
+        "word": "isuk-isuk.",
+        "count": 1
+      },
+      {
+        "word": "sarua,",
+        "count": 1
+      }
+    ],
+    "top_insertions": [
+      {
+        "word": "di",
+        "count": 14
+      },
+      {
+        "word": "na",
+        "count": 10
+      },
+      {
+        "word": "abdi",
+        "count": 9
+      },
+      {
+        "word": "ka",
+        "count": 8
+      },
+      {
+        "word": "ci",
+        "count": 7
+      },
+      {
+        "word": "masing",
+        "count": 5
+      },
+      {
+        "word": "isuk",
+        "count": 4
+      },
+      {
+        "word": "kuliah",
+        "count": 4
+      },
+      {
+        "word": "ku",
+        "count": 4
+      },
+      {
+        "word": "ti",
+        "count": 3
+      },
+      {
+        "word": "hiji",
+        "count": 3
+      },
+      {
+        "word": "kadang",
+        "count": 3
+      },
+      {
+        "word": "aya",
+        "count": 3
+      },
+      {
+        "word": "oge",
+        "count": 3
+      },
+      {
+        "word": "jeung",
+        "count": 3
+      },
+      {
+        "word": "lamun",
+        "count": 3
+      },
+      {
+        "word": "keur",
+        "count": 3
+      },
+      {
+        "word": "jalan",
+        "count": 3
+      },
+      {
+        "word": "rupa",
+        "count": 3
+      },
+      {
+        "word": "ng",
+        "count": 2
+      },
+      {
+        "word": "ga",
+        "count": 2
+      },
+      {
+        "word": "i",
+        "count": 2
+      },
+      {
+        "word": "mah",
+        "count": 2
+      },
+      {
+        "word": "eur",
+        "count": 2
+      },
+      {
+        "word": "ma",
+        "count": 2
+      },
+      {
+        "word": "a",
+        "count": 2
+      },
+      {
+        "word": "waktu",
+        "count": 2
+      },
+      {
+        "word": "keun",
+        "count": 2
+      },
+      {
+        "word": "s",
+        "count": 2
+      },
+      {
+        "word": "gi",
+        "count": 2
+      }
+    ],
+    "most_misrecognized_words": [
+      {
+        "word": "abdi",
+        "occurrences": 107,
+        "errors": 31,
+        "error_rate": 0.2897196261682243,
+        "train_count": 407
+      },
+      {
+        "word": "jeung",
+        "occurrences": 88,
+        "errors": 25,
+        "error_rate": 0.2840909090909091,
+        "train_count": 192
+      },
+      {
+        "word": "Abdi",
+        "occurrences": 21,
+        "errors": 21,
+        "error_rate": 1.0,
+        "train_count": 60
+      },
+      {
+        "word": "Lamun",
+        "occurrences": 16,
+        "errors": 16,
+        "error_rate": 1.0,
+        "train_count": 10
+      },
+      {
+        "word": "Mun",
+        "occurrences": 16,
+        "errors": 16,
+        "error_rate": 1.0,
+        "train_count": 26
+      },
+      {
+        "word": "anu",
+        "occurrences": 42,
+        "errors": 16,
+        "error_rate": 0.38095238095238093,
+        "train_count": 225
+      },
+      {
+        "word": "ka",
+        "occurrences": 34,
+        "errors": 14,
+        "error_rate": 0.4117647058823529,
+        "train_count": 188
+      },
+      {
+        "word": "keur",
+        "occurrences": 28,
+        "errors": 13,
+        "error_rate": 0.4642857142857143,
+        "train_count": 84
+      },
+      {
+        "word": "Ari",
+        "occurrences": 12,
+        "errors": 12,
+        "error_rate": 1.0,
+        "train_count": 30
+      },
+      {
+        "word": "Nu",
+        "occurrences": 12,
+        "errors": 12,
+        "error_rate": 1.0,
+        "train_count": 17
+      },
+      {
+        "word": "ogé",
+        "occurrences": 25,
+        "errors": 11,
+        "error_rate": 0.44,
+        "train_count": 103
+      },
+      {
+        "word": "di",
+        "occurrences": 26,
+        "errors": 11,
+        "error_rate": 0.4230769230769231,
+        "train_count": 254
+      },
+      {
+        "word": "Di",
+        "occurrences": 10,
+        "errors": 10,
+        "error_rate": 1.0,
+        "train_count": 12
+      },
+      {
+        "word": "Sanggeus",
+        "occurrences": 10,
+        "errors": 10,
+        "error_rate": 1.0,
+        "train_count": 13
+      },
+      {
+        "word": "henteu",
+        "occurrences": 17,
+        "errors": 10,
+        "error_rate": 0.5882352941176471,
+        "train_count": 13
+      },
+      {
+        "word": "aya",
+        "occurrences": 56,
+        "errors": 10,
+        "error_rate": 0.17857142857142858,
+        "train_count": 226
+      },
+      {
+        "word": "nu",
+        "occurrences": 81,
+        "errors": 10,
+        "error_rate": 0.12345679012345678,
+        "train_count": 157
+      },
+      {
+        "word": "kuliah,",
+        "occurrences": 9,
+        "errors": 9,
+        "error_rate": 1.0,
+        "train_count": 16
+      },
+      {
+        "word": "Aya",
+        "occurrences": 8,
+        "errors": 8,
+        "error_rate": 1.0,
+        "train_count": 4
+      },
+      {
+        "word": "Bapa",
+        "occurrences": 8,
+        "errors": 8,
+        "error_rate": 1.0,
+        "train_count": 1
+      },
+      {
+        "word": "Ti",
+        "occurrences": 8,
+        "errors": 8,
+        "error_rate": 1.0,
+        "train_count": 9
+      },
+      {
+        "word": "manéh",
+        "occurrences": 11,
+        "errors": 8,
+        "error_rate": 0.7272727272727273,
+        "train_count": 0
+      },
+      {
+        "word": "kadaharan",
+        "occurrences": 17,
+        "errors": 8,
+        "error_rate": 0.47058823529411764,
+        "train_count": 30
+      },
+      {
+        "word": "lamun",
+        "occurrences": 17,
+        "errors": 8,
+        "error_rate": 0.47058823529411764,
+        "train_count": 22
+      },
+      {
+        "word": "kuliah",
+        "occurrences": 21,
+        "errors": 8,
+        "error_rate": 0.38095238095238093,
+        "train_count": 55
+      },
+      {
+        "word": "bisa",
+        "occurrences": 27,
+        "errors": 8,
+        "error_rate": 0.2962962962962963,
+        "train_count": 86
+      },
+      {
+        "word": "Kadang",
+        "occurrences": 7,
+        "errors": 7,
+        "error_rate": 1.0,
+        "train_count": 4
+      },
+      {
+        "word": "Kadang-kadang",
+        "occurrences": 7,
+        "errors": 7,
+        "error_rate": 1.0,
+        "train_count": 5
+      },
+      {
+        "word": "Sanajan",
+        "occurrences": 7,
+        "errors": 7,
+        "error_rate": 1.0,
+        "train_count": 7
+      },
+      {
+        "word": "Tapi",
+        "occurrences": 7,
+        "errors": 7,
+        "error_rate": 1.0,
+        "train_count": 25
+      }
+    ],
+    "word_frequency_effect": [
+      {
+        "bucket": "unseen in train (0)",
+        "reference_tokens": 593,
+        "distinct_words": 463,
+        "token_error_rate": 0.836424957841484,
+        "substitutions": 484,
+        "deletions": 12
+      },
+      {
+        "bucket": "rare (1-2)",
+        "reference_tokens": 384,
+        "distinct_words": 255,
+        "token_error_rate": 0.7005208333333334,
+        "substitutions": 251,
+        "deletions": 18
+      },
+      {
+        "bucket": "uncommon (3-9)",
+        "reference_tokens": 645,
+        "distinct_words": 261,
+        "token_error_rate": 0.5658914728682171,
+        "substitutions": 338,
+        "deletions": 27
+      },
+      {
+        "bucket": "common (>=10)",
+        "reference_tokens": 1966,
+        "distinct_words": 200,
+        "token_error_rate": 0.33418107833163785,
+        "substitutions": 571,
+        "deletions": 86
+      }
+    ],
+    "character_confusions": [
+      {
+        "reference": "u",
+        "hypothesis": "a",
+        "count": 51
+      },
+      {
+        "reference": "A",
+        "hypothesis": "a",
+        "count": 48
+      },
+      {
+        "reference": "é",
+        "hypothesis": "e",
+        "count": 48
+      },
+      {
+        "reference": "a",
+        "hypothesis": "e",
+        "count": 47
+      },
+      {
+        "reference": "S",
+        "hypothesis": "s",
+        "count": 46
+      },
+      {
+        "reference": "a",
+        "hypothesis": "u",
+        "count": 46
+      },
+      {
+        "reference": "a",
+        "hypothesis": "<space>",
+        "count": 45
+      },
+      {
+        "reference": "-",
+        "hypothesis": "<space>",
+        "count": 41
+      },
+      {
+        "reference": "e",
+        "hypothesis": "a",
+        "count": 40
+      },
+      {
+        "reference": "<space>",
+        "hypothesis": "a",
+        "count": 36
+      },
+      {
+        "reference": "i",
+        "hypothesis": "a",
+        "count": 33
+      },
+      {
+        "reference": "a",
+        "hypothesis": "i",
+        "count": 32
+      },
+      {
+        "reference": "a",
+        "hypothesis": "n",
+        "count": 28
+      },
+      {
+        "reference": "n",
+        "hypothesis": "a",
+        "count": 26
+      },
+      {
+        "reference": "M",
+        "hypothesis": "m",
+        "count": 26
+      },
+      {
+        "reference": "T",
+        "hypothesis": "t",
+        "count": 25
+      },
+      {
+        "reference": "N",
+        "hypothesis": "n",
+        "count": 25
+      },
+      {
+        "reference": "n",
+        "hypothesis": "<space>",
+        "count": 22
+      },
+      {
+        "reference": "K",
+        "hypothesis": "k",
+        "count": 21
+      },
+      {
+        "reference": "g",
+        "hypothesis": "a",
+        "count": 21
+      },
+      {
+        "reference": "B",
+        "hypothesis": "b",
+        "count": 19
+      },
+      {
+        "reference": "a",
+        "hypothesis": "g",
+        "count": 19
+      },
+      {
+        "reference": "<space>",
+        "hypothesis": "e",
+        "count": 17
+      },
+      {
+        "reference": "g",
+        "hypothesis": "<space>",
+        "count": 17
+      },
+      {
+        "reference": "J",
+        "hypothesis": "j",
+        "count": 16
+      },
+      {
+        "reference": "u",
+        "hypothesis": "<space>",
+        "count": 16
+      },
+      {
+        "reference": "a",
+        "hypothesis": "o",
+        "count": 16
+      },
+      {
+        "reference": "s",
+        "hypothesis": "u",
+        "count": 16
+      },
+      {
+        "reference": "I",
+        "hypothesis": "i",
+        "count": 15
+      },
+      {
+        "reference": "D",
+        "hypothesis": "d",
+        "count": 15
+      }
+    ],
+    "character_deletions": [
+      {
+        "character": ",",
+        "count": 224
+      },
+      {
+        "character": ".",
+        "count": 221
+      },
+      {
+        "character": "a",
+        "count": 169
+      },
+      {
+        "character": "<space>",
+        "count": 157
+      },
+      {
+        "character": "u",
+        "count": 122
+      },
+      {
+        "character": "n",
+        "count": 113
+      },
+      {
+        "character": "g",
+        "count": 70
+      },
+      {
+        "character": "k",
+        "count": 64
+      },
+      {
+        "character": "i",
+        "count": 62
+      },
+      {
+        "character": "e",
+        "count": 57
+      },
+      {
+        "character": "d",
+        "count": 50
+      },
+      {
+        "character": "h",
+        "count": 49
+      },
+      {
+        "character": "s",
+        "count": 45
+      },
+      {
+        "character": "l",
+        "count": 42
+      },
+      {
+        "character": "r",
+        "count": 39
+      },
+      {
+        "character": "m",
+        "count": 38
+      },
+      {
+        "character": "?",
+        "count": 37
+      },
+      {
+        "character": "b",
+        "count": 36
+      },
+      {
+        "character": "t",
+        "count": 30
+      },
+      {
+        "character": "é",
+        "count": 29
+      },
+      {
+        "character": "o",
+        "count": 27
+      },
+      {
+        "character": "p",
+        "count": 21
+      },
+      {
+        "character": "w",
+        "count": 19
+      },
+      {
+        "character": "y",
+        "count": 14
+      },
+      {
+        "character": "j",
+        "count": 12
+      },
+      {
+        "character": "-",
+        "count": 8
+      },
+      {
+        "character": "S",
+        "count": 8
+      },
+      {
+        "character": "K",
+        "count": 4
+      },
+      {
+        "character": "A",
+        "count": 4
+      },
+      {
+        "character": "c",
+        "count": 3
+      }
+    ],
+    "character_insertions": [
+      {
+        "character": "<space>",
+        "count": 198
+      },
+      {
+        "character": "a",
+        "count": 116
+      },
+      {
+        "character": "e",
+        "count": 90
+      },
+      {
+        "character": "n",
+        "count": 87
+      },
+      {
+        "character": "u",
+        "count": 60
+      },
+      {
+        "character": "i",
+        "count": 53
+      },
+      {
+        "character": "k",
+        "count": 41
+      },
+      {
+        "character": "h",
+        "count": 40
+      },
+      {
+        "character": "g",
+        "count": 38
+      },
+      {
+        "character": "l",
+        "count": 35
+      },
+      {
+        "character": "s",
+        "count": 35
+      },
+      {
+        "character": "t",
+        "count": 33
+      },
+      {
+        "character": "r",
+        "count": 31
+      },
+      {
+        "character": "d",
+        "count": 27
+      },
+      {
+        "character": "o",
+        "count": 25
+      },
+      {
+        "character": "p",
+        "count": 24
+      },
+      {
+        "character": "j",
+        "count": 24
+      },
+      {
+        "character": "b",
+        "count": 22
+      },
+      {
+        "character": "m",
+        "count": 20
+      },
+      {
+        "character": "y",
+        "count": 12
+      },
+      {
+        "character": "w",
+        "count": 7
+      },
+      {
+        "character": "c",
+        "count": 4
+      },
+      {
+        "character": "é",
+        "count": 3
+      },
+      {
+        "character": "f",
+        "count": 1
+      }
+    ],
+    "min_occurrences_for_word_ranking": 3
+  },
+  "breakdowns": {
+    "speaker": [
+      {
+        "group": "K04:S08",
+        "utterances": 183,
+        "speakers": 1,
+        "duration_seconds": 592.643,
+        "reference_words": 1101,
+        "wer": 0.92188919164396,
+        "cer": 0.6048760555706891,
+        "substitutions": 722,
+        "deletions": 109,
+        "insertions": 184
+      },
+      {
+        "group": "K08:S06",
+        "utterances": 62,
+        "speakers": 1,
+        "duration_seconds": 587.278,
+        "reference_words": 1137,
+        "wer": 0.4239226033421284,
+        "cer": 0.08160062769713614,
+        "substitutions": 420,
+        "deletions": 10,
+        "insertions": 52
+      },
+      {
+        "group": "K08:S05",
+        "utterances": 66,
+        "speakers": 1,
+        "duration_seconds": 613.602,
+        "reference_words": 1350,
+        "wer": 0.41703703703703704,
+        "cer": 0.08154302670623145,
+        "substitutions": 502,
+        "deletions": 24,
+        "insertions": 37
+      }
+    ],
+    "source": [
+      {
+        "group": "K04",
+        "utterances": 183,
+        "speakers": 1,
+        "duration_seconds": 592.643,
+        "reference_words": 1101,
+        "wer": 0.92188919164396,
+        "cer": 0.6048760555706891,
+        "substitutions": 722,
+        "deletions": 109,
+        "insertions": 184
+      },
+      {
+        "group": "K08",
+        "utterances": 128,
+        "speakers": 2,
+        "duration_seconds": 1200.88,
+        "reference_words": 2487,
+        "wer": 0.4201849618013671,
+        "cer": 0.08157043305126929,
+        "substitutions": 922,
+        "deletions": 34,
+        "insertions": 89
+      }
+    ],
+    "gender": [
+      {
+        "group": "m",
+        "utterances": 249,
+        "speakers": 2,
+        "duration_seconds": 1206.245,
+        "reference_words": 2451,
+        "wer": 0.6438188494492044,
+        "cer": 0.3252362529333418,
+        "substitutions": 1224,
+        "deletions": 133,
+        "insertions": 221
+      },
+      {
+        "group": "f",
+        "utterances": 62,
+        "speakers": 1,
+        "duration_seconds": 587.278,
+        "reference_words": 1137,
+        "wer": 0.4239226033421284,
+        "cer": 0.08160062769713614,
+        "substitutions": 420,
+        "deletions": 10,
+        "insertions": 52
+      }
+    ],
+    "duration": [
+      {
+        "group": "<3 s",
+        "utterances": 78,
+        "speakers": 1,
+        "duration_seconds": 186.932,
+        "reference_words": 337,
+        "wer": 1.0148367952522255,
+        "cer": 0.6868131868131868,
+        "substitutions": 243,
+        "deletions": 35,
+        "insertions": 64
+      },
+      {
+        "group": "3-6 s",
+        "utterances": 123,
+        "speakers": 3,
+        "duration_seconds": 498.962,
+        "reference_words": 962,
+        "wer": 0.7920997920997921,
+        "cer": 0.47947994987468673,
+        "substitutions": 559,
+        "deletions": 78,
+        "insertions": 125
+      },
+      {
+        "group": ">=10 s",
+        "utterances": 60,
+        "speakers": 2,
+        "duration_seconds": 693.071,
+        "reference_words": 1403,
+        "wer": 0.421240199572345,
+        "cer": 0.07844218887908208,
+        "substitutions": 523,
+        "deletions": 13,
+        "insertions": 55
+      },
+      {
+        "group": "6-10 s",
+        "utterances": 50,
+        "speakers": 3,
+        "duration_seconds": 414.558,
+        "reference_words": 886,
+        "wer": 0.41196388261851014,
+        "cer": 0.08301625735039779,
+        "substitutions": 319,
+        "deletions": 17,
+        "insertions": 29
+      }
+    ],
+    "recording_quality": [
+      {
+        "group": "good",
+        "utterances": 311,
+        "speakers": 3,
+        "duration_seconds": 1793.523,
+        "reference_words": 3588,
+        "wer": 0.5741360089186176,
+        "cer": 0.24566498676005807,
+        "substitutions": 1644,
+        "deletions": 143,
+        "insertions": 273
+      }
+    ],
+    "environment": [
+      {
+        "group": "indoor, quiet",
+        "utterances": 311,
+        "speakers": 3,
+        "duration_seconds": 1793.523,
+        "reference_words": 3588,
+        "wer": 0.5741360089186176,
+        "cer": 0.24566498676005807,
+        "substitutions": 1644,
+        "deletions": 143,
+        "insertions": 273
+      }
+    ],
+    "audio_issues": [
+      {
+        "group": "none",
+        "utterances": 311,
+        "speakers": 3,
+        "duration_seconds": 1793.523,
+        "reference_words": 3588,
+        "wer": 0.5741360089186176,
+        "cer": 0.24566498676005807,
+        "substitutions": 1644,
+        "deletions": 143,
+        "insertions": 273
+      }
+    ],
+    "native_status": [
+      {
+        "group": "unknown",
+        "utterances": 183,
+        "speakers": 1,
+        "duration_seconds": 592.643,
+        "reference_words": 1101,
+        "wer": 0.92188919164396,
+        "cer": 0.6048760555706891,
+        "substitutions": 722,
+        "deletions": 109,
+        "insertions": 184
+      },
+      {
+        "group": "native",
+        "utterances": 128,
+        "speakers": 2,
+        "duration_seconds": 1200.88,
+        "reference_words": 2487,
+        "wer": 0.4201849618013671,
+        "cer": 0.08157043305126929,
+        "substitutions": 922,
+        "deletions": 34,
+        "insertions": 89
+      }
+    ],
+    "events": [
+      {
+        "group": "none",
+        "utterances": 183,
+        "speakers": 1,
+        "duration_seconds": 592.643,
+        "reference_words": 1101,
+        "wer": 0.92188919164396,
+        "cer": 0.6048760555706891,
+        "substitutions": 722,
+        "deletions": 109,
+        "insertions": 184
+      },
+      {
+        "group": "unknown",
+        "utterances": 128,
+        "speakers": 2,
+        "duration_seconds": 1200.88,
+        "reference_words": 2487,
+        "wer": 0.4201849618013671,
+        "cer": 0.08157043305126929,
+        "substitutions": 922,
+        "deletions": 34,
+        "insertions": 89
+      }
+    ],
+    "topic": [
+      {
+        "group": "T03",
+        "utterances": 60,
+        "speakers": 1,
+        "duration_seconds": 194.978,
+        "reference_words": 360,
+        "wer": 1.1083333333333334,
+        "cer": 0.796234309623431,
+        "substitutions": 296,
+        "deletions": 47,
+        "insertions": 56
+      },
+      {
+        "group": "T04",
+        "utterances": 21,
+        "speakers": 1,
+        "duration_seconds": 57.144,
+        "reference_words": 111,
+        "wer": 1.0990990990990992,
+        "cer": 0.7622841965471447,
+        "substitutions": 98,
+        "deletions": 10,
+        "insertions": 14
+      },
+      {
+        "group": "T02",
+        "utterances": 62,
+        "speakers": 1,
+        "duration_seconds": 203.477,
+        "reference_words": 364,
+        "wer": 0.9230769230769231,
+        "cer": 0.6049134111961337,
+        "substitutions": 222,
+        "deletions": 34,
+        "insertions": 80
+      },
+      {
+        "group": "T01",
+        "utterances": 40,
+        "speakers": 1,
+        "duration_seconds": 137.044,
+        "reference_words": 266,
+        "wer": 0.5939849624060151,
+        "cer": 0.2692307692307692,
+        "substitutions": 106,
+        "deletions": 18,
+        "insertions": 34
+      },
+      {
+        "group": "Food",
+        "utterances": 24,
+        "speakers": 2,
+        "duration_seconds": 231.097,
+        "reference_words": 474,
+        "wer": 0.4810126582278481,
+        "cer": 0.08955706433882961,
+        "substitutions": 193,
+        "deletions": 10,
+        "insertions": 25
+      },
+      {
+        "group": "Family",
+        "utterances": 30,
+        "speakers": 2,
+        "duration_seconds": 290.784,
+        "reference_words": 578,
+        "wer": 0.4186851211072664,
+        "cer": 0.08118864420270629,
+        "substitutions": 213,
+        "deletions": 9,
+        "insertions": 20
+      },
+      {
+        "group": "Hobby",
+        "utterances": 23,
+        "speakers": 2,
+        "duration_seconds": 195.748,
+        "reference_words": 417,
+        "wer": 0.4172661870503597,
+        "cer": 0.07930513595166164,
+        "substitutions": 150,
+        "deletions": 5,
+        "insertions": 19
+      },
+      {
+        "group": "Daily",
+        "utterances": 27,
+        "speakers": 2,
+        "duration_seconds": 270.0,
+        "reference_words": 562,
+        "wer": 0.39501779359430605,
+        "cer": 0.07488864142538976,
+        "substitutions": 198,
+        "deletions": 5,
+        "insertions": 19
+      },
+      {
+        "group": "Work_Education",
+        "utterances": 24,
+        "speakers": 2,
+        "duration_seconds": 213.252,
+        "reference_words": 456,
+        "wer": 0.3925438596491228,
+        "cer": 0.08383838383838384,
+        "substitutions": 168,
+        "deletions": 5,
+        "insertions": 6
+      }
+    ]
+  }
+}

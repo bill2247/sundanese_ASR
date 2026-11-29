@@ -1,0 +1,69 @@
+{
+  "label": "training",
+  "split": "test",
+  "utterances": 311,
+  "speakers": 3,
+  "duration_seconds": 1793.523,
+  "wer": {
+    "rate": 0.38244170096021946,
+    "errors": 1394,
+    "reference_length": 3645,
+    "substitutions": 985,
+    "deletions": 168,
+    "insertions": 241,
+    "correct": 2492,
+    "utterances": 311
+  },
+  "cer": {
+    "rate": 0.20810692375109552,
+    "errors": 4749,
+    "reference_length": 22820,
+    "substitutions": 2314,
+    "deletions": 1303,
+    "insertions": 1132,
+    "correct": 19203,
+    "utterances": 311
+  },
+  "normalization": {
+    "preset": "fold_accents",
+    "config": {
+      "unicode_form": "NFC",
+      "tag_policy": "unwrap",
+      "non_speech_tags": [
+        "noise",
+        "unclear",
+        "overlap",
+        "s"
+      ],
+      "lowercase": true,
+      "remove_punctuation": true,
+      "hyphen": "space",
+      "apostrophe": "remove",
+      "fold_accents": true,
+      "remove_fillers": false,
+      "filler_words": [
+        "e",
+        "ee",
+        "eee",
+        "em",
+        "emm",
+        "hm",
+        "hmm",
+        "mm",
+        "uh",
+        "um"
+      ]
+    }
+  },
+  "decoding": "greedy CTC (argmax per frame, collapse repeats, drop blank)",
+  "checkpoint": "/kaggle/working/asr-output/mms-1b-refinement/training/best",
+  "predictions": {
+    "path": "/kaggle/working/asr-output/mms-1b-refinement/training/test.json",
+    "sha256": "c06e5cd7692a0e987bcd02913438a44bafcf2f5f504ddaac962a550b17820754"
+  },
+  "manifest": {
+    "path": "/tmp/sundanese-asr-mms-refinement/runs/notebook_data/preprocessed_manifest.csv",
+    "sha256": "776aae8b24183a0d6f958ee893a7034d7b361c7aa61362a37985d340c1ca4c27"
+  },
+  "generated_at": "2026-11-29T06:29:34+00:00"
+}

@@ -1,0 +1,35 @@
+{
+  "protocol": {
+    "manifest_sha256": "776aae8b24183a0d6f958ee893a7034d7b361c7aa61362a37985d340c1ca4c27",
+    "revision": "3d33597edbdaaba14a8e858e2c8caa76e3cec0cd",
+    "seed": 42,
+    "batch_size": 1,
+    "language": "sun"
+  },
+  "validation_before": {
+    "loss": 1.2717886158175724,
+    "wer": 0.5226221079691517,
+    "cer": 0.16164927111187785,
+    "by_source": {
+      "K04": {
+        "wer": 0.7287081339712919,
+        "cer": 0.274613648202813
+      },
+      "K08": {
+        "wer": 0.2833333333333333,
+        "cer": 0.050137127185464515
+      }
+    },
+    "blank_frame_rate": 0.7647192357983438,
+    "word_delimiter_frame_rate": 0.05159450820862996,
+    "empty_prediction_rate": 0.0,
+    "predicted_word_ratio": 0.944987146529563
+  },
+  "added_train_characters": [
+    "v",
+    "x",
+    "é"
+  ],
+  "baseline_vocab_size": 41,
+  "adapted_vocab_size": 44
+}

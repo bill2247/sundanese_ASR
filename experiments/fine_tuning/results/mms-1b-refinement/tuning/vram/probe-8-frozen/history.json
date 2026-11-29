@@ -1,0 +1,52 @@
+[
+  {
+    "epoch": 1,
+    "train_loss": 17.71621322631836,
+    "loss": 15.371335983276367,
+    "wer": 1.434782608695652,
+    "cer": 0.7086092715231788,
+    "by_source": {
+      "K08": {
+        "wer": 1.434782608695652,
+        "cer": 0.7086092715231788
+      }
+    },
+    "blank_frame_rate": 0.0026905829596412557,
+    "word_delimiter_frame_rate": 0.9623318385650225,
+    "empty_prediction_rate": 0.0,
+    "predicted_word_ratio": 1.434782608695652,
+    "feature_parameters": 0,
+    "trainable_parameters": 157456669,
+    "learning_rate_start": 3e-05,
+    "next_learning_rate": 3e-05,
+    "optimizer_attempts": 1,
+    "overflow_steps": 0,
+    "max_head_grad_norm": 39.52848815917969,
+    "max_backbone_grad_norm": 12.475675582885742,
+    "learning_rates": {
+      "backbone": 3e-05,
+      "head": 0.0003
+    },
+    "next_learning_rates": {
+      "backbone": 3e-05,
+      "head": 0.0003
+    },
+    "train_monitor": {
+      "loss": 13.893138408660889,
+      "wer": 1.5660377358490567,
+      "cer": 0.6986301369863014,
+      "by_source": {
+        "K08": {
+          "wer": 1.5660377358490567,
+          "cer": 0.6986301369863014
+        }
+      },
+      "blank_frame_rate": 0.001041124414367517,
+      "word_delimiter_frame_rate": 0.9526288391462779,
+      "empty_prediction_rate": 0.0,
+      "predicted_word_ratio": 1.5660377358490567
+    },
+    "peak_vram_mib": 6235.0615234375,
+    "epoch_seconds": 4.141972298000155
+  }
+]

@@ -1,0 +1,69 @@
+{
+  "label": "data-100",
+  "split": "test",
+  "utterances": 311,
+  "speakers": 3,
+  "duration_seconds": 1793.523,
+  "wer": {
+    "rate": 0.4194787379972565,
+    "errors": 1529,
+    "reference_length": 3645,
+    "substitutions": 1124,
+    "deletions": 167,
+    "insertions": 238,
+    "correct": 2354,
+    "utterances": 311
+  },
+  "cer": {
+    "rate": 0.2163453111305872,
+    "errors": 4937,
+    "reference_length": 22820,
+    "substitutions": 2553,
+    "deletions": 1315,
+    "insertions": 1069,
+    "correct": 18952,
+    "utterances": 311
+  },
+  "normalization": {
+    "preset": "default",
+    "config": {
+      "unicode_form": "NFC",
+      "tag_policy": "unwrap",
+      "non_speech_tags": [
+        "noise",
+        "unclear",
+        "overlap",
+        "s"
+      ],
+      "lowercase": true,
+      "remove_punctuation": true,
+      "hyphen": "space",
+      "apostrophe": "remove",
+      "fold_accents": false,
+      "remove_fillers": false,
+      "filler_words": [
+        "e",
+        "ee",
+        "eee",
+        "em",
+        "emm",
+        "hm",
+        "hmm",
+        "mm",
+        "uh",
+        "um"
+      ]
+    }
+  },
+  "decoding": "greedy CTC (argmax per frame, collapse repeats, drop blank)",
+  "checkpoint": "facebook/mms-1b · 100% data latih",
+  "predictions": {
+    "path": "/kaggle/working/asr-output/mms-1b-refinement/experiments/data_quantity/data-100/test.json",
+    "sha256": "25f6fa20c412ebefe5087cb0ea8b118f0b0cb3a11c36e548365b19f9e80e02ac"
+  },
+  "manifest": {
+    "path": "/tmp/sundanese-asr-mms-refinement/runs/notebook_data/preprocessed_manifest.csv",
+    "sha256": "776aae8b24183a0d6f958ee893a7034d7b361c7aa61362a37985d340c1ca4c27"
+  },
+  "generated_at": "2026-11-29T06:29:26+00:00"
+}

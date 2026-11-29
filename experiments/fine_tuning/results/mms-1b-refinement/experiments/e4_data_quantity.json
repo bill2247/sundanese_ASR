@@ -1,0 +1,215 @@
+{
+  "epoch": 8,
+  "results": [
+    {
+      "fraction": 25,
+      "complete": true,
+      "records": 375,
+      "validation": {
+        "epoch": 8,
+        "train_loss": 0.42340769262115163,
+        "loss": 0.9338034801342983,
+        "wer": 0.4832904884318766,
+        "cer": 0.15367031829552316,
+        "by_source": {
+          "K04": {
+            "wer": 0.6923444976076555,
+            "cer": 0.26879666608786246
+          },
+          "K08": {
+            "wer": 0.24055555555555555,
+            "cer": 0.04002399725745629
+          }
+        },
+        "blank_frame_rate": 0.6511150661048961,
+        "word_delimiter_frame_rate": 0.06459755920383553,
+        "empty_prediction_rate": 0.0,
+        "predicted_word_ratio": 0.9902313624678664,
+        "feature_parameters": 0,
+        "trainable_parameters": 472295709,
+        "head_only": false,
+        "learning_rate_start": 3e-05,
+        "next_learning_rate": 3e-05,
+        "optimizer_attempts": 94,
+        "overflow_steps": 0,
+        "max_head_grad_norm": 1.3348414897918701,
+        "max_backbone_grad_norm": 3.6564323902130127,
+        "learning_rates": {
+          "backbone": 3e-05,
+          "head": 0.0001
+        },
+        "next_learning_rates": {
+          "backbone": 3e-05,
+          "head": 0.0001
+        },
+        "train_monitor": {
+          "loss": 0.2693626665859483,
+          "wer": 0.22324159021406728,
+          "cer": 0.050728277247614265,
+          "by_source": {
+            "K08": {
+              "wer": 0.18633540372670807,
+              "cer": 0.04325437693099897
+            },
+            "K04": {
+              "wer": 0.25903614457831325,
+              "cer": 0.05784313725490196
+            }
+          },
+          "blank_frame_rate": 0.5945338381448178,
+          "word_delimiter_frame_rate": 0.07016090866067203,
+          "empty_prediction_rate": 0.0,
+          "predicted_word_ratio": 1.0122324159021407
+        },
+        "peak_vram_mib": 11126.7265625,
+        "epoch_seconds": 217.3326214910012
+      },
+      "fingerprint": "167d698a21df4d1e54a885377a0a1da4c00574844a0f390cf839b978af059915",
+      "test": {
+        "utterances": 311,
+        "wer": 0.4663923182441701,
+        "cer": 0.22318141980718667
+      }
+    },
+    {
+      "fraction": 50,
+      "complete": true,
+      "records": 750,
+      "validation": {
+        "epoch": 8,
+        "train_loss": 0.2539508901598553,
+        "loss": 0.9031442324420448,
+        "wer": 0.45141388174807195,
+        "cer": 0.14504442335892348,
+        "by_source": {
+          "K04": {
+            "wer": 0.6674641148325359,
+            "cer": 0.25750998437228684
+          },
+          "K08": {
+            "wer": 0.20055555555555554,
+            "cer": 0.03402468289338361
+          }
+        },
+        "blank_frame_rate": 0.6824513293621968,
+        "word_delimiter_frame_rate": 0.04858891471741973,
+        "empty_prediction_rate": 0.0,
+        "predicted_word_ratio": 0.9562982005141388,
+        "feature_parameters": 0,
+        "trainable_parameters": 472295709,
+        "head_only": false,
+        "learning_rate_start": 3e-05,
+        "next_learning_rate": 3e-05,
+        "optimizer_attempts": 188,
+        "overflow_steps": 0,
+        "max_head_grad_norm": 3.5189833641052246,
+        "max_backbone_grad_norm": 16.560976028442383,
+        "learning_rates": {
+          "backbone": 3e-05,
+          "head": 0.0001
+        },
+        "next_learning_rates": {
+          "backbone": 3e-05,
+          "head": 0.0001
+        },
+        "train_monitor": {
+          "loss": 0.1505198613886023,
+          "wer": 0.14244186046511628,
+          "cer": 0.031791907514450865,
+          "by_source": {
+            "K08": {
+              "wer": 0.17,
+              "cer": 0.04003481288076589
+            },
+            "K04": {
+              "wer": 0.10416666666666667,
+              "cer": 0.021574973031283712
+            }
+          },
+          "blank_frame_rate": 0.6426484907497566,
+          "word_delimiter_frame_rate": 0.055176890619928594,
+          "empty_prediction_rate": 0.0,
+          "predicted_word_ratio": 0.9825581395348837
+        },
+        "peak_vram_mib": 11108.48828125,
+        "epoch_seconds": 319.334582771
+      },
+      "fingerprint": "d9645f332d84c5ed9a613f428767caf187a6a120bc2325708b289ff01a28371d",
+      "test": {
+        "utterances": 311,
+        "wer": 0.4189300411522634,
+        "cer": 0.21673970201577564
+      }
+    },
+    {
+      "fraction": 100,
+      "complete": true,
+      "records": 1499,
+      "validation": {
+        "epoch": 8,
+        "train_loss": 0.22342539380809007,
+        "loss": 0.8074151257639698,
+        "wer": 0.4154241645244216,
+        "cer": 0.13775554213749677,
+        "by_source": {
+          "K04": {
+            "wer": 0.6521531100478469,
+            "cer": 0.2511720784858482
+          },
+          "K08": {
+            "wer": 0.14055555555555554,
+            "cer": 0.025797051765512512
+          }
+        },
+        "blank_frame_rate": 0.6931116518959756,
+        "word_delimiter_frame_rate": 0.05361942466947552,
+        "empty_prediction_rate": 0.0,
+        "predicted_word_ratio": 0.977120822622108,
+        "feature_parameters": 0,
+        "trainable_parameters": 472295709,
+        "head_only": false,
+        "learning_rate_start": 3e-05,
+        "next_learning_rate": 3e-05,
+        "optimizer_attempts": 375,
+        "overflow_steps": 0,
+        "max_head_grad_norm": 5.450821399688721,
+        "max_backbone_grad_norm": 11.14212417602539,
+        "learning_rates": {
+          "backbone": 3e-05,
+          "head": 0.0001
+        },
+        "next_learning_rates": {
+          "backbone": 3e-05,
+          "head": 0.0001
+        },
+        "train_monitor": {
+          "loss": 0.0690540681098355,
+          "wer": 0.06687898089171974,
+          "cer": 0.015527950310559006,
+          "by_source": {
+            "K08": {
+              "wer": 0.07142857142857142,
+              "cer": 0.017528483786152498
+            },
+            "K04": {
+              "wer": 0.06060606060606061,
+              "cer": 0.012642225031605562
+            }
+          },
+          "blank_frame_rate": 0.6396135265700483,
+          "word_delimiter_frame_rate": 0.06243961352657005,
+          "empty_prediction_rate": 0.0,
+          "predicted_word_ratio": 1.0031847133757963
+        },
+        "peak_vram_mib": 11146.48828125,
+        "epoch_seconds": 522.0659414430011
+      },
+      "fingerprint": "776aae8b24183a0d6f958ee893a7034d7b361c7aa61362a37985d340c1ca4c27",
+      "test": {
+        "utterances": 311,
+        "wer": 0.4194787379972565,
+        "cer": 0.2163453111305872
+      }
+    }
+  ]
+}

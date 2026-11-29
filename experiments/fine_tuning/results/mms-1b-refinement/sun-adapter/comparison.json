@@ -1,0 +1,91 @@
+{
+  "protocol": {
+    "manifest_sha256": "776aae8b24183a0d6f958ee893a7034d7b361c7aa61362a37985d340c1ca4c27",
+    "revision": "3d33597edbdaaba14a8e858e2c8caa76e3cec0cd",
+    "seed": 42,
+    "batch_size": 1,
+    "language": "sun"
+  },
+  "validation_before": {
+    "loss": 1.2717886158175724,
+    "wer": 0.5226221079691517,
+    "cer": 0.16164927111187785,
+    "by_source": {
+      "K04": {
+        "wer": 0.7287081339712919,
+        "cer": 0.274613648202813
+      },
+      "K08": {
+        "wer": 0.2833333333333333,
+        "cer": 0.050137127185464515
+      }
+    },
+    "blank_frame_rate": 0.7647192357983438,
+    "word_delimiter_frame_rate": 0.05159450820862996,
+    "empty_prediction_rate": 0.0,
+    "predicted_word_ratio": 0.944987146529563
+  },
+  "added_train_characters": [
+    "v",
+    "x",
+    "é"
+  ],
+  "baseline_vocab_size": 41,
+  "adapted_vocab_size": 44,
+  "validation_after": {
+    "epoch": 13,
+    "train_loss": 0.23244141429781373,
+    "loss": 0.6269431860839927,
+    "wer": 0.367866323907455,
+    "cer": 0.12680065556801517,
+    "by_source": {
+      "K04": {
+        "wer": 0.5904306220095694,
+        "cer": 0.23537072408404236
+      },
+      "K08": {
+        "wer": 0.10944444444444444,
+        "cer": 0.019626328419609186
+      }
+    },
+    "blank_frame_rate": 0.7835518669184949,
+    "word_delimiter_frame_rate": 0.03571298852244661,
+    "empty_prediction_rate": 0.0,
+    "predicted_word_ratio": 0.9712082262210797,
+    "feature_parameters": 0,
+    "trainable_parameters": 2207532,
+    "optimizer_attempts": 375,
+    "overflow_steps": 0,
+    "max_head_grad_norm": 3.3126938343048096,
+    "max_backbone_grad_norm": 9.591870307922363,
+    "learning_rates": {
+      "shared": 0.0001
+    },
+    "next_learning_rates": {
+      "shared": 0.0001
+    },
+    "train_monitor": {
+      "loss": 0.10784142735064961,
+      "wer": 0.13694267515923567,
+      "cer": 0.03467908902691511,
+      "by_source": {
+        "K08": {
+          "wer": 0.12637362637362637,
+          "cer": 0.033304119193689745
+        },
+        "K04": {
+          "wer": 0.15151515151515152,
+          "cer": 0.03666245259165613
+        }
+      },
+      "blank_frame_rate": 0.7577294685990338,
+      "word_delimiter_frame_rate": 0.03949275362318841,
+      "empty_prediction_rate": 0.0,
+      "predicted_word_ratio": 1.0
+    },
+    "peak_vram_mib": 4253.7939453125,
+    "epoch_seconds": 588.2564579020036
+  },
+  "revision": "3d33597edbdaaba14a8e858e2c8caa76e3cec0cd",
+  "language": "sun"
+}

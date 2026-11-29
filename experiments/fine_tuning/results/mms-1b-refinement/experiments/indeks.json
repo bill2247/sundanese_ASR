@@ -1,0 +1,27 @@
+{
+  "E1": {
+    "label": "ASR siap pakai dan adaptasi",
+    "artifact": "perbandingan_berpasangan.json",
+    "complete": true
+  },
+  "E2": {
+    "label": "Laju belajar",
+    "artifact": "e2_e3.json",
+    "complete": true
+  },
+  "E3": {
+    "label": "Ekstraktor konvolusional",
+    "artifact": "e2_e3.json",
+    "complete": true
+  },
+  "E4": {
+    "label": "Jumlah data latih",
+    "artifact": "e4_data_quantity.json",
+    "complete": true
+  },
+  "E5": {
+    "label": "Normalisasi transkripsi",
+    "artifact": "e5_normalization.json",
+    "complete": true
+  }
+}

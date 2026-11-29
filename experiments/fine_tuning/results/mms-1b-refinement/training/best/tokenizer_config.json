@@ -1,0 +1,43 @@
+{
+  "tokenizer_class": "Wav2Vec2CTCTokenizer",
+  "pad_token": "[PAD]",
+  "unk_token": "[UNK]",
+  "word_delimiter_token": "|",
+  "bos_token": null,
+  "eos_token": null,
+  "do_lower_case": false,
+  "sundanese_asr": {
+    "blank_token": "[PAD]",
+    "blank_id": 0,
+    "vocab_size": 29,
+    "normalization_preset": "default",
+    "normalization": {
+      "unicode_form": "NFC",
+      "tag_policy": "unwrap",
+      "non_speech_tags": [
+        "noise",
+        "unclear",
+        "overlap",
+        "s"
+      ],
+      "lowercase": true,
+      "remove_punctuation": true,
+      "hyphen": "space",
+      "apostrophe": "remove",
+      "fold_accents": false,
+      "remove_fillers": false,
+      "filler_words": [
+        "e",
+        "ee",
+        "eee",
+        "em",
+        "emm",
+        "hm",
+        "hmm",
+        "mm",
+        "uh",
+        "um"
+      ]
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "label": "normalisasi_audio",
+  "split": "test",
+  "utterances": 311,
+  "speakers": 3,
+  "duration_seconds": 1793.523,
+  "wer": {
+    "rate": 0.27061427780852243,
+    "errors": 978,
+    "reference_length": 3614,
+    "substitutions": 761,
+    "deletions": 57,
+    "insertions": 160,
+    "correct": 2796,
+    "utterances": 311
+  },
+  "cer": {
+    "rate": 0.07405110943797334,
+    "errors": 1672,
+    "reference_length": 22579,
+    "substitutions": 490,
+    "deletions": 558,
+    "insertions": 624,
+    "correct": 21531,
+    "utterances": 311
+  },
+  "normalization": {
+    "preset": "default",
+    "config": {
+      "unicode_form": "NFC",
+      "tag_policy": "unwrap",
+      "non_speech_tags": [
+        "noise",
+        "unclear",
+        "overlap",
+        "s"
+      ],
+      "lowercase": true,
+      "remove_punctuation": true,
+      "hyphen": "space",
+      "apostrophe": "remove",
+      "fold_accents": false,
+      "remove_fillers": false,
+      "filler_words": [
+        "e",
+        "ee",
+        "eee",
+        "em",
+        "emm",
+        "hm",
+        "hmm",
+        "mm",
+        "uh",
+        "um"
+      ]
+    }
+  },
+  "decoding": "greedy CTC (argmax per frame, collapse repeats, drop blank)",
+  "checkpoint": "Audio mono 16 kHz",
+  "predictions": {
+    "path": "experiments/fine_tuning/results/mms-1b-refinement/experiments/normalisasi_audio/predictions/test.json",
+    "sha256": "644ed8a4a8fb5e1f547d75747891cf599a7d30fdd7c0d33979561918585f4455"
+  },
+  "manifest": {
+    "path": "/var/folders/1x/hfdcr7vd3mqb487l0z8bjxr40000gn/T/asr-rescore-jq7_86m4/sundanese_ASR/data/preprocessed/preprocessed_manifest.csv",
+    "sha256": "04c85989e0865ba1b193ba200d05175308618eb2a4635f7c544072c02f840739"
+  },
+  "generated_at": "2026-11-29T09:12:28+00:00"
+}

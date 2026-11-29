@@ -1,0 +1,145 @@
+{
+  "utterances": 311,
+  "model_utama": [
+    {
+      "label": "MMS-1B",
+      "preset": "default",
+      "utterances": 311,
+      "laporan": "analisis/model_utama/utama-test/report.md",
+      "wer": 0.26867736579966794,
+      "cer": 0.07382966473271624
+    }
+  ],
+  "e4": [
+    {
+      "label": "25% data latih",
+      "preset": "default",
+      "utterances": 311,
+      "laporan": "analisis/e4/data-25-test/report.md",
+      "wer": 0.36358605423353624,
+      "cer": 0.09008370609858718
+    },
+    {
+      "label": "50% data latih",
+      "preset": "default",
+      "utterances": 311,
+      "laporan": "analisis/e4/data-50-test/report.md",
+      "wer": 0.31350304371887106,
+      "cer": 0.08348465388192568
+    },
+    {
+      "label": "100% data latih",
+      "preset": "default",
+      "utterances": 311,
+      "laporan": "analisis/e4/data-100-test/report.md",
+      "wer": 0.2999446596568899,
+      "cer": 0.07936578236414367
+    }
+  ],
+  "e5": [
+    {
+      "label": "minimal",
+      "preset": "minimal",
+      "utterances": 311,
+      "laporan": "analisis/e5/minimal/utama-test/report.md",
+      "wer": 0.4794943820224719,
+      "cer": 0.11450645258750917
+    },
+    {
+      "label": "default",
+      "preset": "default",
+      "utterances": 311,
+      "laporan": "analisis/model_utama/utama-test/report.md",
+      "wer": 0.26867736579966794,
+      "cer": 0.07382966473271624
+    },
+    {
+      "label": "no_fillers",
+      "preset": "no_fillers",
+      "utterances": 311,
+      "laporan": "analisis/e5/no_fillers/utama-test/report.md",
+      "wer": 0.26867736579966794,
+      "cer": 0.07382966473271624
+    },
+    {
+      "label": "fold_accents",
+      "preset": "fold_accents",
+      "utterances": 311,
+      "laporan": "analisis/e5/fold_accents/utama-test/report.md",
+      "wer": 0.24792473713337024,
+      "cer": 0.06785065769077461
+    },
+    {
+      "label": "aggressive",
+      "preset": "aggressive",
+      "utterances": 311,
+      "laporan": "analisis/e5/aggressive/utama-test/report.md",
+      "wer": 0.24792473713337024,
+      "cer": 0.06785065769077461
+    }
+  ],
+  "tambahan": [
+    {
+      "label": "Audio mono 16 kHz",
+      "preset": "default",
+      "utterances": 311,
+      "laporan": "analisis/tambahan/normalisasi_audio-test/report.md",
+      "wer": 0.27061427780852243,
+      "cer": 0.07405110943797334
+    },
+    {
+      "label": "MMS-1B-All · zero-shot",
+      "preset": "default",
+      "utterances": 311,
+      "laporan": "analisis/tambahan/e1_baseline-test/report.md",
+      "wer": 0.36137244050913114,
+      "cer": 0.1019531423003676
+    }
+  ],
+  "e1": [
+    {
+      "label": "MMS-1B-All · zero-shot",
+      "wer": 0.36137244050913114,
+      "cer": 0.1019531423003676
+    },
+    {
+      "label": "MMS-300M · acuan",
+      "wer": 0.3503043718871057,
+      "cer": 0.1005801851277736
+    },
+    {
+      "label": "MMS-1B-All · adaptor Sunda",
+      "wer": 0.24488101826231323,
+      "cer": 0.06510474334558661
+    }
+  ],
+  "e2": [
+    {
+      "label": "1 × 10⁻⁵",
+      "wer": 0.5629820051413882,
+      "cer": 0.16760113861813164
+    },
+    {
+      "label": "3 × 10⁻⁵",
+      "wer": 0.5012853470437018,
+      "cer": 0.15599930992840508
+    },
+    {
+      "label": "1 × 10⁻⁴",
+      "wer": 0.5030848329048844,
+      "cer": 0.15233330458035022
+    }
+  ],
+  "e3": [
+    {
+      "label": "Beku",
+      "wer": 0.5239074550128535,
+      "cer": 0.1626843785042698
+    },
+    {
+      "label": "Diperbarui",
+      "wer": 0.5146529562982005,
+      "cer": 0.15716380574484604
+    }
+  ]
+}
