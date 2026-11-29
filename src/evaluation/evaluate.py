@@ -261,7 +261,8 @@ def write_outputs(output: Path, metrics: dict, analysis: dict, utterances: Seque
 
 def evaluate(
     predictions_path: Path, references: Dict[str, dict], train_counts: Counter, *,
-    manifest: Path | None = None, output: Path | None = None, normalization: str | None = None
+    manifest: Path | None = None, output: Path | None = None, normalization: str | None = None,
+    checkpoint_label: str | None = None,
 ) -> dict:
     manifest = MANIFEST if manifest is None else manifest
     output = RESULTS if output is None else output
@@ -282,7 +283,7 @@ def evaluate(
         "cer": chars.to_dict(),
         "normalization": {"preset": normalization, "config": get_preset(normalization).to_dict()},
         "decoding": DECODING,
-        "checkpoint": (run / "best").as_posix(),
+        "checkpoint": checkpoint_label or (run / "best").as_posix(),
         "predictions": {"path": predictions_path.as_posix(), "sha256": _sha256(predictions_path)},
         "manifest": {"path": manifest.as_posix(), "sha256": _sha256(manifest)},
         "generated_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),

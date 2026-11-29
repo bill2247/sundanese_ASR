@@ -1,0 +1,69 @@
+{
+  "label": "data-50",
+  "split": "test",
+  "utterances": 311,
+  "speakers": 3,
+  "duration_seconds": 1793.523,
+  "wer": {
+    "rate": 0.31350304371887106,
+    "errors": 1133,
+    "reference_length": 3614,
+    "substitutions": 875,
+    "deletions": 116,
+    "insertions": 142,
+    "correct": 2623,
+    "utterances": 311
+  },
+  "cer": {
+    "rate": 0.08348465388192568,
+    "errors": 1885,
+    "reference_length": 22579,
+    "substitutions": 507,
+    "deletions": 707,
+    "insertions": 671,
+    "correct": 21365,
+    "utterances": 311
+  },
+  "normalization": {
+    "preset": "default",
+    "config": {
+      "unicode_form": "NFC",
+      "tag_policy": "unwrap",
+      "non_speech_tags": [
+        "noise",
+        "unclear",
+        "overlap",
+        "s"
+      ],
+      "lowercase": true,
+      "remove_punctuation": true,
+      "hyphen": "space",
+      "apostrophe": "remove",
+      "fold_accents": false,
+      "remove_fillers": false,
+      "filler_words": [
+        "e",
+        "ee",
+        "eee",
+        "em",
+        "emm",
+        "hm",
+        "hmm",
+        "mm",
+        "uh",
+        "um"
+      ]
+    }
+  },
+  "decoding": "greedy CTC (argmax per frame, collapse repeats, drop blank)",
+  "checkpoint": "50% data latih",
+  "predictions": {
+    "path": "experiments/fine_tuning/results/mms-1b-refinement/experiments/data_quantity/data-50/test.json",
+    "sha256": "1f6095a80c3aed78ee486c99a33be11320bea348db241357ba45423fe57c745f"
+  },
+  "manifest": {
+    "path": "/var/folders/1x/hfdcr7vd3mqb487l0z8bjxr40000gn/T/asr-rescore-jq7_86m4/sundanese_ASR/data/preprocessed/preprocessed_manifest.csv",
+    "sha256": "04c85989e0865ba1b193ba200d05175308618eb2a4635f7c544072c02f840739"
+  },
+  "generated_at": "2026-11-29T09:12:20+00:00"
+}

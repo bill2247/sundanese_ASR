@@ -1,0 +1,91 @@
+{
+  "e1-baseline-asr": {
+    "alternatif": {
+      "utterances": 311,
+      "wer": 0.45925925925925926,
+      "cer": 0.22480280455740578,
+      "by_source": {
+        "K04": {
+          "wer": 0.8475935828877005,
+          "cer": 0.5870264224800783
+        },
+        "K08": {
+          "wer": 0.28656361474435194,
+          "cer": 0.059424267568775134
+        }
+      },
+      "protocol": {
+        "records": 311,
+        "split": "test",
+        "manifest_sha256": "776aae8b24183a0d6f958ee893a7034d7b361c7aa61362a37985d340c1ca4c27",
+        "decoding": "greedy CTC",
+        "model": "facebook/mms-1b-all",
+        "revision": "3d33597edbdaaba14a8e858e2c8caa76e3cec0cd",
+        "language": "sun",
+        "adapted_to_project_data": false,
+        "audio_preprocessing": "project"
+      }
+    },
+    "model_utama": {
+      "wer": 0.39396433470507547,
+      "cer": 0.2121384750219106,
+      "by_source": {
+        "K04": {
+          "wer": 0.85650623885918,
+          "cer": 0.5896826506360967
+        },
+        "K08": {
+          "wer": 0.18826793499801822,
+          "cer": 0.039765111380608925
+        }
+      }
+    },
+    "delta_poin_persentase": {
+      "wer": -6.529492455418379,
+      "cer": -1.2664329535495178
+    }
+  },
+  "normalisasi-audio": {
+    "alternatif": {
+      "utterances": 311,
+      "wer": 0.3950617283950617,
+      "cer": 0.21240140227870288,
+      "by_source": {
+        "K04": {
+          "wer": 0.8582887700534759,
+          "cer": 0.5903816580455753
+        },
+        "K08": {
+          "wer": 0.18906064209274673,
+          "cer": 0.03982893980979128
+        }
+      },
+      "protocol": {
+        "records": 311,
+        "split": "test",
+        "manifest_sha256": "776aae8b24183a0d6f958ee893a7034d7b361c7aa61362a37985d340c1ca4c27",
+        "decoding": "greedy CTC",
+        "checkpoint": "/kaggle/working/asr-output/mms-1b-refinement/training/best",
+        "audio_preprocessing": "mono and 16 kHz only"
+      }
+    },
+    "model_utama": {
+      "wer": 0.39396433470507547,
+      "cer": 0.2121384750219106,
+      "by_source": {
+        "K04": {
+          "wer": 0.85650623885918,
+          "cer": 0.5896826506360967
+        },
+        "K08": {
+          "wer": 0.18826793499801822,
+          "cer": 0.039765111380608925
+        }
+      }
+    },
+    "delta_poin_persentase": {
+      "wer": -0.10973936899862369,
+      "cer": -0.026292725679227802
+    }
+  }
+}

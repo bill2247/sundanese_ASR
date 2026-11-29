@@ -10,12 +10,14 @@ from transformers import Wav2Vec2FeatureExtractor
 
 from ..models.model_config import SAMPLE_RATE
 from ..preprocessing.audio_loader import load_wav
+from ..preprocessing.resample_audio import resample
 from ..tokenizer.build_vocabulary import ctc_min_frames
 from ..tokenizer.tokenizer import CTCTokenizer
 
 
 SPLITS = ("train", "validation", "test")
 FIELDS = ("record_id", "speaker_id", "split", "processed_audio_path", "sample_rate", "transcript_normalized")
+SPEED_PERCENTAGES = (95, 105)
 
 
 @dataclass(frozen=True)
@@ -76,15 +78,43 @@ class AudioSet(Dataset):
         return record, audio.waveform[0]
 
 
+class SpeedPerturbation:
+    def __init__(self, probability: float, seed: int, kernels, strides):
+        self.probability = probability
+        self.random = Random(seed)
+        self.receptive_field = 1
+        self.frame_stride = 1
+        for kernel, stride in zip(kernels, strides, strict=True):
+            self.receptive_field += (kernel - 1) * self.frame_stride
+            self.frame_stride *= stride
+        self.applied = 0
+
+    def __call__(self, signal, minimum_frames: int):
+        if self.random.random() >= self.probability:
+            return signal
+        speed = self.random.choice(SPEED_PERCENTAGES)
+        output_length = (len(signal) * 100 + speed - 1) // speed
+        minimum_samples = self.receptive_field + (minimum_frames - 1) * self.frame_stride
+        if output_length < minimum_samples:
+            return signal
+        self.applied += 1
+        return resample(signal, speed, 100)
+
+
 class Collate:
-    def __init__(self, features: Wav2Vec2FeatureExtractor, tokenizer: CTCTokenizer, pad_samples: int | None = None):
+    def __init__(self, features: Wav2Vec2FeatureExtractor, tokenizer: CTCTokenizer, pad_samples: int | None = None,
+                 *, speed: SpeedPerturbation | None = None):
         self.features = features
         self.pad_samples = pad_samples
         self.tokenizer = tokenizer
+        self.speed = speed
 
     def __call__(self, samples) -> Batch:
         records, signals = zip(*samples)
         labels = [self.tokenizer.encode(record.text) for record in records]
+        minimum_frames = [ctc_min_frames(row) for row in labels]
+        if self.speed is not None:
+            signals = tuple(self.speed(signal, minimum) for signal, minimum in zip(signals, minimum_frames))
         encoded = self.features(
             list(signals), sampling_rate=SAMPLE_RATE, padding=True, pad_to_multiple_of=self.pad_samples,
             return_attention_mask=True, return_tensors="pt"
@@ -94,6 +124,6 @@ class Collate:
             mask=encoded.attention_mask,
             labels=torch.tensor([label for row in labels for label in row], dtype=torch.long),
             target_lengths=torch.tensor([len(row) for row in labels], dtype=torch.long),
-            minimum_frames=torch.tensor([ctc_min_frames(row) for row in labels], dtype=torch.long),
+            minimum_frames=torch.tensor(minimum_frames, dtype=torch.long),
             records=list(records),
         )

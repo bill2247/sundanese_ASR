@@ -1,0 +1,6 @@
+{
+  "selected_epoch": 47,
+  "epochs_completed": 50,
+  "max_epochs": 50,
+  "stop": "maximum_epochs"
+}

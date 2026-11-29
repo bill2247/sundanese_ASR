@@ -1,0 +1,96 @@
+{
+  "manifest_normalized_sha256": "d7ad29f7d45c7e0911d4303e46a83d3b2f976db0f78d45ef1cabb946876170f0",
+  "prior_runs": [
+    {
+      "name": "MMS-300M · acuan",
+      "validation": {
+        "epoch": 11,
+        "wer": 0.4789203084832905,
+        "cer": 0.17174156818769948
+      },
+      "test": {
+        "wer": 0.45706447187928667,
+        "cer": 0.22927256792287468
+      },
+      "by_source": {
+        "K04": {
+          "wer_display": "86.81%",
+          "cer_display": "59.19%"
+        },
+        "K08": {
+          "wer_display": "27.43%",
+          "cer_display": "6.37%"
+        }
+      },
+      "evaluation_source": "Arsip evaluasi run mms-300m-staged-v2"
+    },
+    {
+      "name": "MMS-300M · ulangan",
+      "evaluation_source": "Hasil tersimpan dari run mms-300m-matched",
+      "validation": {
+        "epoch": 10,
+        "wer": 0.4845758354755784,
+        "cer": 0.17286293452945742
+      },
+      "test": {
+        "wer": 0.4606310013717421,
+        "cer": 0.23334794040315512
+      },
+      "by_source": {
+        "K04": {
+          "wer_display": "85.29%",
+          "cer_display": "59.95%"
+        },
+        "K08": {
+          "wer_display": "28.62%",
+          "cer_display": "6.62%"
+        }
+      }
+    },
+    {
+      "name": "XLS-R 300M",
+      "validation": {
+        "epoch": 11,
+        "wer": 0.4933161953727506,
+        "cer": 0.17225912188389544
+      },
+      "test": {
+        "wer": 0.4691358024691358,
+        "cer": 0.22931638913234006
+      },
+      "by_source": {
+        "K04": {
+          "wer_display": "84.58%",
+          "cer_display": "58.80%"
+        },
+        "K08": {
+          "wer_display": "30.16%",
+          "cer_display": "6.56%"
+        }
+      }
+    }
+  ],
+  "current": {
+    "name": "MMS-1B",
+    "validation": {
+      "epoch": 21,
+      "wer": 0.38817480719794345,
+      "cer": 0.12770637453635814
+    },
+    "test": {
+      "wer": 0.39396433470507547,
+      "cer": 0.2121384750219106
+    },
+    "by_source": {
+      "K04": {
+        "wer_display": "85.65%",
+        "cer_display": "58.97%"
+      },
+      "K08": {
+        "wer_display": "18.83%",
+        "cer_display": "3.98%"
+      }
+    }
+  },
+  "training_protocol_identical": false
+}

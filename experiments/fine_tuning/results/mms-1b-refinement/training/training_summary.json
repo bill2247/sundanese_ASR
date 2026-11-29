@@ -1,0 +1,6 @@
+{
+  "selected_epoch": 21,
+  "epochs_completed": 22,
+  "max_epochs": 40,
+  "stop": "convergence"
+}

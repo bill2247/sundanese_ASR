@@ -1,4 +1,6 @@
-# Laporan Analisis E4 — Data Quantity
+# Catatan percobaan E4 yang gagal
+
+Dokumen ini mencatat satu percobaan Colab yang berhenti karena format audio tidak sesuai. Dokumen ini bukan hasil E4 final. Hasil E4 final tersedia pada [e4_data_quantity.json](../fine_tuning/results/mms-1b-refinement/experiments/e4_data_quantity.json) dan [laporan E4](../fine_tuning/results/mms-1b-refinement/experiments/e4_jumlah_data.md).
 
 ## Ringkasan
 
