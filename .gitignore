@@ -10,3 +10,4 @@ experiments/fine_tuning/runs/
 .DS_Store
 .venv/
 data/preprocessed/audio/
+experiments/pretrained_comparison/results/*/

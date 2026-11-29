@@ -1,0 +1,1696 @@
+{
+  "models": {
+    "zeroshot": {
+      "label": "MMS-1B-all + sun (zero-shot)",
+      "model": "facebook/mms-1b-all",
+      "revision": "3d33597edbdaaba14a8e858e2c8caa76e3cec0cd",
+      "target_lang": "sun",
+      "predictions": "experiments/pretrained_comparison/runs/mms-1b-all-sun-zeroshot/test.json"
+    },
+    "adapter": {
+      "label": "MMS-1B-all + sun (adapter fine-tuned)",
+      "source": "/Users/nayla/Documents/sundanese_ASR/experiments/fine_tuning/runs/full/e1-mms1b-all-adapter-sun",
+      "settings": {
+        "model": "facebook/mms-1b-all",
+        "revision": "3d33597edbdaaba14a8e858e2c8caa76e3cec0cd",
+        "adapter": "sun",
+        "learning_rate": 0.001,
+        "batch_size": 2,
+        "accumulation": 1,
+        "seed": 42,
+        "manifest_sha256": "776aae8b24183a0d6f958ee893a7034d7b361c7aa61362a37985d340c1ca4c27",
+        "records": {
+          "train": 1499,
+          "validation": 354
+        }
+      },
+      "best_epoch": {
+        "epoch": 12,
+        "train_loss": 0.32882583703801627,
+        "loss": 0.7065591009999336,
+        "wer": 0.38354755784061695,
+        "cer": 0.1288708703527991,
+        "feature_parameters": 0
+      }
+    },
+    "mms300m": {
+      "label": "MMS-300M (fine-tuned)",
+      "source": "/Users/nayla/Documents/sundanese_ASR/asr-evaluation"
+    }
+  },
+  "evaluated": [
+    "zeroshot",
+    "adapter",
+    "mms300m"
+  ],
+  "main_preset": "default",
+  "fair_preset": "fold_accents",
+  "scores": {
+    "minimal": {
+      "zeroshot": {
+        "wer": {
+          "rate": 0.5286516853932585,
+          "errors": 1882,
+          "reference_length": 3560,
+          "substitutions": 1640,
+          "deletions": 166,
+          "insertions": 76,
+          "correct": 1754,
+          "utterances": 311
+        },
+        "cer": {
+          "rate": 0.13988519141956926,
+          "errors": 3241,
+          "reference_length": 23169,
+          "substitutions": 1212,
+          "deletions": 1703,
+          "insertions": 326,
+          "correct": 20254,
+          "utterances": 311
+        },
+        "by_source": [
+          {
+            "group": "K04",
+            "utterances": 183,
+            "speakers": 1,
+            "duration_seconds": 592.643,
+            "reference_words": 1073,
+            "wer": 0.6598322460391426,
+            "cer": 0.23206988868536002,
+            "substitutions": 565,
+            "deletions": 95,
+            "insertions": 48
+          },
+          {
+            "group": "K08",
+            "utterances": 128,
+            "speakers": 2,
+            "duration_seconds": 1200.88,
+            "reference_words": 2487,
+            "wer": 0.47205468435866504,
+            "cer": 0.09917869586859134,
+            "substitutions": 1075,
+            "deletions": 71,
+            "insertions": 28
+          }
+        ],
+        "by_speaker": [
+          {
+            "group": "K04:S08",
+            "utterances": 183,
+            "speakers": 1,
+            "duration_seconds": 592.643,
+            "reference_words": 1073,
+            "wer": 0.6598322460391426,
+            "cer": 0.23206988868536002,
+            "substitutions": 565,
+            "deletions": 95,
+            "insertions": 48
+          },
+          {
+            "group": "K08:S05",
+            "utterances": 66,
+            "speakers": 1,
+            "duration_seconds": 613.602,
+            "reference_words": 1350,
+            "wer": 0.4888888888888889,
+            "cer": 0.10350148367952522,
+            "substitutions": 595,
+            "deletions": 51,
+            "insertions": 14
+          },
+          {
+            "group": "K08:S06",
+            "utterances": 62,
+            "speakers": 1,
+            "duration_seconds": 587.278,
+            "reference_words": 1137,
+            "wer": 0.4520668425681618,
+            "cer": 0.09441611089316072,
+            "substitutions": 480,
+            "deletions": 20,
+            "insertions": 14
+          }
+        ]
+      },
+      "adapter": {
+        "wer": {
+          "rate": 0.45702247191011236,
+          "errors": 1627,
+          "reference_length": 3560,
+          "substitutions": 1433,
+          "deletions": 77,
+          "insertions": 117,
+          "correct": 2050,
+          "utterances": 311
+        },
+        "cer": {
+          "rate": 0.10621951745867322,
+          "errors": 2461,
+          "reference_length": 23169,
+          "substitutions": 928,
+          "deletions": 1123,
+          "insertions": 410,
+          "correct": 21118,
+          "utterances": 311
+        },
+        "by_source": [
+          {
+            "group": "K04",
+            "utterances": 183,
+            "speakers": 1,
+            "duration_seconds": 592.643,
+            "reference_words": 1073,
+            "wer": 0.5601118359739049,
+            "cer": 0.1649992954769621,
+            "substitutions": 507,
+            "deletions": 34,
+            "insertions": 60
+          },
+          {
+            "group": "K08",
+            "utterances": 128,
+            "speakers": 2,
+            "duration_seconds": 1200.88,
+            "reference_words": 2487,
+            "wer": 0.41254523522316044,
+            "cer": 0.08026381284221006,
+            "substitutions": 926,
+            "deletions": 43,
+            "insertions": 57
+          }
+        ],
+        "by_speaker": [
+          {
+            "group": "K04:S08",
+            "utterances": 183,
+            "speakers": 1,
+            "duration_seconds": 592.643,
+            "reference_words": 1073,
+            "wer": 0.5601118359739049,
+            "cer": 0.1649992954769621,
+            "substitutions": 507,
+            "deletions": 34,
+            "insertions": 60
+          },
+          {
+            "group": "K08:S06",
+            "utterances": 62,
+            "speakers": 1,
+            "duration_seconds": 587.278,
+            "reference_words": 1137,
+            "wer": 0.41688654353562005,
+            "cer": 0.08094677651366548,
+            "substitutions": 423,
+            "deletions": 16,
+            "insertions": 35
+          },
+          {
+            "group": "K08:S05",
+            "utterances": 66,
+            "speakers": 1,
+            "duration_seconds": 613.602,
+            "reference_words": 1350,
+            "wer": 0.4088888888888889,
+            "cer": 0.0796439169139466,
+            "substitutions": 503,
+            "deletions": 27,
+            "insertions": 22
+          }
+        ]
+      },
+      "mms300m": {
+        "wer": {
+          "rate": 0.5401685393258427,
+          "errors": 1923,
+          "reference_length": 3560,
+          "substitutions": 1651,
+          "deletions": 92,
+          "insertions": 180,
+          "correct": 1817,
+          "utterances": 311
+        },
+        "cer": {
+          "rate": 0.1403599637446588,
+          "errors": 3252,
+          "reference_length": 23169,
+          "substitutions": 1197,
+          "deletions": 1488,
+          "insertions": 567,
+          "correct": 20484,
+          "utterances": 311
+        },
+        "by_source": [
+          {
+            "group": "K04",
+            "utterances": 183,
+            "speakers": 1,
+            "duration_seconds": 592.643,
+            "reference_words": 1073,
+            "wer": 0.6561043802423113,
+            "cer": 0.22093842468648725,
+            "substitutions": 578,
+            "deletions": 42,
+            "insertions": 84
+          },
+          {
+            "group": "K08",
+            "utterances": 128,
+            "speakers": 2,
+            "duration_seconds": 1200.88,
+            "reference_words": 2487,
+            "wer": 0.49014877362283876,
+            "cer": 0.10477849676455948,
+            "substitutions": 1073,
+            "deletions": 50,
+            "insertions": 96
+          }
+        ],
+        "by_speaker": [
+          {
+            "group": "K04:S08",
+            "utterances": 183,
+            "speakers": 1,
+            "duration_seconds": 592.643,
+            "reference_words": 1073,
+            "wer": 0.6561043802423113,
+            "cer": 0.22093842468648725,
+            "substitutions": 578,
+            "deletions": 42,
+            "insertions": 84
+          },
+          {
+            "group": "K08:S06",
+            "utterances": 62,
+            "speakers": 1,
+            "duration_seconds": 587.278,
+            "reference_words": 1137,
+            "wer": 0.4916446789797713,
+            "cer": 0.09873152870406696,
+            "substitutions": 484,
+            "deletions": 16,
+            "insertions": 59
+          },
+          {
+            "group": "K08:S05",
+            "utterances": 66,
+            "speakers": 1,
+            "duration_seconds": 613.602,
+            "reference_words": 1350,
+            "wer": 0.4888888888888889,
+            "cer": 0.11026706231454006,
+            "substitutions": 589,
+            "deletions": 34,
+            "insertions": 37
+          }
+        ]
+      }
+    },
+    "default": {
+      "zeroshot": {
+        "wer": {
+          "rate": 0.36137244050913114,
+          "errors": 1306,
+          "reference_length": 3614,
+          "substitutions": 1061,
+          "deletions": 168,
+          "insertions": 77,
+          "correct": 2385,
+          "utterances": 311
+        },
+        "cer": {
+          "rate": 0.1019531423003676,
+          "errors": 2302,
+          "reference_length": 22579,
+          "substitutions": 828,
+          "deletions": 1131,
+          "insertions": 343,
+          "correct": 20620,
+          "utterances": 311
+        },
+        "by_source": [
+          {
+            "group": "K04",
+            "utterances": 183,
+            "speakers": 1,
+            "duration_seconds": 592.643,
+            "reference_words": 1091,
+            "wer": 0.534372135655362,
+            "cer": 0.19835069444444445,
+            "substitutions": 438,
+            "deletions": 98,
+            "insertions": 47
+          },
+          {
+            "group": "K08",
+            "utterances": 128,
+            "speakers": 2,
+            "duration_seconds": 1200.88,
+            "reference_words": 2523,
+            "wer": 0.28656361474435194,
+            "cer": 0.059424267568775134,
+            "substitutions": 623,
+            "deletions": 70,
+            "insertions": 30
+          }
+        ],
+        "by_speaker": [
+          {
+            "group": "K04:S08",
+            "utterances": 183,
+            "speakers": 1,
+            "duration_seconds": 592.643,
+            "reference_words": 1091,
+            "wer": 0.534372135655362,
+            "cer": 0.19835069444444445,
+            "substitutions": 438,
+            "deletions": 98,
+            "insertions": 47
+          },
+          {
+            "group": "K08:S05",
+            "utterances": 66,
+            "speakers": 1,
+            "duration_seconds": 613.602,
+            "reference_words": 1360,
+            "wer": 0.30220588235294116,
+            "cer": 0.061791590493601466,
+            "substitutions": 347,
+            "deletions": 50,
+            "insertions": 14
+          },
+          {
+            "group": "K08:S06",
+            "utterances": 62,
+            "speakers": 1,
+            "duration_seconds": 587.278,
+            "reference_words": 1163,
+            "wer": 0.26827171109200343,
+            "cer": 0.05682122755293487,
+            "substitutions": 276,
+            "deletions": 20,
+            "insertions": 16
+          }
+        ]
+      },
+      "adapter": {
+        "wer": {
+          "rate": 0.24488101826231323,
+          "errors": 885,
+          "reference_length": 3614,
+          "substitutions": 737,
+          "deletions": 81,
+          "insertions": 67,
+          "correct": 2796,
+          "utterances": 311
+        },
+        "cer": {
+          "rate": 0.06510474334558661,
+          "errors": 1470,
+          "reference_length": 22579,
+          "substitutions": 489,
+          "deletions": 552,
+          "insertions": 429,
+          "correct": 21538,
+          "utterances": 311
+        },
+        "by_source": [
+          {
+            "group": "K04",
+            "utterances": 183,
+            "speakers": 1,
+            "duration_seconds": 592.643,
+            "reference_words": 1091,
+            "wer": 0.384051329055912,
+            "cer": 0.12528935185185186,
+            "substitutions": 341,
+            "deletions": 35,
+            "insertions": 43
+          },
+          {
+            "group": "K08",
+            "utterances": 128,
+            "speakers": 2,
+            "duration_seconds": 1200.88,
+            "reference_words": 2523,
+            "wer": 0.18470075307174,
+            "cer": 0.038552371226144126,
+            "substitutions": 396,
+            "deletions": 46,
+            "insertions": 24
+          }
+        ],
+        "by_speaker": [
+          {
+            "group": "K04:S08",
+            "utterances": 183,
+            "speakers": 1,
+            "duration_seconds": 592.643,
+            "reference_words": 1091,
+            "wer": 0.384051329055912,
+            "cer": 0.12528935185185186,
+            "substitutions": 341,
+            "deletions": 35,
+            "insertions": 43
+          },
+          {
+            "group": "K08:S06",
+            "utterances": 62,
+            "speakers": 1,
+            "duration_seconds": 587.278,
+            "reference_words": 1163,
+            "wer": 0.18486672398968185,
+            "cer": 0.04060573572768695,
+            "substitutions": 184,
+            "deletions": 19,
+            "insertions": 12
+          },
+          {
+            "group": "K08:S05",
+            "utterances": 66,
+            "speakers": 1,
+            "duration_seconds": 613.602,
+            "reference_words": 1360,
+            "wer": 0.18455882352941178,
+            "cer": 0.03668494820231566,
+            "substitutions": 212,
+            "deletions": 27,
+            "insertions": 12
+          }
+        ]
+      },
+      "mms300m": {
+        "wer": {
+          "rate": 0.3503043718871057,
+          "errors": 1266,
+          "reference_length": 3614,
+          "substitutions": 1034,
+          "deletions": 99,
+          "insertions": 133,
+          "correct": 2481,
+          "utterances": 311
+        },
+        "cer": {
+          "rate": 0.1005801851277736,
+          "errors": 2271,
+          "reference_length": 22579,
+          "substitutions": 750,
+          "deletions": 926,
+          "insertions": 595,
+          "correct": 20903,
+          "utterances": 311
+        },
+        "by_source": [
+          {
+            "group": "K04",
+            "utterances": 183,
+            "speakers": 1,
+            "duration_seconds": 592.643,
+            "reference_words": 1091,
+            "wer": 0.5261228230980751,
+            "cer": 0.1841724537037037,
+            "substitutions": 456,
+            "deletions": 47,
+            "insertions": 71
+          },
+          {
+            "group": "K08",
+            "utterances": 128,
+            "speakers": 2,
+            "duration_seconds": 1200.88,
+            "reference_words": 2523,
+            "wer": 0.2742766547760602,
+            "cer": 0.06370077232399311,
+            "substitutions": 578,
+            "deletions": 52,
+            "insertions": 62
+          }
+        ],
+        "by_speaker": [
+          {
+            "group": "K04:S08",
+            "utterances": 183,
+            "speakers": 1,
+            "duration_seconds": 592.643,
+            "reference_words": 1091,
+            "wer": 0.5261228230980751,
+            "cer": 0.1841724537037037,
+            "substitutions": 456,
+            "deletions": 47,
+            "insertions": 71
+          },
+          {
+            "group": "K08:S05",
+            "utterances": 66,
+            "speakers": 1,
+            "duration_seconds": 613.602,
+            "reference_words": 1360,
+            "wer": 0.28308823529411764,
+            "cer": 0.06849482023156611,
+            "substitutions": 324,
+            "deletions": 34,
+            "insertions": 27
+          },
+          {
+            "group": "K08:S06",
+            "utterances": 62,
+            "speakers": 1,
+            "duration_seconds": 587.278,
+            "reference_words": 1163,
+            "wer": 0.26397248495270853,
+            "cer": 0.05842937550254623,
+            "substitutions": 254,
+            "deletions": 18,
+            "insertions": 35
+          }
+        ]
+      }
+    },
+    "no_fillers": {
+      "zeroshot": {
+        "wer": {
+          "rate": 0.36137244050913114,
+          "errors": 1306,
+          "reference_length": 3614,
+          "substitutions": 1060,
+          "deletions": 169,
+          "insertions": 77,
+          "correct": 2385,
+          "utterances": 311
+        },
+        "cer": {
+          "rate": 0.10199743124141902,
+          "errors": 2303,
+          "reference_length": 22579,
+          "substitutions": 827,
+          "deletions": 1133,
+          "insertions": 343,
+          "correct": 20619,
+          "utterances": 311
+        },
+        "by_source": [
+          {
+            "group": "K04",
+            "utterances": 183,
+            "speakers": 1,
+            "duration_seconds": 592.643,
+            "reference_words": 1091,
+            "wer": 0.534372135655362,
+            "cer": 0.19849537037037038,
+            "substitutions": 437,
+            "deletions": 99,
+            "insertions": 47
+          },
+          {
+            "group": "K08",
+            "utterances": 128,
+            "speakers": 2,
+            "duration_seconds": 1200.88,
+            "reference_words": 2523,
+            "wer": 0.28656361474435194,
+            "cer": 0.059424267568775134,
+            "substitutions": 623,
+            "deletions": 70,
+            "insertions": 30
+          }
+        ],
+        "by_speaker": [
+          {
+            "group": "K04:S08",
+            "utterances": 183,
+            "speakers": 1,
+            "duration_seconds": 592.643,
+            "reference_words": 1091,
+            "wer": 0.534372135655362,
+            "cer": 0.19849537037037038,
+            "substitutions": 437,
+            "deletions": 99,
+            "insertions": 47
+          },
+          {
+            "group": "K08:S05",
+            "utterances": 66,
+            "speakers": 1,
+            "duration_seconds": 613.602,
+            "reference_words": 1360,
+            "wer": 0.30220588235294116,
+            "cer": 0.061791590493601466,
+            "substitutions": 347,
+            "deletions": 50,
+            "insertions": 14
+          },
+          {
+            "group": "K08:S06",
+            "utterances": 62,
+            "speakers": 1,
+            "duration_seconds": 587.278,
+            "reference_words": 1163,
+            "wer": 0.26827171109200343,
+            "cer": 0.05682122755293487,
+            "substitutions": 276,
+            "deletions": 20,
+            "insertions": 16
+          }
+        ]
+      },
+      "adapter": {
+        "wer": {
+          "rate": 0.24488101826231323,
+          "errors": 885,
+          "reference_length": 3614,
+          "substitutions": 737,
+          "deletions": 81,
+          "insertions": 67,
+          "correct": 2796,
+          "utterances": 311
+        },
+        "cer": {
+          "rate": 0.06510474334558661,
+          "errors": 1470,
+          "reference_length": 22579,
+          "substitutions": 489,
+          "deletions": 552,
+          "insertions": 429,
+          "correct": 21538,
+          "utterances": 311
+        },
+        "by_source": [
+          {
+            "group": "K04",
+            "utterances": 183,
+            "speakers": 1,
+            "duration_seconds": 592.643,
+            "reference_words": 1091,
+            "wer": 0.384051329055912,
+            "cer": 0.12528935185185186,
+            "substitutions": 341,
+            "deletions": 35,
+            "insertions": 43
+          },
+          {
+            "group": "K08",
+            "utterances": 128,
+            "speakers": 2,
+            "duration_seconds": 1200.88,
+            "reference_words": 2523,
+            "wer": 0.18470075307174,
+            "cer": 0.038552371226144126,
+            "substitutions": 396,
+            "deletions": 46,
+            "insertions": 24
+          }
+        ],
+        "by_speaker": [
+          {
+            "group": "K04:S08",
+            "utterances": 183,
+            "speakers": 1,
+            "duration_seconds": 592.643,
+            "reference_words": 1091,
+            "wer": 0.384051329055912,
+            "cer": 0.12528935185185186,
+            "substitutions": 341,
+            "deletions": 35,
+            "insertions": 43
+          },
+          {
+            "group": "K08:S06",
+            "utterances": 62,
+            "speakers": 1,
+            "duration_seconds": 587.278,
+            "reference_words": 1163,
+            "wer": 0.18486672398968185,
+            "cer": 0.04060573572768695,
+            "substitutions": 184,
+            "deletions": 19,
+            "insertions": 12
+          },
+          {
+            "group": "K08:S05",
+            "utterances": 66,
+            "speakers": 1,
+            "duration_seconds": 613.602,
+            "reference_words": 1360,
+            "wer": 0.18455882352941178,
+            "cer": 0.03668494820231566,
+            "substitutions": 212,
+            "deletions": 27,
+            "insertions": 12
+          }
+        ]
+      },
+      "mms300m": {
+        "wer": {
+          "rate": 0.3503043718871057,
+          "errors": 1266,
+          "reference_length": 3614,
+          "substitutions": 1034,
+          "deletions": 99,
+          "insertions": 133,
+          "correct": 2481,
+          "utterances": 311
+        },
+        "cer": {
+          "rate": 0.1005801851277736,
+          "errors": 2271,
+          "reference_length": 22579,
+          "substitutions": 750,
+          "deletions": 926,
+          "insertions": 595,
+          "correct": 20903,
+          "utterances": 311
+        },
+        "by_source": [
+          {
+            "group": "K04",
+            "utterances": 183,
+            "speakers": 1,
+            "duration_seconds": 592.643,
+            "reference_words": 1091,
+            "wer": 0.5261228230980751,
+            "cer": 0.1841724537037037,
+            "substitutions": 456,
+            "deletions": 47,
+            "insertions": 71
+          },
+          {
+            "group": "K08",
+            "utterances": 128,
+            "speakers": 2,
+            "duration_seconds": 1200.88,
+            "reference_words": 2523,
+            "wer": 0.2742766547760602,
+            "cer": 0.06370077232399311,
+            "substitutions": 578,
+            "deletions": 52,
+            "insertions": 62
+          }
+        ],
+        "by_speaker": [
+          {
+            "group": "K04:S08",
+            "utterances": 183,
+            "speakers": 1,
+            "duration_seconds": 592.643,
+            "reference_words": 1091,
+            "wer": 0.5261228230980751,
+            "cer": 0.1841724537037037,
+            "substitutions": 456,
+            "deletions": 47,
+            "insertions": 71
+          },
+          {
+            "group": "K08:S05",
+            "utterances": 66,
+            "speakers": 1,
+            "duration_seconds": 613.602,
+            "reference_words": 1360,
+            "wer": 0.28308823529411764,
+            "cer": 0.06849482023156611,
+            "substitutions": 324,
+            "deletions": 34,
+            "insertions": 27
+          },
+          {
+            "group": "K08:S06",
+            "utterances": 62,
+            "speakers": 1,
+            "duration_seconds": 587.278,
+            "reference_words": 1163,
+            "wer": 0.26397248495270853,
+            "cer": 0.05842937550254623,
+            "substitutions": 254,
+            "deletions": 18,
+            "insertions": 35
+          }
+        ]
+      }
+    },
+    "fold_e_circumflex": {
+      "zeroshot": {
+        "wer": {
+          "rate": 0.36137244050913114,
+          "errors": 1306,
+          "reference_length": 3614,
+          "substitutions": 1061,
+          "deletions": 168,
+          "insertions": 77,
+          "correct": 2385,
+          "utterances": 311
+        },
+        "cer": {
+          "rate": 0.1019531423003676,
+          "errors": 2302,
+          "reference_length": 22579,
+          "substitutions": 828,
+          "deletions": 1131,
+          "insertions": 343,
+          "correct": 20620,
+          "utterances": 311
+        },
+        "by_source": [
+          {
+            "group": "K04",
+            "utterances": 183,
+            "speakers": 1,
+            "duration_seconds": 592.643,
+            "reference_words": 1091,
+            "wer": 0.534372135655362,
+            "cer": 0.19835069444444445,
+            "substitutions": 438,
+            "deletions": 98,
+            "insertions": 47
+          },
+          {
+            "group": "K08",
+            "utterances": 128,
+            "speakers": 2,
+            "duration_seconds": 1200.88,
+            "reference_words": 2523,
+            "wer": 0.28656361474435194,
+            "cer": 0.059424267568775134,
+            "substitutions": 623,
+            "deletions": 70,
+            "insertions": 30
+          }
+        ],
+        "by_speaker": [
+          {
+            "group": "K04:S08",
+            "utterances": 183,
+            "speakers": 1,
+            "duration_seconds": 592.643,
+            "reference_words": 1091,
+            "wer": 0.534372135655362,
+            "cer": 0.19835069444444445,
+            "substitutions": 438,
+            "deletions": 98,
+            "insertions": 47
+          },
+          {
+            "group": "K08:S05",
+            "utterances": 66,
+            "speakers": 1,
+            "duration_seconds": 613.602,
+            "reference_words": 1360,
+            "wer": 0.30220588235294116,
+            "cer": 0.061791590493601466,
+            "substitutions": 347,
+            "deletions": 50,
+            "insertions": 14
+          },
+          {
+            "group": "K08:S06",
+            "utterances": 62,
+            "speakers": 1,
+            "duration_seconds": 587.278,
+            "reference_words": 1163,
+            "wer": 0.26827171109200343,
+            "cer": 0.05682122755293487,
+            "substitutions": 276,
+            "deletions": 20,
+            "insertions": 16
+          }
+        ]
+      },
+      "adapter": {
+        "wer": {
+          "rate": 0.24488101826231323,
+          "errors": 885,
+          "reference_length": 3614,
+          "substitutions": 737,
+          "deletions": 81,
+          "insertions": 67,
+          "correct": 2796,
+          "utterances": 311
+        },
+        "cer": {
+          "rate": 0.06510474334558661,
+          "errors": 1470,
+          "reference_length": 22579,
+          "substitutions": 489,
+          "deletions": 552,
+          "insertions": 429,
+          "correct": 21538,
+          "utterances": 311
+        },
+        "by_source": [
+          {
+            "group": "K04",
+            "utterances": 183,
+            "speakers": 1,
+            "duration_seconds": 592.643,
+            "reference_words": 1091,
+            "wer": 0.384051329055912,
+            "cer": 0.12528935185185186,
+            "substitutions": 341,
+            "deletions": 35,
+            "insertions": 43
+          },
+          {
+            "group": "K08",
+            "utterances": 128,
+            "speakers": 2,
+            "duration_seconds": 1200.88,
+            "reference_words": 2523,
+            "wer": 0.18470075307174,
+            "cer": 0.038552371226144126,
+            "substitutions": 396,
+            "deletions": 46,
+            "insertions": 24
+          }
+        ],
+        "by_speaker": [
+          {
+            "group": "K04:S08",
+            "utterances": 183,
+            "speakers": 1,
+            "duration_seconds": 592.643,
+            "reference_words": 1091,
+            "wer": 0.384051329055912,
+            "cer": 0.12528935185185186,
+            "substitutions": 341,
+            "deletions": 35,
+            "insertions": 43
+          },
+          {
+            "group": "K08:S06",
+            "utterances": 62,
+            "speakers": 1,
+            "duration_seconds": 587.278,
+            "reference_words": 1163,
+            "wer": 0.18486672398968185,
+            "cer": 0.04060573572768695,
+            "substitutions": 184,
+            "deletions": 19,
+            "insertions": 12
+          },
+          {
+            "group": "K08:S05",
+            "utterances": 66,
+            "speakers": 1,
+            "duration_seconds": 613.602,
+            "reference_words": 1360,
+            "wer": 0.18455882352941178,
+            "cer": 0.03668494820231566,
+            "substitutions": 212,
+            "deletions": 27,
+            "insertions": 12
+          }
+        ]
+      },
+      "mms300m": {
+        "wer": {
+          "rate": 0.3503043718871057,
+          "errors": 1266,
+          "reference_length": 3614,
+          "substitutions": 1034,
+          "deletions": 99,
+          "insertions": 133,
+          "correct": 2481,
+          "utterances": 311
+        },
+        "cer": {
+          "rate": 0.1005801851277736,
+          "errors": 2271,
+          "reference_length": 22579,
+          "substitutions": 750,
+          "deletions": 926,
+          "insertions": 595,
+          "correct": 20903,
+          "utterances": 311
+        },
+        "by_source": [
+          {
+            "group": "K04",
+            "utterances": 183,
+            "speakers": 1,
+            "duration_seconds": 592.643,
+            "reference_words": 1091,
+            "wer": 0.5261228230980751,
+            "cer": 0.1841724537037037,
+            "substitutions": 456,
+            "deletions": 47,
+            "insertions": 71
+          },
+          {
+            "group": "K08",
+            "utterances": 128,
+            "speakers": 2,
+            "duration_seconds": 1200.88,
+            "reference_words": 2523,
+            "wer": 0.2742766547760602,
+            "cer": 0.06370077232399311,
+            "substitutions": 578,
+            "deletions": 52,
+            "insertions": 62
+          }
+        ],
+        "by_speaker": [
+          {
+            "group": "K04:S08",
+            "utterances": 183,
+            "speakers": 1,
+            "duration_seconds": 592.643,
+            "reference_words": 1091,
+            "wer": 0.5261228230980751,
+            "cer": 0.1841724537037037,
+            "substitutions": 456,
+            "deletions": 47,
+            "insertions": 71
+          },
+          {
+            "group": "K08:S05",
+            "utterances": 66,
+            "speakers": 1,
+            "duration_seconds": 613.602,
+            "reference_words": 1360,
+            "wer": 0.28308823529411764,
+            "cer": 0.06849482023156611,
+            "substitutions": 324,
+            "deletions": 34,
+            "insertions": 27
+          },
+          {
+            "group": "K08:S06",
+            "utterances": 62,
+            "speakers": 1,
+            "duration_seconds": 587.278,
+            "reference_words": 1163,
+            "wer": 0.26397248495270853,
+            "cer": 0.05842937550254623,
+            "substitutions": 254,
+            "deletions": 18,
+            "insertions": 35
+          }
+        ]
+      }
+    },
+    "fold_accents": {
+      "zeroshot": {
+        "wer": {
+          "rate": 0.29579413392363035,
+          "errors": 1069,
+          "reference_length": 3614,
+          "substitutions": 824,
+          "deletions": 168,
+          "insertions": 77,
+          "correct": 2622,
+          "utterances": 311
+        },
+        "cer": {
+          "rate": 0.08649630187342221,
+          "errors": 1953,
+          "reference_length": 22579,
+          "substitutions": 479,
+          "deletions": 1131,
+          "insertions": 343,
+          "correct": 20969,
+          "utterances": 311
+        },
+        "by_source": [
+          {
+            "group": "K04",
+            "utterances": 183,
+            "speakers": 1,
+            "duration_seconds": 592.643,
+            "reference_words": 1091,
+            "wer": 0.4857928505957837,
+            "cer": 0.18590856481481483,
+            "substitutions": 385,
+            "deletions": 98,
+            "insertions": 47
+          },
+          {
+            "group": "K08",
+            "utterances": 128,
+            "speakers": 2,
+            "duration_seconds": 1200.88,
+            "reference_words": 2523,
+            "wer": 0.21363456202933015,
+            "cer": 0.042637390693815024,
+            "substitutions": 439,
+            "deletions": 70,
+            "insertions": 30
+          }
+        ],
+        "by_speaker": [
+          {
+            "group": "K04:S08",
+            "utterances": 183,
+            "speakers": 1,
+            "duration_seconds": 592.643,
+            "reference_words": 1091,
+            "wer": 0.4857928505957837,
+            "cer": 0.18590856481481483,
+            "substitutions": 385,
+            "deletions": 98,
+            "insertions": 47
+          },
+          {
+            "group": "K08:S05",
+            "utterances": 66,
+            "speakers": 1,
+            "duration_seconds": 613.602,
+            "reference_words": 1360,
+            "wer": 0.22058823529411764,
+            "cer": 0.042291285801340645,
+            "substitutions": 236,
+            "deletions": 50,
+            "insertions": 14
+          },
+          {
+            "group": "K08:S06",
+            "utterances": 62,
+            "speakers": 1,
+            "duration_seconds": 587.278,
+            "reference_words": 1163,
+            "wer": 0.2055030094582975,
+            "cer": 0.04301795765210399,
+            "substitutions": 203,
+            "deletions": 20,
+            "insertions": 16
+          }
+        ]
+      },
+      "adapter": {
+        "wer": {
+          "rate": 0.22357498616491422,
+          "errors": 808,
+          "reference_length": 3614,
+          "substitutions": 660,
+          "deletions": 81,
+          "insertions": 67,
+          "correct": 2873,
+          "utterances": 311
+        },
+        "cer": {
+          "rate": 0.05970149253731343,
+          "errors": 1348,
+          "reference_length": 22579,
+          "substitutions": 363,
+          "deletions": 554,
+          "insertions": 431,
+          "correct": 21662,
+          "utterances": 311
+        },
+        "by_source": [
+          {
+            "group": "K04",
+            "utterances": 183,
+            "speakers": 1,
+            "duration_seconds": 592.643,
+            "reference_words": 1091,
+            "wer": 0.32997250229147573,
+            "cer": 0.11342592592592593,
+            "substitutions": 282,
+            "deletions": 35,
+            "insertions": 43
+          },
+          {
+            "group": "K08",
+            "utterances": 128,
+            "speakers": 2,
+            "duration_seconds": 1200.88,
+            "reference_words": 2523,
+            "wer": 0.17756638921918352,
+            "cer": 0.03599923405884981,
+            "substitutions": 378,
+            "deletions": 46,
+            "insertions": 24
+          }
+        ],
+        "by_speaker": [
+          {
+            "group": "K04:S08",
+            "utterances": 183,
+            "speakers": 1,
+            "duration_seconds": 592.643,
+            "reference_words": 1091,
+            "wer": 0.32997250229147573,
+            "cer": 0.11342592592592593,
+            "substitutions": 282,
+            "deletions": 35,
+            "insertions": 43
+          },
+          {
+            "group": "K08:S05",
+            "utterances": 66,
+            "speakers": 1,
+            "duration_seconds": 613.602,
+            "reference_words": 1360,
+            "wer": 0.17794117647058824,
+            "cer": 0.03510054844606947,
+            "substitutions": 203,
+            "deletions": 27,
+            "insertions": 12
+          },
+          {
+            "group": "K08:S06",
+            "utterances": 62,
+            "speakers": 1,
+            "duration_seconds": 587.278,
+            "reference_words": 1163,
+            "wer": 0.177128116938951,
+            "cer": 0.036987402841061376,
+            "substitutions": 175,
+            "deletions": 19,
+            "insertions": 12
+          }
+        ]
+      },
+      "mms300m": {
+        "wer": {
+          "rate": 0.34228002213613723,
+          "errors": 1237,
+          "reference_length": 3614,
+          "substitutions": 1005,
+          "deletions": 99,
+          "insertions": 133,
+          "correct": 2510,
+          "utterances": 311
+        },
+        "cer": {
+          "rate": 0.09721422560786572,
+          "errors": 2195,
+          "reference_length": 22579,
+          "substitutions": 674,
+          "deletions": 926,
+          "insertions": 595,
+          "correct": 20979,
+          "utterances": 311
+        },
+        "by_source": [
+          {
+            "group": "K04",
+            "utterances": 183,
+            "speakers": 1,
+            "duration_seconds": 592.643,
+            "reference_words": 1091,
+            "wer": 0.5123739688359303,
+            "cer": 0.17896412037037038,
+            "substitutions": 441,
+            "deletions": 47,
+            "insertions": 71
+          },
+          {
+            "group": "K08",
+            "utterances": 128,
+            "speakers": 2,
+            "duration_seconds": 1200.88,
+            "reference_words": 2523,
+            "wer": 0.26872770511296074,
+            "cer": 0.06114763515669879,
+            "substitutions": 564,
+            "deletions": 52,
+            "insertions": 62
+          }
+        ],
+        "by_speaker": [
+          {
+            "group": "K04:S08",
+            "utterances": 183,
+            "speakers": 1,
+            "duration_seconds": 592.643,
+            "reference_words": 1091,
+            "wer": 0.5123739688359303,
+            "cer": 0.17896412037037038,
+            "substitutions": 441,
+            "deletions": 47,
+            "insertions": 71
+          },
+          {
+            "group": "K08:S05",
+            "utterances": 66,
+            "speakers": 1,
+            "duration_seconds": 613.602,
+            "reference_words": 1360,
+            "wer": 0.27647058823529413,
+            "cer": 0.06642291285801341,
+            "substitutions": 315,
+            "deletions": 34,
+            "insertions": 27
+          },
+          {
+            "group": "K08:S06",
+            "utterances": 62,
+            "speakers": 1,
+            "duration_seconds": 587.278,
+            "reference_words": 1163,
+            "wer": 0.2596732588134136,
+            "cer": 0.055347091932457786,
+            "substitutions": 249,
+            "deletions": 18,
+            "insertions": 35
+          }
+        ]
+      }
+    },
+    "aggressive": {
+      "zeroshot": {
+        "wer": {
+          "rate": 0.29579413392363035,
+          "errors": 1069,
+          "reference_length": 3614,
+          "substitutions": 823,
+          "deletions": 169,
+          "insertions": 77,
+          "correct": 2622,
+          "utterances": 311
+        },
+        "cer": {
+          "rate": 0.08658487975552505,
+          "errors": 1955,
+          "reference_length": 22579,
+          "substitutions": 479,
+          "deletions": 1133,
+          "insertions": 343,
+          "correct": 20967,
+          "utterances": 311
+        },
+        "by_source": [
+          {
+            "group": "K04",
+            "utterances": 183,
+            "speakers": 1,
+            "duration_seconds": 592.643,
+            "reference_words": 1091,
+            "wer": 0.4857928505957837,
+            "cer": 0.18619791666666666,
+            "substitutions": 384,
+            "deletions": 99,
+            "insertions": 47
+          },
+          {
+            "group": "K08",
+            "utterances": 128,
+            "speakers": 2,
+            "duration_seconds": 1200.88,
+            "reference_words": 2523,
+            "wer": 0.21363456202933015,
+            "cer": 0.042637390693815024,
+            "substitutions": 439,
+            "deletions": 70,
+            "insertions": 30
+          }
+        ],
+        "by_speaker": [
+          {
+            "group": "K04:S08",
+            "utterances": 183,
+            "speakers": 1,
+            "duration_seconds": 592.643,
+            "reference_words": 1091,
+            "wer": 0.4857928505957837,
+            "cer": 0.18619791666666666,
+            "substitutions": 384,
+            "deletions": 99,
+            "insertions": 47
+          },
+          {
+            "group": "K08:S05",
+            "utterances": 66,
+            "speakers": 1,
+            "duration_seconds": 613.602,
+            "reference_words": 1360,
+            "wer": 0.22058823529411764,
+            "cer": 0.042291285801340645,
+            "substitutions": 236,
+            "deletions": 50,
+            "insertions": 14
+          },
+          {
+            "group": "K08:S06",
+            "utterances": 62,
+            "speakers": 1,
+            "duration_seconds": 587.278,
+            "reference_words": 1163,
+            "wer": 0.2055030094582975,
+            "cer": 0.04301795765210399,
+            "substitutions": 203,
+            "deletions": 20,
+            "insertions": 16
+          }
+        ]
+      },
+      "adapter": {
+        "wer": {
+          "rate": 0.22357498616491422,
+          "errors": 808,
+          "reference_length": 3614,
+          "substitutions": 660,
+          "deletions": 81,
+          "insertions": 67,
+          "correct": 2873,
+          "utterances": 311
+        },
+        "cer": {
+          "rate": 0.05970149253731343,
+          "errors": 1348,
+          "reference_length": 22579,
+          "substitutions": 363,
+          "deletions": 554,
+          "insertions": 431,
+          "correct": 21662,
+          "utterances": 311
+        },
+        "by_source": [
+          {
+            "group": "K04",
+            "utterances": 183,
+            "speakers": 1,
+            "duration_seconds": 592.643,
+            "reference_words": 1091,
+            "wer": 0.32997250229147573,
+            "cer": 0.11342592592592593,
+            "substitutions": 282,
+            "deletions": 35,
+            "insertions": 43
+          },
+          {
+            "group": "K08",
+            "utterances": 128,
+            "speakers": 2,
+            "duration_seconds": 1200.88,
+            "reference_words": 2523,
+            "wer": 0.17756638921918352,
+            "cer": 0.03599923405884981,
+            "substitutions": 378,
+            "deletions": 46,
+            "insertions": 24
+          }
+        ],
+        "by_speaker": [
+          {
+            "group": "K04:S08",
+            "utterances": 183,
+            "speakers": 1,
+            "duration_seconds": 592.643,
+            "reference_words": 1091,
+            "wer": 0.32997250229147573,
+            "cer": 0.11342592592592593,
+            "substitutions": 282,
+            "deletions": 35,
+            "insertions": 43
+          },
+          {
+            "group": "K08:S05",
+            "utterances": 66,
+            "speakers": 1,
+            "duration_seconds": 613.602,
+            "reference_words": 1360,
+            "wer": 0.17794117647058824,
+            "cer": 0.03510054844606947,
+            "substitutions": 203,
+            "deletions": 27,
+            "insertions": 12
+          },
+          {
+            "group": "K08:S06",
+            "utterances": 62,
+            "speakers": 1,
+            "duration_seconds": 587.278,
+            "reference_words": 1163,
+            "wer": 0.177128116938951,
+            "cer": 0.036987402841061376,
+            "substitutions": 175,
+            "deletions": 19,
+            "insertions": 12
+          }
+        ]
+      },
+      "mms300m": {
+        "wer": {
+          "rate": 0.34228002213613723,
+          "errors": 1237,
+          "reference_length": 3614,
+          "substitutions": 1005,
+          "deletions": 99,
+          "insertions": 133,
+          "correct": 2510,
+          "utterances": 311
+        },
+        "cer": {
+          "rate": 0.09721422560786572,
+          "errors": 2195,
+          "reference_length": 22579,
+          "substitutions": 674,
+          "deletions": 926,
+          "insertions": 595,
+          "correct": 20979,
+          "utterances": 311
+        },
+        "by_source": [
+          {
+            "group": "K04",
+            "utterances": 183,
+            "speakers": 1,
+            "duration_seconds": 592.643,
+            "reference_words": 1091,
+            "wer": 0.5123739688359303,
+            "cer": 0.17896412037037038,
+            "substitutions": 441,
+            "deletions": 47,
+            "insertions": 71
+          },
+          {
+            "group": "K08",
+            "utterances": 128,
+            "speakers": 2,
+            "duration_seconds": 1200.88,
+            "reference_words": 2523,
+            "wer": 0.26872770511296074,
+            "cer": 0.06114763515669879,
+            "substitutions": 564,
+            "deletions": 52,
+            "insertions": 62
+          }
+        ],
+        "by_speaker": [
+          {
+            "group": "K04:S08",
+            "utterances": 183,
+            "speakers": 1,
+            "duration_seconds": 592.643,
+            "reference_words": 1091,
+            "wer": 0.5123739688359303,
+            "cer": 0.17896412037037038,
+            "substitutions": 441,
+            "deletions": 47,
+            "insertions": 71
+          },
+          {
+            "group": "K08:S05",
+            "utterances": 66,
+            "speakers": 1,
+            "duration_seconds": 613.602,
+            "reference_words": 1360,
+            "wer": 0.27647058823529413,
+            "cer": 0.06642291285801341,
+            "substitutions": 315,
+            "deletions": 34,
+            "insertions": 27
+          },
+          {
+            "group": "K08:S06",
+            "utterances": 62,
+            "speakers": 1,
+            "duration_seconds": 587.278,
+            "reference_words": 1163,
+            "wer": 0.2596732588134136,
+            "cer": 0.055347091932457786,
+            "substitutions": 249,
+            "deletions": 18,
+            "insertions": 35
+          }
+        ]
+      }
+    }
+  },
+  "deltas_points": {
+    "minimal": {
+      "zeroshot->adapter": {
+        "wer": -7.16292134831461,
+        "cer": -3.3665673960896036
+      },
+      "zeroshot->mms300m": {
+        "wer": 1.1516853932584281,
+        "cer": 0.04747723250895508
+      },
+      "mms300m->adapter": {
+        "wer": -8.314606741573039,
+        "cer": -3.4140446285985586
+      }
+    },
+    "default": {
+      "zeroshot->adapter": {
+        "wer": -11.64914222468179,
+        "cer": -3.6848398954780994
+      },
+      "zeroshot->mms300m": {
+        "wer": -1.1068068622025418,
+        "cer": -0.13729571725940026
+      },
+      "mms300m->adapter": {
+        "wer": -10.54233536247925,
+        "cer": -3.547544178218699
+      }
+    },
+    "no_fillers": {
+      "zeroshot->adapter": {
+        "wer": -11.64914222468179,
+        "cer": -3.6892687895832417
+      },
+      "zeroshot->mms300m": {
+        "wer": -1.1068068622025418,
+        "cer": -0.14172461136454234
+      },
+      "mms300m->adapter": {
+        "wer": -10.54233536247925,
+        "cer": -3.547544178218699
+      }
+    },
+    "fold_e_circumflex": {
+      "zeroshot->adapter": {
+        "wer": -11.64914222468179,
+        "cer": -3.6848398954780994
+      },
+      "zeroshot->mms300m": {
+        "wer": -1.1068068622025418,
+        "cer": -0.13729571725940026
+      },
+      "mms300m->adapter": {
+        "wer": -10.54233536247925,
+        "cer": -3.547544178218699
+      }
+    },
+    "fold_accents": {
+      "zeroshot->adapter": {
+        "wer": -7.221914775871613,
+        "cer": -2.6794809336108774
+      },
+      "zeroshot->mms300m": {
+        "wer": 4.648588821250687,
+        "cer": 1.071792373444351
+      },
+      "mms300m->adapter": {
+        "wer": -11.870503597122301,
+        "cer": -3.7512733070552287
+      }
+    },
+    "aggressive": {
+      "zeroshot->adapter": {
+        "wer": -7.221914775871613,
+        "cer": -2.688338721821162
+      },
+      "zeroshot->mms300m": {
+        "wer": 4.648588821250687,
+        "cer": 1.0629345852340668
+      },
+      "mms300m->adapter": {
+        "wer": -11.870503597122301,
+        "cer": -3.7512733070552287
+      }
+    }
+  }
+}
