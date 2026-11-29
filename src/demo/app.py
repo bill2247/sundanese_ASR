@@ -48,6 +48,8 @@ def main() -> None:
         loaded = load_model(options.checkpoint, options.device, options.decoder)
     except (ValueError, OSError) as error:
         parser.exit(1, f"{error}\n")
+    print("warming up the model...", flush=True)
+    components.warm_up(loaded)  # the first call of a large model is several times slower
     build_app(loaded, options.manifest).launch(server_name="127.0.0.1", server_port=options.port,
                                                share=options.share, show_error=True)
 

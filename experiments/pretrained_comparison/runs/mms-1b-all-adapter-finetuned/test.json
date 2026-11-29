@@ -1,0 +1,1563 @@
+{
+  "loss": 3.501945495695307,
+  "wer": 0.3783264746227709,
+  "cer": 0.2090709903593339,
+  "records": 311,
+  "predictions": [
+    {
+      "record_id": "K04:S08:S08_T01_001.wav",
+      "reference": "halo perkenalkeun nami abdi sabil",
+      "prediction": "salu perkenalkeun nami abdi sabil"
+    },
+    {
+      "record_id": "K04:S08:S08_T01_002.wav",
+      "reference": "umur abdi ayeuna dua puluh taun",
+      "prediction": "umur abdi ayauna dua puluh taun"
+    },
+    {
+      "record_id": "K04:S08:S08_T01_003.wav",
+      "reference": "ayeuna abdi nuju kuliah di institut téknologi bandung",
+      "prediction": "ayeuna abdi nuju kulia di institut teknologi bandung"
+    },
+    {
+      "record_id": "K04:S08:S08_T01_004.wav",
+      "reference": "jurusan téknik informatika",
+      "prediction": "jurusan teknik informatika"
+    },
+    {
+      "record_id": "K04:S08:S08_T01_005.wav",
+      "reference": "abdi ayeuna nuju nincak semester genep",
+      "prediction": "abdi ayana nuju nincak semester genep"
+    },
+    {
+      "record_id": "K04:S08:S08_T01_006.wav",
+      "reference": "jadi ayeuna mah kagiatan abdi sapopoéna",
+      "prediction": "jadi ayana mah kagiatan abdi sapopoena"
+    },
+    {
+      "record_id": "K04:S08:S08_T01_007.wav",
+      "reference": "lolobana kuliah diajar ngerjakeun tugas",
+      "prediction": "lobana kuliah diajar ngerjakeun tugas"
+    },
+    {
+      "record_id": "K04:S08:S08_T01_008.wav",
+      "reference": "jeung kadang kadang ngagarap proyék babarengan jeung babaturan",
+      "prediction": "jeung kadang kadang gagarap proyek babarengan jeung babaturan"
+    },
+    {
+      "record_id": "K04:S08:S08_T01_009.wav",
+      "reference": "abdi asalna ti kota cirebon",
+      "prediction": "abdi asalna ti kota cirbon"
+    },
+    {
+      "record_id": "K04:S08:S08_T01_010.wav",
+      "reference": "bapa abdi urang cirebon",
+      "prediction": "bab abdi uring cerebon"
+    },
+    {
+      "record_id": "K04:S08:S08_T01_011.wav",
+      "reference": "sedengkeun indung abdi asalna ti banyumas jawa tengah",
+      "prediction": "sedangkeun idu indung abdi asalna tibra nyemasj"
+    },
+    {
+      "record_id": "K04:S08:S08_T01_012.wav",
+      "reference": "bapa damel janten padagang",
+      "prediction": "atengah bapa damel janten padagan"
+    },
+    {
+      "record_id": "K04:S08:S08_T01_013.wav",
+      "reference": "ari indung mah ibu rumah tangga",
+      "prediction": "ari indung mah ibu rumah tang"
+    },
+    {
+      "record_id": "K04:S08:S08_T01_014.wav",
+      "reference": "abdi gaduh hiji adi awéwé",
+      "prediction": "ga abdi gedeh hiji adi awe"
+    },
+    {
+      "record_id": "K04:S08:S08_T01_015.wav",
+      "reference": "anu umurna lima taun leuwih ngora tibatan abdi",
+      "prediction": "anu umurna lima taun leuwih ngora tibatan abdi"
+    },
+    {
+      "record_id": "K04:S08:S08_T01_016.wav",
+      "reference": "ayeuna manéhna nuju kelas salapan smp",
+      "prediction": "adi ayeuna manehna nuju kalas salapan s"
+    },
+    {
+      "record_id": "K04:S08:S08_T01_017.wav",
+      "reference": "jadi di kulawarga mah abdi anak panggedéna",
+      "prediction": "tejadi ditalawarga mah abdi anak panggeu"
+    },
+    {
+      "record_id": "K04:S08:S08_T01_018.wav",
+      "reference": "sanajan ayeuna abdi kuliah di bandung",
+      "prediction": "aina senajan ayeuna abdi kula di bandun"
+    },
+    {
+      "record_id": "K04:S08:S08_T01_019.wav",
+      "reference": "abdi tetep ngarasa yén cirebon téh tempat asal anu penting pisan pikeun abdi",
+      "prediction": "abdi tetep ngerasa yang cirebon teh tempat asal anu penting pisani"
+    },
+    {
+      "record_id": "K04:S08:S08_T01_020.wav",
+      "reference": "di dinya aya kulawarga imah",
+      "prediction": "an abdi di dinya aya kulawarga"
+    },
+    {
+      "record_id": "K04:S08:S08_T01_021.wav",
+      "reference": "jeung loba kenangan ti mangsa keur leutik",
+      "prediction": "mah jeung lobo kenangan ti mangsek"
+    },
+    {
+      "record_id": "K04:S08:S08_T01_022.wav",
+      "reference": "lamun keur libur kuliah",
+      "prediction": "keur leutik namun keur libur kuliah"
+    },
+    {
+      "record_id": "K04:S08:S08_T01_023.wav",
+      "reference": "biasana abdi hayang balik ka imah",
+      "prediction": "biasana abdi hayang balik"
+    },
+    {
+      "record_id": "K04:S08:S08_T01_024.wav",
+      "reference": "sabab bisa papanggih deui jeung kulawarga",
+      "prediction": "imah sabab bisa papanggih deui jeung kalun"
+    },
+    {
+      "record_id": "K04:S08:S08_T01_025.wav",
+      "reference": "bari reureuh tina kagiatan kuliah anu kadang kadang rada matak capé",
+      "prediction": "lawarga bari reureuh dina kagiatan kuliah anu kadang kadang rada mata cap"
+    },
+    {
+      "record_id": "K04:S08:S08_T01_026.wav",
+      "reference": "ari ngeunaan basa ti leuleutik abdi",
+      "prediction": "peari ngunaan basa di reuleutik"
+    },
+    {
+      "record_id": "K04:S08:S08_T01_027.wav",
+      "reference": "geus ngadéngé sababaraha basa di lingkungan kulawarga",
+      "prediction": "abdi geus ngadengi sababeraha basa di lingkungan kaluar"
+    },
+    {
+      "record_id": "K04:S08:S08_T01_028.wav",
+      "reference": "sabab bapa ti cirebon jeung indung ti banyumas",
+      "prediction": "arga sabab bapa tina cirebon jeung indung ti banyu"
+    },
+    {
+      "record_id": "K04:S08:S08_T01_029.wav",
+      "reference": "basa anu kadéngé di imah téh henteu ngan hiji",
+      "prediction": "asbasa anu kadenge di imah teh henteungan"
+    },
+    {
+      "record_id": "K04:S08:S08_T01_030.wav",
+      "reference": "kadang kadang ngagunakeun basa indonesia kadang aya basa jawa",
+      "prediction": "hiji kadang kadang ngagunakeun basa indonesia kadang aya basa"
+    },
+    {
+      "record_id": "K04:S08:S08_T01_031.wav",
+      "reference": "gumantung kana saha anu keur diajak ngobrol",
+      "prediction": "jawa gumantung kana saha anu keur diajak ngobro"
+    },
+    {
+      "record_id": "K04:S08:S08_T01_032.wav",
+      "reference": "ayeuna lantaran abdi kuliah di bandung abdi ogé beuki sering",
+      "prediction": "layeuna lantaran abdi kulia di bandung abdi oge"
+    },
+    {
+      "record_id": "K04:S08:S08_T01_033.wav",
+      "reference": "ngadéngé jeung ngagunakeun basa sunda",
+      "prediction": "brkis tering ngadenge jeung ngagunakeun basa s"
+    },
+    {
+      "record_id": "K04:S08:S08_T01_034.wav",
+      "reference": "lamun ngobrol jeung jalma anu geus wawuh",
+      "prediction": "da lamun ngobrol jeung jalma anu"
+    },
+    {
+      "record_id": "K04:S08:S08_T01_035.wav",
+      "reference": "biasana abdi leuwih santai",
+      "prediction": "slau biasana abdi laun"
+    },
+    {
+      "record_id": "K04:S08:S08_T01_036.wav",
+      "reference": "tapi lamun ngobrol jeung jalma anu kakara wawuh",
+      "prediction": "isantai tapi lamun ngobrol jeung jalma anu kakara"
+    },
+    {
+      "record_id": "K04:S08:S08_T01_037.wav",
+      "reference": "abdi biasana milih kecap anu leuwih sopan",
+      "prediction": "wabu abdi biasana milik kecap anu leuwih"
+    },
+    {
+      "record_id": "K04:S08:S08_T01_038.wav",
+      "reference": "jeung henteu langsung loba heureuy",
+      "prediction": "sopan jeung hanteu nangsung lobih"
+    },
+    {
+      "record_id": "K04:S08:S08_T01_039.wav",
+      "reference": "nurutkeun abdi anu penting mah urang bisa nyaluyukeun",
+      "prediction": "ereuy nurutkeun abdi anu penting mah urang bisa ngaluyu"
+    },
+    {
+      "record_id": "K04:S08:S08_T01_040.wav",
+      "reference": "cara nyarita jeung kaayaan supaya jalma anu diajak ngobrol ngarasa genah",
+      "prediction": "keun sacara nyarita jeung kaayaan sepaya jalma anu diajak ngobrolngara"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_001.wav",
+      "reference": "ari kagiatan sapopoé",
+      "prediction": "ari kagiatan s"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_002.wav",
+      "reference": "biasana abdi hudang isuk isuk",
+      "prediction": "poé biasana abdi hudang"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_003.wav",
+      "reference": "jam hudangna henteu salawasna sarua",
+      "prediction": "isuk isuk jam hudangna henteu salawasna"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_004.wav",
+      "reference": "gumantung kana jadwal kuliah",
+      "prediction": "sarua gungantung kana jae"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_005.wav",
+      "reference": "jeung sabaraha loba tugas anu kudu diréngsékeun",
+      "prediction": "kuliah jeung saberaha loba tugas anu kudu di"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_006.wav",
+      "reference": "lamun poé éta aya kuliah isuk",
+      "prediction": "rsekeun lamun poé eta aya kuliah"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_007.wav",
+      "reference": "abdi kudu hudang leuwih tiheula supaya",
+      "prediction": "isuk abdi kudu hudang leuwih tiheula"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_008.wav",
+      "reference": "henteu buru buru",
+      "prediction": "paya eunteu bu"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_009.wav",
+      "reference": "sanggeus hudang abdi biasana beberesih",
+      "prediction": "br buru saeng geus hudang abdi biasana babere"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_010.wav",
+      "reference": "mandi tuluy nyiapkeun barang barang anu rék dibawa ka kampus",
+      "prediction": "sih mandi tului nyiapkeun bareng bareng anu rek dibawa ka kami"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_011.wav",
+      "reference": "sanggeus siap abdi biasana sarapan heula lamun aya waktu",
+      "prediction": "pus saenggeus siap abdi biasana sarapan heula lamun"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_012.wav",
+      "reference": "kadang kadang abdi tuang endog kulub atawa kadaharan anu gampang disiapkeun",
+      "prediction": "aya waktu kadang kadang abdi tuang endog kulup atawa kadaharan anu gampang disi"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_013.wav",
+      "reference": "sabab jadwal kuliah kadang rada padet abdi kudu bisa ngatur waktu sangkan henteu telat",
+      "prediction": "keunsabab jadwa kuliah kadang rada padet abdi kudu bisa ngateur waktu sangkan henteue"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_014.wav",
+      "reference": "sanggeus éta abdi indit ka kampus",
+      "prediction": "saenggeus eta abdi indit ka"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_015.wav",
+      "reference": "di kampus kagiatan abdi gumantung kana jadwal kuliah",
+      "prediction": "di kampos kagiatan abdi gumantung kana jadwa"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_016.wav",
+      "reference": "aya poé anu eusina",
+      "prediction": "kuliah aya poé anueus"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_017.wav",
+      "reference": "loba pisan kuliah",
+      "prediction": "sina loba pisan"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_018.wav",
+      "reference": "tapi aya ogé poé anu jadwalna rada kosong",
+      "prediction": "kuliah tapi aya oge poe anu jadwalna"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_019.wav",
+      "reference": "lamun keur kuliah abdi ngadéngékeun katerangan dosén",
+      "prediction": "kosong lamun keur kuliah abdi ngadengikeun katerangan"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_020.wav",
+      "reference": "nyatet hal hal anu penting",
+      "prediction": "dosen nya tet hal hal anu"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_021.wav",
+      "reference": "jeung sakapeung diskusi jeung babaturan ngeunaan matéri anu keur dibahas",
+      "prediction": "santing jeung sakapeung diskusi jeung babaturan ngeunaan materi anu"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_022.wav",
+      "reference": "lamun aya matéri anu can kaharti",
+      "prediction": "keur dibaas lamun aya materi anuca"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_023.wav",
+      "reference": "abdi biasana nyobaan diajar deui sorangan sanggeus kuliah",
+      "prediction": "ankaarti abdi biasana nyobaan diajar deui sorangan suengeus"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_024.wav",
+      "reference": "sabab dina jurusan téknik informatika",
+      "prediction": "kuliah sabab dina jurusan teknik"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_025.wav",
+      "reference": "loba matéri anu henteu cukup lamun ngan",
+      "prediction": "normatika laba menatari anu henteu cukup"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_026.wav",
+      "reference": "ukur dibaca atawa didéngékeun",
+      "prediction": "pelamun ngan ukur dibaca atawa didenga"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_027.wav",
+      "reference": "urang kudu nyobaan langsung contona ku cara nyieun",
+      "prediction": "neukeun urang kudu nyobaan langsung santona kuca"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_028.wav",
+      "reference": "program atawa ngalakukeun latihan",
+      "prediction": "anion program atawa ngalakun elatiha"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_029.wav",
+      "reference": "wanci beurang biasana abdi",
+      "prediction": "wanki beurang biasana"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_030.wav",
+      "reference": "néangan waktu pikeun tuang jeung reureuh sakeudeung",
+      "prediction": "abdi neangan waktu pikeun tuang jeung reurehsaku"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_031.wav",
+      "reference": "lamun aya tugas kelompok kadang kadang",
+      "prediction": "deug lamun aya tugas"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_032.wav",
+      "reference": "abdi jeung babaturan ngariung di kampus",
+      "prediction": "kelompok kadang kadang abdi jeung babaturan"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_033.wav",
+      "reference": "pikeun ngabahas tugas éta",
+      "prediction": "ngariung di kampus pikeun ngabahas tugan"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_034.wav",
+      "reference": "urang sok ngabagi pagawéan",
+      "prediction": "etaurang sok ngabe"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_035.wav",
+      "reference": "supaya unggal jalma boga tanggung jawab masing masing",
+      "prediction": "i pagawean supaya unggal jalma"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_036.wav",
+      "reference": "tangtu waé kadang aya béda pamadegan",
+      "prediction": "bratangung jawab masing masin tanktu wae kadaung aya"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_037.wav",
+      "reference": "tapi biasana bisa diréngsékeun ku cara ngobrol babarengan",
+      "prediction": "beda pamadegan tapi biasana bisa direngsekeun kucara"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_038.wav",
+      "reference": "sanggeus kagiatan kampus réngsé",
+      "prediction": "ngobrel bambarengan saenggeus kagian"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_039.wav",
+      "reference": "lamun masih aya tanaga jeung waktu",
+      "prediction": "atang kampus rengse lamun masih ayaan"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_040.wav",
+      "reference": "abdi resep olahraga di gim",
+      "prediction": "naga jeung waktu abdi resep"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_041.wav",
+      "reference": "biasana abdi olahraga sababaraha kali dina saminggu",
+      "prediction": "olahraga di kine biasana abdi olahraga sababaraha"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_042.wav",
+      "reference": "nurutkeun abdi",
+      "prediction": "akali dina saminggu"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_043.wav",
+      "reference": "olahraga téh penting pikeun ngajaga kaséhatan",
+      "prediction": "nurutkeun abdi olahraga teh"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_044.wav",
+      "reference": "utamana lamun sapopoéna loba diuk bari nempo layar komputer",
+      "prediction": "ting pikeun ngajaga kasehatan utamana lamun sapopoéna loba dieuk"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_045.wav",
+      "reference": "lamun awak karasa seger",
+      "prediction": "bari nempo laah komputer lamun"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_046.wav",
+      "reference": "diajar ogé biasana jadi leuwih merenah",
+      "prediction": "awa kakarasna seger diajar oge biasa"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_047.wav",
+      "reference": "peutingna abdi biasana tuang",
+      "prediction": "na jadi lebih marenah petingna"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_048.wav",
+      "reference": "tuluy neruskeun tugas atawa diajar deui",
+      "prediction": "abdi biasana tuang tului nereskeun"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_049.wav",
+      "reference": "kadang kadang abdi diajar program komputer",
+      "prediction": "tugas atawa diajar deui kadang kadang"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_050.wav",
+      "reference": "maca bahan kuliah atawa nyobaan téknologi anyar",
+      "prediction": "abdi diajar program komputer maca bahan kuliah atawa"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_051.wav",
+      "reference": "anu aya patalina jeung kecerdasan jieunan",
+      "prediction": "anyobraan teknologi anyar anu aya patali"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_052.wav",
+      "reference": "tapi lamun geus karasa capé",
+      "prediction": "ina jeung kacardasan jina tapi"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_053.wav",
+      "reference": "abdi ogé kudu eureun heula pikeun istirahat",
+      "prediction": "tamun geus karasa cape abdi oge kudu"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_054.wav",
+      "reference": "teu hadé lamun maksakeun diajar terus terusan",
+      "prediction": "reun heula pikeun istirhad teu hade lamun"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_055.wav",
+      "reference": "tapi tungtungna hésé konséntrasi",
+      "prediction": "sana diajar terus terusan tapi tungtun"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_056.wav",
+      "reference": "lamun keur boga waktu luang",
+      "prediction": "na hese konsentrasi"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_057.wav",
+      "reference": "abdi resep ngadéngékeun musik",
+      "prediction": "samun keur boga waktu ruang abdi resep"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_058.wav",
+      "reference": "lalajo vidéo atawa ngobrol jeung babaturan",
+      "prediction": "ngadeungekeun esik salajou video"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_059.wav",
+      "reference": "kadang kadang abdi ogé resep néangan informasi anyar dina internét",
+      "prediction": "atawa ngobrol jeung babaturan kadang kadang abdi oge resep neangan"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_060.wav",
+      "reference": "utamana ngeunaan téknologi",
+      "prediction": "informasi anyar dina internet"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_061.wav",
+      "reference": "sanajan kitu abdi nyobaan sangkan waktu heula",
+      "prediction": "utamana nana anteknologi sanajan kitu abdinyo"
+    },
+    {
+      "record_id": "K04:S08:S08_T02_062.wav",
+      "reference": "waktu luang henteu béak",
+      "prediction": "rbaan sangkan waktu heula waktu"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_001.wav",
+      "reference": "ngan ukur pikeun nempo telepon sélulér",
+      "prediction": "u luang henteu bak ngan ukur pike"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_002.wav",
+      "reference": "sakumaha anu tadi dicaritakeun abdi téh dua sadulur",
+      "prediction": "sakumaha anu dicaritakeun"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_003.wav",
+      "reference": "abdi anak panggedéna ari adi abdi awéwé",
+      "prediction": "abdi teh duasadulur abdi anak panggedena"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_004.wav",
+      "reference": "bédana umur kami lima taun",
+      "prediction": "ari adi abdi awewe beda"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_005.wav",
+      "reference": "ku sabab béda umur éta aya sababaraha hal anu dipikaresep",
+      "prediction": "numur kami lima taun kusabab beda umur eta aya sababerah"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_006.wav",
+      "reference": "ku adi abdi anu béda jeung karesep abdi",
+      "prediction": "ka anu dipikaresep ku adi abdi anub"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_007.wav",
+      "reference": "tapi sanajan kitu kami tetep bisa ngobrol jeung heureuy babarengan",
+      "prediction": "jeung karesep abdi tapi sanajan kitu kami tetep isangobel"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_008.wav",
+      "reference": "lamun keur di imah",
+      "prediction": "beureui babarengan"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_009.wav",
+      "reference": "abdi biasana ngobrol jeung bapa jeung indung ngeunaan kagiatan sapopoé",
+      "prediction": "lamun keur di imah abdi biasana ngobrol jeung bapa jeung indun"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_010.wav",
+      "reference": "kadang kadang indung naroskeun kumaha kaayaan kuliah",
+      "prediction": "engeunaan kagiatan sapopowe kadang indung neres"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_011.wav",
+      "reference": "naha aya tugas anu hésé",
+      "prediction": "ereun kumaha ka ayan kuliah naha"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_012.wav",
+      "reference": "atawa iraha abdi rék balik",
+      "prediction": "aya tugas anu hese"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_013.wav",
+      "reference": "deui ka bandung",
+      "prediction": "atawa iraha abdi rék bali"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_014.wav",
+      "reference": "ari bapa mah kadang nyaritakeun ngeunaan pagawéanana",
+      "prediction": "dieu ka bandung ari bapa mah kaanu nyaritakeu"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_015.wav",
+      "reference": "jeung kaayaan di cirebon",
+      "prediction": "inieunaan pagaweanana jeung kaa"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_016.wav",
+      "reference": "abdi ngarasa yén kulawarga téh",
+      "prediction": "rbon abdi ngaa"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_017.wav",
+      "reference": "salah sahiji tempat pikeun nyaritakeun rupa rupa hal",
+      "prediction": "sayan kulawarga teh salah sahiji tempat"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_018.wav",
+      "reference": "lamun keur aya masalah urang bisa menta",
+      "prediction": "keun nyaritakeun rupa rupa hal lamun keur aya masalah"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_019.wav",
+      "reference": "naséhat ti kolot",
+      "prediction": "urang bisa menta"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_020.wav",
+      "reference": "tangtu waé",
+      "prediction": "séhat ti kolot"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_021.wav",
+      "reference": "henteu sakabéh masalah kudu langsung dicaritakeun",
+      "prediction": "tangktuwae enteu sakabeh mahsa"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_022.wav",
+      "reference": "tapi sahenteuna urang terang yén aya jalma anu daék",
+      "prediction": "kudu langsung dicaritakeun tapi sahanteuna urang terangya"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_023.wav",
+      "reference": "ngadéngékeun jeung ngarojong urang",
+      "prediction": "aya jalma anu daa ngadengekeun"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_024.wav",
+      "reference": "bapa abdi damel janten padagang",
+      "prediction": "jeun ngarojeun urang bapa abdi"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_025.wav",
+      "reference": "tina pagawéanana",
+      "prediction": "i damnal janten pada eutan"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_026.wav",
+      "reference": "abdi bisa diajar yén usaha téh",
+      "prediction": "tina pagaweanana abdi biasa dia"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_027.wav",
+      "reference": "merlukeun kasabaran jeung katekunan",
+      "prediction": "jar yen usaha teh merlukun"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_028.wav",
+      "reference": "dagang henteu salawasna lancar",
+      "prediction": "merlukeun kasabaran jeung katekunan"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_029.wav",
+      "reference": "aya waktuna loba nu meuli",
+      "prediction": "dagang henteu salawasna lancar"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_030.wav",
+      "reference": "tapi aya ogé waktuna kaayaan rada sepi",
+      "prediction": "aya waktuna loba nu meuli"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_031.wav",
+      "reference": "ku kituna urang kudu bisa ngatur duit",
+      "prediction": "tapi aya oge waktuna ka ayaan rada sepdi"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_032.wav",
+      "reference": "ngajaga kapercayaan konsumén jeung tetep usaha",
+      "prediction": "ku kituna urang kudu bisa ngatur duit ngajaga kaa"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_033.wav",
+      "reference": "sanajan hasilna henteu salawasna luyu jeung harepan",
+      "prediction": "sayan konsemen jeung tetep usaha sanajan sosilya"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_034.wav",
+      "reference": "indung abdi mah ibu rumah tangga",
+      "prediction": "eung harepan"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_035.wav",
+      "reference": "anjeunna loba ngurus kaperluan kulawarga sapopoé",
+      "prediction": "indung abdi mah ibu ruma tangga anjeun"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_036.wav",
+      "reference": "nurutkeun abdi pagawéan di imah",
+      "prediction": "narobleu ngurus kaperluan kulawarga sapopoé"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_037.wav",
+      "reference": "ogé merlukeun tanaga jeung kasabaran",
+      "prediction": "nurutkeun abdi pagawean di imah oge"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_038.wav",
+      "reference": "sanajan henteu salawasna katémbong ku batur",
+      "prediction": "n merlekun tenaga jeng kasabaran"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_039.wav",
+      "reference": "ku sabab éta",
+      "prediction": "anajan huntu salawasna"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_040.wav",
+      "reference": "abdi nyobaan ngahargaan usaha kolot anu geus",
+      "prediction": "pembong ku bator kusabab eta abdi"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_041.wav",
+      "reference": "ngagedékeun jeung ngarojong abdi nepi ka ayeuna",
+      "prediction": "baan ngahargaan usaha polot anu geus ngad"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_042.wav",
+      "reference": "lamun keur kumpul jeung kulawarga",
+      "prediction": "ngagedekeun jeung ngarojong"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_043.wav",
+      "reference": "biasana kami tuang babarengan bari ngobrol",
+      "prediction": "abdi nepi ka ayeuna lamun keur kumpul"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_044.wav",
+      "reference": "topik obrolanana rupa rupa",
+      "prediction": "nkalwarga biasana kami"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_045.wav",
+      "reference": "ti mimiti kagiatan sapopoé",
+      "prediction": "tuang babarengan baring ngobrol"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_046.wav",
+      "reference": "kaayaan dulur nepi ka rencana pikeun poé libur",
+      "prediction": "topik obrolana rupa rupa ti mimiti kagiatan sapopol"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_047.wav",
+      "reference": "kadang kadang aya ogé heureuy anu matak seuri",
+      "prediction": "we kaayaan dulur nepi ka rencana pikeun"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_048.wav",
+      "reference": "al hal sederhana saperti kitu justru",
+      "prediction": "aya libur kadong kadang aya obdi leureuy anu matak"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_049.wav",
+      "reference": "sok jadi kenangan anu pikaresepeun",
+      "prediction": "seuri hal hal sadarahana"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_050.wav",
+      "reference": "ari jeung adi kadang kadang abdi mantuan lamun manéhna hésé ngarti",
+      "prediction": "sok jadi kenangan anu pikaresa pikaresepeun"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_051.wav",
+      "reference": "kana tugas sakola",
+      "prediction": "ari jeung adi"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_052.wav",
+      "reference": "sabalikna kadang manéhna ogé nyaritakeun pangalamanana",
+      "prediction": "kadang kadang abdi nantuan lamun manéhna hésé angartikana tugassa"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_053.wav",
+      "reference": "di sakola saperti ngeunaan babaturan atawa kagiatan kelas",
+      "prediction": "asabelikna kadang manihna obdi nyaritakeun pangalamanan"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_054.wav",
+      "reference": "sanajan abdi geus kuliah jeung manéhna masih smp",
+      "prediction": "na di sakola saperti ngeunaan babaturan"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_055.wav",
+      "reference": "abdi hayang tetep boga hubungan anu deukeut jeung manéhna",
+      "prediction": "atawa kagiatan kelas sanajan abdi geus kuliah jeung"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_056.wav",
+      "reference": "pikeun abdi kulawarga henteu kudu salawasna",
+      "prediction": "ssmp abdi hayang tetep boga hubungan anu dekeud jeung maneh"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_057.wav",
+      "reference": "ngalakukeun kagiatan anu gedé supaya bisa ngarasa bagja",
+      "prediction": "na pikeun abdi kulawarga senteu kuduh salawan"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_058.wav",
+      "reference": "kadang kadang cukup ku dahar babarengan",
+      "prediction": "sna nalake ngalakekeun"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_059.wav",
+      "reference": "ngobrol jeung silih pikaharti",
+      "prediction": "kagiatan anu gede supaya bisa"
+    },
+    {
+      "record_id": "K04:S08:S08_T03_060.wav",
+      "reference": "hal anu pangpentingna mah urang bisa silih rojong jeung silih hormat",
+      "prediction": "rasbabekja kadang kadung cukup kudahar baban enan ngobrol"
+    },
+    {
+      "record_id": "K04:S08:S08_T04_001.wav",
+      "reference": "ditanya ngeunaan kadaharan anu dipikaresep",
+      "prediction": "anu pang pentingna mah urang bisa pilih rojoun"
+    },
+    {
+      "record_id": "K04:S08:S08_T04_002.wav",
+      "reference": "abdi resep kana kadaharan anu basajan tapi ngeunah",
+      "prediction": "jaume silik hormatkitanana"
+    },
+    {
+      "record_id": "K04:S08:S08_T04_003.wav",
+      "reference": "salah sahiji kadaharan anu ku abdi dipikaresep",
+      "prediction": "naan kadaharan anu dipikaresep abdi"
+    },
+    {
+      "record_id": "K04:S08:S08_T04_004.wav",
+      "reference": "nyaéta satai hayam",
+      "prediction": "adi resep kana kadaharan"
+    },
+    {
+      "record_id": "K04:S08:S08_T04_005.wav",
+      "reference": "abdi resep kana satai hayam sabab dagingna lemes",
+      "prediction": "anu bejasan tapi ngeunah salah sahejika"
+    },
+    {
+      "record_id": "K04:S08:S08_T04_006.wav",
+      "reference": "seungit nalika dipanggang",
+      "prediction": "karesep nyaeta satai hayam abdi"
+    },
+    {
+      "record_id": "K04:S08:S08_T04_007.wav",
+      "reference": "jeung rasana ngeunah lamun dihijikeun jeung bumbu kacang",
+      "prediction": "resep kana sata hayam sabab dagingna lemas"
+    },
+    {
+      "record_id": "K04:S08:S08_T04_008.wav",
+      "reference": "salian ti satai hayam",
+      "prediction": "sengit nalika di"
+    },
+    {
+      "record_id": "K04:S08:S08_T04_009.wav",
+      "reference": "abdi ogé resep kana kadaharan saperti sangu jeung endog",
+      "prediction": "panggan jeung rasana ngeunah lamun dihijikeun jeung bempu"
+    },
+    {
+      "record_id": "K04:S08:S08_T04_010.wav",
+      "reference": "hayam kentang jeung",
+      "prediction": "kacang salian tis"
+    },
+    {
+      "record_id": "K04:S08:S08_T04_011.wav",
+      "reference": "rupa rupa kadaharan anu gampang dipanggihan",
+      "prediction": "pay hayam abdi oge resep kana kadaharans"
+    },
+    {
+      "record_id": "K04:S08:S08_T04_012.wav",
+      "reference": "pikeun abdi kadaharan henteu kudu mahal atawa méwah",
+      "prediction": "perti sangu jeung andok hayam kentang jeungru"
+    },
+    {
+      "record_id": "K04:S08:S08_T04_013.wav",
+      "reference": "anu penting mah rasana cocog",
+      "prediction": "upa kadaharan anu gampang dipanggiha"
+    },
+    {
+      "record_id": "K04:S08:S08_T04_014.wav",
+      "reference": "jeung bisa nyumponan",
+      "prediction": "keun dipanggihan pikeun"
+    },
+    {
+      "record_id": "K04:S08:S08_T04_015.wav",
+      "reference": "kabutuhan awak",
+      "prediction": "abdi kadaharan santeu"
+    },
+    {
+      "record_id": "K04:S08:S08_T04_016.wav",
+      "reference": "ayeuna lantaran keur kuliah di bandung",
+      "prediction": "kudu mahal atawa mewah anu en"
+    },
+    {
+      "record_id": "K04:S08:S08_T04_017.wav",
+      "reference": "abdi kudu leuwih mandiri dina milih kadaharan",
+      "prediction": "ting mahraana cocok jieung bisa nyomp"
+    },
+    {
+      "record_id": "K04:S08:S08_T04_018.wav",
+      "reference": "lamun keur sibuk biasana abdi",
+      "prediction": "wanan kabutuhan awak"
+    },
+    {
+      "record_id": "K04:S08:S08_T04_019.wav",
+      "reference": "néangan kadaharan anu gampang dibeuli",
+      "prediction": "ayeuna lantaran keur kuliah di bandu"
+    },
+    {
+      "record_id": "K04:S08:S08_T04_020.wav",
+      "reference": "jeung henteu merlukeun waktu lila",
+      "prediction": "abdi kudu leuwih man diri dia"
+    },
+    {
+      "record_id": "K04:S08:S08_T04_021.wav",
+      "reference": "pikeun disiapkeun",
+      "prediction": "amilik kadaharan"
+    },
+    {
+      "record_id": "K08:S05:S05_T01_001.wav",
+      "reference": "cing caritakeun atuh ti mimiti hudang isuk nepi ka saré deui sapopoé téh sok ngapain waé",
+      "prediction": "cing caritakeun atuh ti mimiti hudang isuk nepi ka saréa deui sapopoo téh sok ngapaén waé"
+    },
+    {
+      "record_id": "K08:S05:S05_T01_002.wav",
+      "reference": "ari abdi mah poéna lumayan padet euy isuk hudang terus mandi jeung sarapan heula supaya aya tanaga biasana bari sarapan téh sok ngecek jadwal jeung pesen nu asup",
+      "prediction": "ari abdi mah poéna lumayan padat éh isuk hudang terus mani jeung sarapan heula upaa aya atanaga biasana bari sarapan téh sok ngecék jadwal jeung pesen nu asup"
+    },
+    {
+      "record_id": "K08:S05:S05_T01_003.wav",
+      "reference": "sanggeus kitu abdi mimiti gawé magang sok aya waé nu kudu dikerjakeun unggal poé jadi kudu bisa ngabagi waktu mun geus waktuna kuliah abdi langsung pindah fokus kana kelas",
+      "prediction": "sanggeus kitu abdi mimiti gawé magang sok aya waya nu kudu dikerjakeun unggal poé jadi kudu bisa ngabagé waktu mun geus waktuna kuliah abdi langsung pinda fokus kana kelas"
+    },
+    {
+      "record_id": "K08:S05:S05_T01_004.wav",
+      "reference": "peutingna gé can tangtu bisa langsung istirahat da masih aya tugas ahir nu kudu dicicil mun geus réngsé sakabéhna kakara bisa santai saeutik tuluy saré",
+      "prediction": "peutingna gé cantangtung bisa langsung istirahat da masih aya tugas akhir nu kudu dicicil mun geus réngsé sakabéhna kakarabisa santay saeuték tuluy saré"
+    },
+    {
+      "record_id": "K08:S05:S05_T01_005.wav",
+      "reference": "nah ari pas keur libur biasana sok ka mana atawa ngalakukeun naon",
+      "prediction": "nah ari pas keur libur biasana sokamana atawa ngalakokeun naon"
+    },
+    {
+      "record_id": "K08:S05:S05_T01_006.wav",
+      "reference": "mun libur mah hayangna rada leupas tina urusan gawé jeung kampus sok ulin jeung kabogoh kadang nyobaan tempat dahar atawa ngobrol santai",
+      "prediction": "mun libur mah hayangna rada lepas tiuna urusan gawé jeung kapus sok ulin jeung kabogo kadang nyobaan tempat dahar atawa ngobrol santéh"
+    },
+    {
+      "record_id": "K08:S05:S05_T01_007.wav",
+      "reference": "salian ti éta abdi sok olahraga terus ka geréja ogé mun awak geus capé pisan mah jujur nya pilihan pangnikmatna téh saré rada lila di imah",
+      "prediction": "salian ti éta abdi sokolahraga terus kageréja ogé munawak geus capé pisan mah jujur nya pilihan pangnitmatna téh saré rada lila di imah"
+    },
+    {
+      "record_id": "K08:S05:S05_T01_008.wav",
+      "reference": "terus poé nu pangsibukna atawa pangcapéna ayeuna téh kumaha atuh sok caritana",
+      "prediction": "cerus poé nu pang sibukna aa pang capéna ayeuna téh kumaha tu sok caritana"
+    },
+    {
+      "record_id": "K08:S05:S05_T01_009.wav",
+      "reference": "nu karasa pisan téh pas gawé magang jeung tugas ahir numpuk bareng euy magang mah aya tanggung jawab unggal poé ari tugas ahir unggal minggu kudu aya kamajuan keur bimbingan",
+      "prediction": "nu karasa pisan téh pas gawé magang jeung tugas akhir numpuk bareng euh magang mah aya tanggung jawab unggal poé ari tugas akhir unggal minggu kudu aya kamajuan keur bimbingan"
+    },
+    {
+      "record_id": "K08:S05:S05_T01_010.wav",
+      "reference": "kadang kakara réngsé hiji urusan geus aya deui nu kudu dibereskeun tapi nya dicoba dijalankeun hiji hiji wéh bari ngingetan diri sorangan supaya abdi ulah poho istirahat",
+      "prediction": "kadang kakararéng sé hiji urusan geus aya deui nu kudu dibéréskeun tapi nya dicoba dijalankeun hiji hiji wéh baring ningetan diri sorangan supaya abdi ulah poois dirahat"
+    },
+    {
+      "record_id": "K08:S05:S05_T01_011.wav",
+      "reference": "wah mun jadwal keur pinuh kieu abdi sok nyieun daptar prioritas heula mana nu bates waktosna pangdeukeutna éta mah kudu dibereskeun ti heula supaya teu numpuk",
+      "prediction": "wah mun jadwal keur pinuv kieu abdi sok nyieun daptar prioritas heula mana nu batas waktosna pangdeukeutna éta mah kudu dibéréskeun ti heula supaya teu numpuk"
+    },
+    {
+      "record_id": "K08:S05:S05_T01_012.wav",
+      "reference": "sok aya waé poé nu rasana hayang rebahan hungkul tapi nya kudu tetep dijalankeun anu penting aya waktos keur saré jeung ngecas tanaga deui",
+      "prediction": "sok aya wé poé nu rasana hayang rebahan wungkul tapi nya kudu tetep dijalankeun anu penting aya waktos keur saré jeung ngecac tanaga deui"
+    },
+    {
+      "record_id": "K08:S05:S05_T01_013.wav",
+      "reference": "supaya teu kabawa strés kadang abdi nyempetkeun leumpang sakeudeung atawa ngadéngékeun musik sanggeus kitu kakara neruskeun nu can bérés",
+      "prediction": "supaya teu kabawa sterés kadang abdi nyempetkeun leumpang sakedeung atawa ngadéngékeun musik sanggos kitu kakaran reruskeun nu can bérés"
+    },
+    {
+      "record_id": "K08:S05:S05_T01_014.wav",
+      "reference": "mun keur aya kelas jeung jadwal magang nu padeukeut abdi kudu nyusun waktu ti peuting saméméhna supaya isukna teu kagok",
+      "prediction": "mun keraya kelas jeung jadwal magang nu padeukeut abdi kudu nyusun waktu ti peuting saméméhna supaya isukna teu kagok"
+    },
+    {
+      "record_id": "K08:S05:S05_T01_015.wav",
+      "reference": "jadi sapopoé téh campur antara gawé kuliah jeung tugas ahir asli rada riweuh tapi abdi miharep kabéh bisa lancar nepi ka lulus",
+      "prediction": "jadi sapopoé téh campuran taraga wé kuliah jeung tugas akhir asli radari weuh tapi abdi mihareup kabé bisa lancar nepi ka lulus"
+    },
+    {
+      "record_id": "K08:S05:S05_T02_001.wav",
+      "reference": "lamun di imah téh aya saha waé cing caritakeun kumaha sipat anggota kulawarga manéh",
+      "prediction": "lamun dii mah téh aya saha waé cing caritakeun kumaha sipat anggota kulawarga manéh"
+    },
+    {
+      "record_id": "K08:S05:S05_T02_002.wav",
+      "reference": "di kulawarga téh abdi aya bapa jeung indung duanana bageur jeung sok ngarojong naon waé nu keur abdi usahakeun boh kuliah boh gawé",
+      "prediction": "di kulawarga abdi téh aya bapa jeung indung duanana bageur jeung sok ngarojong naon aya nu keur abdi usahakeun boh kuliah boga wé"
+    },
+    {
+      "record_id": "K08:S05:S05_T02_003.wav",
+      "reference": "indung mah perhatian pisan sok nanyakeun geus dahar acan capé teu jeung kumaha kabar kuliah téh kadang pertanyaan leutik kitu téh matak karasa dipikanyaah",
+      "prediction": "indung mah perhatian pisan sok nanyakeun geus daharcan capéteu jeung kumaha kabar kuliah téh kadang pertanyaan leuti kitu téh mata karasa dipikanyaah"
+    },
+    {
+      "record_id": "K08:S05:S05_T02_004.wav",
+      "reference": "bapa ogé bageur tapi cara némbongkeun perhatianna rada béda sok méré naséhat sangkan tanggung jawab jeung ulah gampang nyerah mun aya nu susah",
+      "prediction": "bapa ogé bager tapi cara némbongkeun paratianna rada béda sok méréna séhat sangkan tangung jawab jeung ulah gampang nyerah mun aya nu susah"
+    },
+    {
+      "record_id": "K08:S05:S05_T02_005.wav",
+      "reference": "ari di kulawarga saha nu paling deukeut jeung manéh kunaon bisa kitu",
+      "prediction": "ari di kulawarga saha nu paling deukeut jeung manéh ku naon bisa kitu"
+    },
+    {
+      "record_id": "K08:S05:S05_T02_006.wav",
+      "reference": "abdi mah paling deukeut jeung indung ti leutik gé geus loba méakkeun waktu babarengan komo deui lantaran cicing babarengan ogé",
+      "prediction": "abdi mah paling deukeut jeung indung tileutik gé geus loba méakeun waktu babarengan komo deui lantaran cicing babarengan ogé"
+    },
+    {
+      "record_id": "K08:S05:S05_T02_007.wav",
+      "reference": "jadi lamun aya carita sapopoé sok leuwih gampang ngobrol jeung indung teu kudu carita nu serius kadang ngobrolkeun kajadian lucu ogé geus matak betah",
+      "prediction": "jadi lamun aya carita sapopoé sok leuwih gampang ngobrol jeung indung teu kudu carita nu serios kadohg ngobrolkeun kajian lucu ogé geus matak betah"
+    },
+    {
+      "record_id": "K08:S05:S05_T02_008.wav",
+      "reference": "aya pangalaman jeung kulawarga nu nepi ka ayeuna teu bisa dipopohokeun teu",
+      "prediction": "aya panglaman jeung kulawarga nu nepi ka ayeuna teu bisa dipoopohokeun keteu"
+    },
+    {
+      "record_id": "K08:S05:S05_T02_009.wav",
+      "reference": "nu paling inget mah nya waktu liburan ka luar negeri bareng kulawarga rasana béda pisan jeung poé biasa sabab urang bisa jalan jalan bari teu kaburu ku jadwal masing masing",
+      "prediction": "nu paling inget mah nya waktu liburan kalauar negri bareng kulawarga rasana béda pisan jeung poé biasa sabab urang bisa jalan jalan bari teu kaburu ku jadwal masing masing"
+    },
+    {
+      "record_id": "K08:S05:S05_T02_010.wav",
+      "reference": "nu matak berkesan lain ngan tempatna tapi momen keur dahar bareng jalan bari ngobrol jeung nyieun kenangan anyar mun inget deui sok hayang bisa liburan bareng deui",
+      "prediction": "nu matak berkesan lain ngan tempatna tapi momen keurdahar bareng jalan bari ngobrol jeung nyieun kenangan anyar mun inget deui sok hayang bisa liburan bareng deui"
+    },
+    {
+      "record_id": "K08:S05:S05_T02_011.wav",
+      "reference": "di imah bapa ogé sok ngadukung abdi ku cara sorangan duanana bageur ngan cara némbongkeun perhatianana mah bisa béda béda",
+      "prediction": "di mah bapa ogé sok ngadukung abdi cara sorangan duanana bageur ngan cara némbongkeun parahatianana mah bisa béda béda"
+    },
+    {
+      "record_id": "K08:S05:S05_T02_012.wav",
+      "reference": "mun keur sibuk ku kuliah atawa gawé ngobrol jeung indung téh sok jadi momen nu pikaresepeun sanajan ngan sakeudeung abdi jadi ngarasa leuwih deukeut",
+      "prediction": "mun keur sibu kuliah atawa gawé ngobrol jeung indung téh sok jadi momen nu pikaresepeun sanajan ngan sakedeung abdi jadi ngarasa leuwih deukeut"
+    },
+    {
+      "record_id": "K08:S05:S05_T02_013.wav",
+      "reference": "mun aya masalah indung biasana daék ngadéngékeun heula éta nu ngajadikeun abdi ngarasa betah lamun ngobrol di imah",
+      "prediction": "mun aya masalah indung biasana daék ngadéngékeun la éta nu ngajadikeun abdi ngarasa betah lamun ngobrol li mah"
+    },
+    {
+      "record_id": "K08:S05:S05_T02_014.wav",
+      "reference": "ari bapa mah sok méré naséhat nu praktis contona kudu tanggung jawab jeung béréskeun urusan sorangan",
+      "prediction": "ari bapa mah sok méréna séhat nu praktis contona kudu tangung jawab jeung béréskeun urusan sorangan"
+    },
+    {
+      "record_id": "K08:S05:S05_T02_015.wav",
+      "reference": "abdi mah hayang bisa leuwih sering nyéépkeun waktu jeung duanana sanajan ayeuna jadwal kuliah jeung gawé téh rada padet",
+      "prediction": "abdi mah hayang bisa leuwih sering nyéépkeun waktu jeung duanana sanajan ayeuna jadwa kuliah jeung gawé téh rada padet"
+    },
+    {
+      "record_id": "K08:S05:S05_T03_001.wav",
+      "reference": "naon kadaharan sunda nu paling dipikaresep ku manéh terus kumaha cara nyieunna",
+      "prediction": "naon kadaharan sunda nu paling dipikareusep ku manéh terus kumaha cara nieuna"
+    },
+    {
+      "record_id": "K08:S05:S05_T03_002.wav",
+      "reference": "abdi mah resep pisan ka cibay ngaranna téh tina aci ngambay ieu jajanan sederhana tapi lamun keur haneut jeung digoréngna pas ngeunah pisan",
+      "prediction": "abdi mah resep pisan kacibay ngarana téh tina aci ngambaé ieu jajarna sadarahana tapi lamun keur haneut jeung digoréng napas ngeunah pisan"
+    },
+    {
+      "record_id": "K08:S05:S05_T03_003.wav",
+      "reference": "sakanyaho abdi eusina tina adonan aci nu dibéré cai jeung bumbu nepi ka jadi rada kentel terus dibungkus ku kulit lumpia sanggeus kitu digoréng nepi ka luarna garing",
+      "prediction": "sakanyaho abdi eusinna tina adonanaci nu dibéré caé jeung bumbu nepi kajadi rada keunte terus dibungkus ku kulit lumpiah sanggeus kitu ti goréng nepi ka luarna garing"
+    },
+    {
+      "record_id": "K08:S05:S05_T03_004.wav",
+      "reference": "nu paling mantap téh kontrasna di luar renyah di jero lemes jeung rada molor biasana mah abdi daharna maké sambel atawa bumbu lada",
+      "prediction": "nu paling mantap téh kontrasna di luar renyah di joro lemes jeung rada molor biasana ma abdi daharna maké sambel atawa bumbul ada"
+    },
+    {
+      "record_id": "K08:S05:S05_T03_005.wav",
+      "reference": "mun aya babaturan ti luar jawa barat datang rék diajak nyobaan kadaharan naon jeung naha",
+      "prediction": "mun aya babaturan ti luar jawabarat datang rék diajak nyobaan kadahara naon jeung naha"
+    },
+    {
+      "record_id": "K08:S05:S05_T03_006.wav",
+      "reference": "sigana mah bakal diajak ka pandan wangi di dinya pilihan masakan sundana loba jadi babaturan bisa nyobaan rupa rupa kadaharan sakaligus",
+      "prediction": "sigana mah bakal diajak kapanan uangi di dinya pihan masakeun sundana loba jadi babaturan bisa nyobaan rupa rupa kadaharan sakaligus"
+    },
+    {
+      "record_id": "K08:S05:S05_T03_007.wav",
+      "reference": "abdi mah resepna mun dahar bareng téh mesen sababaraha menu tuluy dibagi jadi nu datang teu ngan nyobaan hiji rasa hungkul tapi bisa ngarasa suasana dahar sunda ogé",
+      "prediction": "abdi mah resepna mundahar bareng téh meusen sababaraha men nu tuluy dibagi jadi nu datang teungan nyobaan hiji rasa wungkul tapi bisa ngarasa suasana dahar sunda ogé"
+    },
+    {
+      "record_id": "K08:S05:S05_T03_008.wav",
+      "reference": "aya teu kadaharan nu sok ngingetkeun kana waktu budak cing caritakeun",
+      "prediction": "aya teu kadaharan nu sok ngingetkeun kana waktu budak cing caritakeun"
+    },
+    {
+      "record_id": "K08:S05:S05_T03_009.wav",
+      "reference": "aya nyaéta cimol waktu sd abdi mindeng meuli cimol pas istirahat atawa sanggeus sakola jajanan kitu téh asa jadi bagian tina poé poé baheula",
+      "prediction": "aya nyaéta cimel waktu sd abdi mindeng meulih cimall pas istirat atawa sanggeus sakola jajadan kitu téh asa jadi bagian tina poé poé baheula"
+    },
+    {
+      "record_id": "K08:S05:S05_T03_010.wav",
+      "reference": "ayeuna gé mun nempo nu ngajual cimol sok langsung inget suasana sakola jeung babaturan harita padahal kadaharanana basajan tapi kenanganana loba pisan",
+      "prediction": "ayeuna gé mun nempo nu ngajual cimal sok langsung inget suasana sakolah jeung babaturan harita padahal kadaharanana basajan tapi kenanganana loba pisan"
+    },
+    {
+      "record_id": "K08:S05:S05_T03_011.wav",
+      "reference": "jajanan sunda mah loba pisan pilihana ti cibay nepi ka cimol unggal nyobaan deui sok aya waé nu ngingetkeun ka jaman baheula",
+      "prediction": "jajanan sunda mah loba pisan pilihanna ti ci baé nepi ka cimo unggal nyobaan deui sok aya waé nu ngingetkeun ka jaman baheula"
+    },
+    {
+      "record_id": "K08:S05:S05_T04_001.wav",
+      "reference": "kunaon manéh milih jurusan jeung pagawéan nu ayeuna kumaha mimitina nepi ka dieu",
+      "prediction": "kunaon manéh milih jurusan jeung pagawéan nu ayeuna kumaha mimitina nepi kadieu"
+    },
+    {
+      "record_id": "K08:S05:S05_T04_002.wav",
+      "reference": "ayeuna abdi kuliah di teknik informatika bari gawé ogé dina widang nu sarua ti mimiti nyobaan ngulik komputer jeung ngoding karasana cukup cocok",
+      "prediction": "ayeuna abdi kuliah di téknik informatika bari gowé ogé dina widang nu sarua ti mimiti nyobaan ngulik komputer jeung ngoding karasana cukup cocok"
+    },
+    {
+      "record_id": "K08:S05:S05_T04_003.wav",
+      "reference": "nu ngajadikeun betah téh sabab sok aya hal anyar nu bisa dipelajari mimiti mah loba nu teu kaharti tapi pas programna hasil jalan aya rasa puas sorangan",
+      "prediction": "nu ngajadikeun betah téh sabab sok aya hal anyar nu bisa dipelajari mimiti mah loba nu teu kaharti tapi pas programna hasil jalan aya rasa puas sorangan"
+    },
+    {
+      "record_id": "K08:S05:S05_T04_004.wav",
+      "reference": "ti dinya abdi jadi beuki yakin hayang nuluykeun dina widang ieu magang ogé jadi kasempetan pikeun nyaho kumaha élmu kuliah dipaké",
+      "prediction": "ti dinya abdi jadi beuki hayakine hayang nuluikeun dina widang ieu magang ogé jadi sakasempetan pikeun nyaho kumaha elmu kuliah dipaké"
+    },
+    {
+      "record_id": "K08:S05:S05_T04_005.wav",
+      "reference": "naon nu panghéséna jeung nu pangpikaresepna tina kuliah atawa gawé téh",
+      "prediction": "naon nu pang héséna jeung pang pikaresepna tina kuliah atawa gawé téh"
+    },
+    {
+      "record_id": "K08:S05:S05_T04_006.wav",
+      "reference": "nu pangpikaresepeun mah bisa terus diajar jeung nyobaan ngaréngsékeun masalah unggal manggihan cara nu leuwih hadé rasana aya kamajuan",
+      "prediction": "nu pang pikaresepeun mah bisa terus diajar jeung nyobaan ngaréngsékeun masalah unggal manggihan cara nu leuwih hadé rasana aya kamajuan"
+    },
+    {
+      "record_id": "K08:S05:S05_T04_007.wav",
+      "reference": "tapi nu panghésén maha lamun keur nyanghareupan materi nu beurat pisan kadang kudu maca sababaraha kali nyobaan kode gagal tuluy ngulang deui nepi ka ngarti",
+      "prediction": "tapi nu pang héséna mah lamun keur nyang harepeun matéri nu berat pisan kadang kudu maca sababaraha kali nyobaan kodeu gagah tului ngudang deui nepi ka ngerti"
+    },
+    {
+      "record_id": "K08:S05:S05_T04_008.wav",
+      "reference": "lamun lima atawa sapuluh taun deui manéh hayang jadi naon",
+      "prediction": "lamun lima atawa sapuluh taun deui manéh hayang jadi naon"
+    },
+    {
+      "record_id": "K08:S05:S05_T04_009.wav",
+      "reference": "targétna mah hayang jadi bos maksudna hayang boga tanggung jawab leuwih gedé bisa mingpin tim atawa malah ngawangun usaha sorangan",
+      "prediction": "targetna ma hayang jadi bos maksudna hayang boga tangung jawab leuwih gedé bisang mimpin tim atawa malah ngawangun usaha sorangan"
+    },
+    {
+      "record_id": "K08:S05:S05_T04_010.wav",
+      "reference": "tangtu teu bisa ujug ujug jadi kitu ayeuna kudu ngumpulkeun pangalaman ngasah kamampuan jeung diajar kumaha gawé bareng jalma séjén heula",
+      "prediction": "tangtu teu bisa ujug ujug jadi kitu ayeuna kudu ngumpulkeun pangalaman ngasakamampuan jeung diajar kumaha gawé bareng jalma séjén heula"
+    },
+    {
+      "record_id": "K08:S05:S05_T04_011.wav",
+      "reference": "ceuk abdi mah kuliah jeung magang téh silih lengkepan di kelas diajar dasarna ari pas gawé jadi leuwih karasa kumaha élmu éta dipaké",
+      "prediction": "cauk abdi mah kuliah jeung magang téh sili langkepan di kelas diajar dasarna ari pasga wé jadi leuwih karasa kumaha elmu éta dipaké"
+    },
+    {
+      "record_id": "K08:S05:S05_T04_012.wav",
+      "reference": "mun engké hayang boga usaha sorangan abdi kudu diajar lain ngan soal koding tapi ogé cara ngatur tim jeung nyieun kaputusan",
+      "prediction": "mun engké hayang boga usaha sorangan abdi kudu diajar laing ngan sol koding tapi ogé cara ngatur tim jeung nyieun kaputusan"
+    },
+    {
+      "record_id": "K08:S05:S05_T05_001.wav",
+      "reference": "ari hobi manéh naon jeung ti iraha mimiti resep kana éta hobi",
+      "prediction": "ari hobi manéh naon jeung ti raha mimiti resep kana éta hobi"
+    },
+    {
+      "record_id": "K08:S05:S05_T05_002.wav",
+      "reference": "hobi utama abdi mah maén gém ti jaman tk gé geus resep jadi gém téh lain hal anyar keur abdi ti leuleutik sok panasaran nyobaan rupa rupa kaulinan",
+      "prediction": "hobi utama abdi mah maén game ti jaman téh kagé geus resep jadi game téh lain hal anyar kaarabdé ti leuleutik sok panasaran nyobaan rupa rupa kaulinan"
+    },
+    {
+      "record_id": "K08:S05:S05_T05_003.wav",
+      "reference": "nu matak resep lain ukur hiburanana tapi aya tantangan jeung strategi kadang kudu mikir gancang jeung kompak jeung batur mah mun keur maén bareng",
+      "prediction": "nu matak resep lain ukur hiburanana tapi aya tantangan jeung stratégi kadang kudu mikir gancang jeung kompak jeung batur mah mun keur maén bareng"
+    },
+    {
+      "record_id": "K08:S05:S05_T05_004.wav",
+      "reference": "cing caritakeun atuh pangalaman nu paling matak inget tina hobi maén gém éta",
+      "prediction": "cing caritakeun atu pangalaman nu paling matak inget tina hobi maén gameta"
+    },
+    {
+      "record_id": "K08:S05:S05_T05_005.wav",
+      "reference": "baheula mah abdi sempet sering milu turnamén mimiti mah ngan hayang nyobaan jeung nguji kamampuan tapi lila lila gé jadi leuwih serius latihan",
+      "prediction": "baheula mah abdi sempat gsering milu turnamén mimiti mah ngan hayang nyobaan jeung ngujika mampuan tapi lila lila gé jadi leuwih serius latihan"
+    },
+    {
+      "record_id": "K08:S05:S05_T05_006.wav",
+      "reference": "aya turnamén nu hasil meunang di tingkat kota malah kungsi nepi ka tingkat nasional tangtu bungah pisan sabab usaha latihan jeung gawé bareng tim téh karasa aya hasilna",
+      "prediction": "aya turna mé nu hasil meunang di tingkat kota malah kungsi nepi ka tingkat nasional tanktu bungah pisan sabab usaha latian jeung gawé bareng time téh karasa aya hasilna"
+    },
+    {
+      "record_id": "K08:S05:S05_T05_007.wav",
+      "reference": "nepi ka ayeuna éta pangalaman sok jadi kenangan sorangan abdi diajar yén gém ogé butuh disiplin komunikasi jeung mental nu kuat",
+      "prediction": "nepi ka ayeuna éta pangalaman sok jadi keunangan sorangan abdi diajar yéne game ogé butu disiplin komunikasi jeung mental nu kuat"
+    },
+    {
+      "record_id": "K08:S05:S05_T05_008.wav",
+      "reference": "mun meunang waktu luang sapoé rék dipaké naon waé",
+      "prediction": "mun meunang waktu luang sapoé rék dipaké naon laé"
+    },
+    {
+      "record_id": "K08:S05:S05_T05_009.wav",
+      "reference": "kaulinan téh keur abdi lain ukur hiburan waktu milu turnamén abdi ogé diajar komunikasi jeung ngajaga fokus pas pertandingan",
+      "prediction": "kaulanan téh keur abdi lain ukur hiburan waktu milih tunamén abdi ogé diajar komunikasi jeung ngajaga fokus pas pertandingan"
+    },
+    {
+      "record_id": "K08:S05:S05_T05_010.wav",
+      "reference": "ayeuna mun aya waktos keur ngegém mah sok disaluyukeun jeung jadwal ulah nepi ka tugas atawa gawé jadi kabengkalai kitu sih ayeuna mah",
+      "prediction": "ayeuna mah aya waktos keur ogé mah sok disaliyukeun jeung jadwa ulah nepi ka tugas atawa gawé jeudi ka mbengkalaih kitu sih ayeuna mah"
+    },
+    {
+      "record_id": "K08:S05:S05_T05_011.wav",
+      "reference": "pas turnamén baheula mah nu paling matak deg degan téh waktu pertandingan geus deukeut final kudu kompak jeung tim",
+      "prediction": "pastunamén baheula mah nu paling matak deug degan téh waktu pertandingan geus deukeut final kudu kompak jeung tim"
+    },
+    {
+      "record_id": "K08:S05:S05_T05_012.wav",
+      "reference": "waktu meunang di tingkat kota jeung nasional kuring bungah pisan lantaran latihan jeung usaha karasa aya hasilna",
+      "prediction": "waktu meunang di tingkat kota jeung nasional kuring bungah pisan lantaran latihan jeung usaha karasa aya hasilna"
+    },
+    {
+      "record_id": "K08:S05:S05_T05_013.wav",
+      "reference": "sanajan ayeuna geus leuwih sibuk kaulinan tetep jadi cara abdi reureuh asal waktuna teu ngaganggu tanggung jawab",
+      "prediction": "sanajan ayeuna geus leuwih sibuk kaulinan tetep jadi cara abdi reureuh asal waktuna teu ngaganggu tangung jawab"
+    },
+    {
+      "record_id": "K08:S06:S06_T01_001.wav",
+      "reference": "cing caritakeun biasana ti hudang isuk isuk dugi ka badé saré deui kagiatan manéh naon waé",
+      "prediction": "cing caritakeun biasana ti hudang isuk isuk dugi kabada saré deui kagiatan anjeur naon waé"
+    },
+    {
+      "record_id": "K08:S06:S06_T01_002.wav",
+      "reference": "sapopoé mah abdi biasana hudang terus tuang heula upami tos lapar saatos éta mandi sareng siap siap kanggo kuliah jadwalna teu salawasna sami tapi seueur kagiatan nu kedah dibereskeun",
+      "prediction": "sapopoé mah abdi biasana hudang terus tuang heula upami tos lapar saatos éta mandi sareng siap siap kanggo kuliah jadwalna teu salawasna sami tapi seueur kagiatan nu kedah dibéréskeun"
+    },
+    {
+      "record_id": "K08:S06:S06_T01_003.wav",
+      "reference": "lamun aya kelas abdi fokus ka kuliah heula sanggeus kelas sok neruskeun ngerjakeun skripsi boh maca referensi boh ngabenerkeun bagian nu acan réngsé",
+      "prediction": "lamun aya kelas abdi fokus sakuliah heula sang geus kelas sok neruskeun gerjakeun skripsi boh maca réferensi boh ngabenerkeun bagian nu acan réngsé"
+    },
+    {
+      "record_id": "K08:S06:S06_T01_004.wav",
+      "reference": "peutingna biasana ningali deui naon waé nu parantos dilakukeun mun tos rada capé abdi istirahat sareng saré supaya énjingna tiasa neruskeun deui",
+      "prediction": "peutingna biasana ningali deui naon waé nu parantos dilakukeun muntos pada capé abdi istirahat sareng saré supaya énjingna tiasa neruskeun deui"
+    },
+    {
+      "record_id": "K08:S06:S06_T01_005.wav",
+      "reference": "ari poé minggu atanapi waktos libur biasana manéh resep ngalakukeun naon",
+      "prediction": "ari poé minggu atanapi waktos libur biasana anjeur resep ngalakukeun naon"
+    },
+    {
+      "record_id": "K08:S06:S06_T01_006.wav",
+      "reference": "mun libur mah abdi resep olahraga supados badan tetep seger saatos saminggu seueur diuk sareng mikirkeun tugas",
+      "prediction": "mun libur mah abdi resep olahraga supados badan retep seger saatos saminggu seueur diug sareng mikirkeun tugas"
+    },
+    {
+      "record_id": "K08:S06:S06_T01_007.wav",
+      "reference": "sok ogé kaluar kanggo tuang milarian tempat makan nu raoseun kadang teu kudu jauh jauh nu penting tiasa ganti suasana sareng santai sakedap",
+      "prediction": "sok ogé kaluar kanggo tuang milarian tempat maka nu raoseun kadang teu kudu jauh jauh nu penting tiasa ganti suasana sareng santai sakedap"
+    },
+    {
+      "record_id": "K08:S06:S06_T01_008.wav",
+      "reference": "akhir akhir ieu iraha manéh ngarasa pangsibukna naon sababna",
+      "prediction": "akir akhir ieu iraha anjeun ngarasa pang simbukna naon sababna"
+    },
+    {
+      "record_id": "K08:S06:S06_T01_009.wav",
+      "reference": "nu pangkarasana téh magang sareng skripsi kedah jalan babarengan dua duana merlukeun perhatian sareng ampir unggal dinten kedah aya kamajuan",
+      "prediction": "nu pangkarasana téh magang sareng siripsis kedah jalan babarengan dua duana mablukeun perhatian sareng ambir unggal dinten kedah aya kamajuan"
+    },
+    {
+      "record_id": "K08:S06:S06_T01_010.wav",
+      "reference": "kadang abdi kedah ngabagi waktos sacara taliti supaya teu aya nu katunda sanaos matak capé sakedik sakedik upami aya kamajuan mah rasana leuwih tenang",
+      "prediction": "kadang abdi kedah ngabagi waktos sacara taliti supaya teu aya nu katunda sanaos matak capé sakedik sakedik upami aya kamajuan mah basana leuwih tenang"
+    },
+    {
+      "record_id": "K08:S06:S06_T01_011.wav",
+      "reference": "upami tugas keur seueur abdi biasana nyobian ngaréngsékeun hiji hiji sanggeus éta kakara tiasa istirahat kalayan pikiran rada tenang",
+      "prediction": "upami tugas keur seueur abdi biasana nyobian ngaréngsékeun hiji hiji sanggeus éta kakara tiasa istirahat kalayan pikiran rada tenang"
+    },
+    {
+      "record_id": "K08:S06:S06_T01_012.wav",
+      "reference": "ari akhir minggu olahraga sareng tuang di luar téh janten cara abdi ngareureuhkeun diri tina kasibukan kuliah jeung skripsi",
+      "prediction": "ari akhir minggu olahraga sareng tuang di luar téh janten cara abdi ngarereuhkeun diri tina kasibukaun kuliah jeung scripe si"
+    },
+    {
+      "record_id": "K08:S06:S06_T02_001.wav",
+      "reference": "di bumi anggota kulawarga aya saha waé kumaha sipatna masing masing",
+      "prediction": "di bumi anggota kulawarga aya saha waé kumaha sipatna masing masing"
+    },
+    {
+      "record_id": "K08:S06:S06_T02_002.wav",
+      "reference": "di kulawarga abdi aya bapa indung sareng adi sadayana bageur sareng rajin dina ngalakukeun kagiatanana masing masing",
+      "prediction": "di kulawarga abdi aya bapa indung sareng adi sadayana bageur sareng rajine dina ngalakukeun kagiatanana masing masing"
+    },
+    {
+      "record_id": "K08:S06:S06_T02_003.wav",
+      "reference": "bapa sok tanggung jawab sareng ngurus hal hal nu diperyogikeun kulawarga indung ogé perhatian sering ngingetan hal hal leutik améh sadayana teu hilap",
+      "prediction": "bapa sok taung jawab sareng ngurus hal hal nu diperiogikeun kulawarga indung ogé perhatian sering ngingetan hal hal leutik améh sadayana teu hilap"
+    },
+    {
+      "record_id": "K08:S06:S06_T02_004.wav",
+      "reference": "ari adi mah gaduh kagiatan sorangan tapi lamun keur kumpul sok aya waé nu tiasa diobrolkeun nu matak resep téh suasana kulawargana karasa akrab",
+      "prediction": "ari adi mah gaduh kagiatan sorangan tapi lamun keur kumpul sok aya waé nu tiasa diobrolkeun nu matak resep téh suasana kulawargana karasa akrap"
+    },
+    {
+      "record_id": "K08:S06:S06_T02_005.wav",
+      "reference": "di antara anggota kulawarga saha nu paling caket sareng manéh kunaon",
+      "prediction": "di antara anggota kulawarga saha nu paling caket sareng anjeun kunaon"
+    },
+    {
+      "record_id": "K08:S06:S06_T02_006.wav",
+      "reference": "abdi paling caket sareng indung ti keur alit ogé tos sering babarengan jadi upami aya naon naon abdi ngarasa gampang carita ka manéhna",
+      "prediction": "abdi paling caket sareng indung tikeur alir ogé tos sering babarengan jadi upami aya naon naon abdi ngarasa gampang carita ka anjeunna"
+    },
+    {
+      "record_id": "K08:S06:S06_T02_007.wav",
+      "reference": "kadang obrolanana sederhana pisan misalna ngeunaan kuliah atawa naon nu kajadian dinten éta tapi ku kitu abdi ngarasa aya nu ngadéngékeun",
+      "prediction": "kadang obrolanana sedahana pisan misalna ngeunaan kuliah atawa naon nu kajadian dinten éta tapi ku kitu abi ngarasa aya nu ngadéngékeun"
+    },
+    {
+      "record_id": "K08:S06:S06_T02_008.wav",
+      "reference": "pangalaman sareng kulawarga naon nu paling berkesan kanggo manéh",
+      "prediction": "pangalaman sareng kulawarga naon nu paling berkesan kanggo anjeun"
+    },
+    {
+      "record_id": "K08:S06:S06_T02_009.wav",
+      "reference": "salah sahiji nu paling berkesan nyaéta waktos liburan babarengan dina poé biasa mah unggal jalma gaduh urusan masing masing jadi waktos kumpul téh rada terbatas",
+      "prediction": "salah sahiji nu paling berkesan nyaéta waktos liburan babarengan dina poé biasa mah unggal jalma gaduh urusan masing masing jadi waktos kumpul téh rada terbatas"
+    },
+    {
+      "record_id": "K08:S06:S06_T02_010.wav",
+      "reference": "pas liburan urang tiasa jalan jalan tuang bareng sareng ngobrol lila abdi resep kana momen sederhana kitu sabab tiasa nyimpen kenangan nu saé",
+      "prediction": "pas limburan urang tiasa jalan jalan tuang bareng sareng ngobrol lila abdi resep kana moman sadarahanak kitu sabab tiasa nyimpen kenangan nu saé"
+    },
+    {
+      "record_id": "K08:S06:S06_T02_011.wav",
+      "reference": "sanggeus balik ti liburan ogé sok aya carita nu diinget deui éta nu ngajadikeun abdi hoyong tiasa nyéépkeun waktos bareng kulawarga deui",
+      "prediction": "sanggeus balik ti liburan ogé sok aya carita nu diinget deui éta nu ngajadikeun abdi hoyong tiasa nyaépkeun waktos bareng kulawarga deui"
+    },
+    {
+      "record_id": "K08:S06:S06_T02_012.wav",
+      "reference": "nu paling abdi syukuran tina kulawarga téh armanéhna sok silih ngadukung sanajan unggal jalma gaduh kagiatan masing masing urang tetep nyobian nyéépkeun waktos babarengan",
+      "prediction": "nu paling abdi sukuran tina kulawarga téh aranjenna sok silih nga dukung sanajan unggal jalma gaduh kagiatan masing masing urang tetep nyobian nyaépkeun waktos babarengan"
+    },
+    {
+      "record_id": "K08:S06:S06_T02_013.wav",
+      "reference": "adik abdi ogé rajin sareng di bumi urang biasana silih bantosan lamun aya anu peryogi",
+      "prediction": "adi abdi ogé rajine sareng di bumi urang biasana silih bantosan namun aya anu peroyogi"
+    },
+    {
+      "record_id": "K08:S06:S06_T02_014.wav",
+      "reference": "sanajan kadang pendapat urang béda biasana tiasa diobrolkeun kalayan saé éta nu ngajadikeun suasana kulawarga karasa haneut",
+      "prediction": "sanajan kadang pendapat uring béda biasana tiasa diobrolkeun kalayan saé éta anu ngajadikeun suasana kulawarga kgarasahaneut"
+    },
+    {
+      "record_id": "K08:S06:S06_T02_015.wav",
+      "reference": "abdi miharep engké urang tiasa liburan babarengan deui sabab waktos sapertos kitu téh sok janten kenangan nu dipikaresep",
+      "prediction": "abi mihareup engké urang tiasa liburan babarangan deui sabab waktos sapertos kitu téh sok janten kenangannu dipikaresep"
+    },
+    {
+      "record_id": "K08:S06:S06_T03_001.wav",
+      "reference": "naon jajanan atawa kadaharan sunda karesep manéh kumaha cara nyieunna",
+      "prediction": "naon jiajanan atawa kadaharan sunda karesep anjeun kumaha carag nyieunna"
+    },
+    {
+      "record_id": "K08:S06:S06_T03_002.wav",
+      "reference": "abdi resep cimol sareng karédok cimol mah jajanana nu teksturna kenyal sedengkeun karédok leuwih seger sabab eusina rupa rupa sayuran",
+      "prediction": "abi resep cimo sareng karédok cimo mah jajanana nu téksturna kenyal cedengkeun karédok leuwih seger sabab eusina rupa rupa sayuran"
+    },
+    {
+      "record_id": "K08:S06:S06_T03_003.wav",
+      "reference": "cimol biasana didamel tina aci nu dicampur cai sareng bumbu terus diulen dibuleudkeun sareng digoréng lamun tos asak raoseun upami dibéré bumbu bubuk",
+      "prediction": "cimall biasana didamel tina aci nu dicampur cai sareng bumbu terus diuleun dibuleutkeun sareng digoréng lamun tos asak rauseun upami dibéré bumbu bubuk"
+    },
+    {
+      "record_id": "K08:S06:S06_T03_004.wav",
+      "reference": "ari karédok mah sayur sayuran atah nu tos diberesihan dicampur ku sambel kacang rasana gurih rada amis sareng tiasa rada lada numutkeun karesep",
+      "prediction": "ari karédok mah sayur sayuran ata nutos diberesihan dicampur ku samel kacang basana gurih pada amis sareng tiasa pada lada numutkeun karesep"
+    },
+    {
+      "record_id": "K08:S06:S06_T03_005.wav",
+      "reference": "mun aya rerencangan ti luar jawa barat kadaharan naon nu badé manéh rékoméndasikeun kunaon",
+      "prediction": "mun aya rerencangan ti luar jawa barat kadarara naon nu badé anjeun rékomandasikeun ku naon"
+    },
+    {
+      "record_id": "K08:S06:S06_T03_006.wav",
+      "reference": "abdi mah bakal nyarankeun cimol heula jajanana gampang didahar raoseun sareng miboga tékstur nu khas béda ti sababaraha jajanan séjén",
+      "prediction": "abi mah bakal nyarankeun cimo heula jajanana gampan ngidahar raoseun sareng mi boga tékstur nu has béda ti sababaraha jajanan séjén"
+    },
+    {
+      "record_id": "K08:S06:S06_T03_007.wav",
+      "reference": "bisa ogé nyobaan sababaraha pilihan bumbu ti nu gurih dugi ka lada sigana bakal pikaresepeun ningali rerencangan nyobaan cimol kanggo kahiji kalina",
+      "prediction": "bisao ogé nyobaan sababaraha pilihan bumbu ti nu kurih dugi kalada sigana bakal pikaresepeun ningali karencangan nyobaan cimoll kanggo kahiji kalina"
+    },
+    {
+      "record_id": "K08:S06:S06_T03_008.wav",
+      "reference": "aya kadaharan nu sok ngingetkeun manéh kana waktos alit atawa ka hiji jalma",
+      "prediction": "aya kadaharan nu sok ngingetkeun anjeun kana waktos alit atawa kahiji jalma"
+    },
+    {
+      "record_id": "K08:S06:S06_T03_009.wav",
+      "reference": "mun dipikir pikir teu aya hiji kadaharan khusus nu langsung ngingetkeun abdi ka hiji jalma atanapi ka mangsa alit",
+      "prediction": "mun di pikir pikir teu aya hiji kadaharan kusus nu langsung ngingetkeun abdi ka hiji jalma atanapi ka mangsa alit"
+    },
+    {
+      "record_id": "K08:S06:S06_T03_010.wav",
+      "reference": "tapi abdi tetep resep jajanan sederhana jiga cimol biasana mah nu ngajadikeun momen dahar berkesan téh saha nu diajak tuang sareng suasanana lain ngan kadaharanana",
+      "prediction": "tapi abi tetep resep jajarnan sadrasana jiga cimall biasana mah nu ngajadikeun momen dahar paprikesan téh saha nu diajak tuang sareng suasanana lain ngan kadaharanana"
+    },
+    {
+      "record_id": "K08:S06:S06_T03_011.wav",
+      "reference": "cimol mah basajan bahanna tina aci sareng cai tapi kedah taliti pas ngadamelna abdi mah paling resep lamun teksturna kenyal sareng bumbuna ngeunah",
+      "prediction": "cimol mah basajan bahana tina aci sareng cai tapi kedah taliti pas ngadamelna abdi mah palin resep lamun téksturna kenyal sareng bumbuna ngeunah"
+    },
+    {
+      "record_id": "K08:S06:S06_T03_012.wav",
+      "reference": "karédok ogé matak dipikaresep lantaran sayurna karasa seger jeung sambel kacangna gaduh rasa anu khas séhat pilihanana henteu ngan jajanan wungkul",
+      "prediction": "karédok ogé matak dipikaresep lantaran sayorna sarasa seger jeung sambel kacangna gaduh rasa anu kas séhat pilihanana heunteungan jajanan wungkul"
+    },
+    {
+      "record_id": "K08:S06:S06_T03_013.wav",
+      "reference": "upami aya babaturan nu encan nyobian kadaharan sunda abdi hoyong ngajak nyobian dua duana supaya tiasa ngabandingkeun rasana",
+      "prediction": "upami aya babaturan nu encan nyobian kadaharan sunda abi hoyong ngajak nyobian dua duanana supaya tiasa ngabandingkeun rasana"
+    },
+    {
+      "record_id": "K08:S06:S06_T04_001.wav",
+      "reference": "naha manéh milih jurusan nu ayeuna naon nu ngajadikeun manéh resep kana éta widang",
+      "prediction": "naha anjeur milih jurusan nu ayeuna naon nu ngajadikeun anjeur resep kana éta widang"
+    },
+    {
+      "record_id": "K08:S06:S06_T04_002.wav",
+      "reference": "abdi ayeuna kuliah di jurusan arsitektur ti mimiti milih jurusan abdi ngagaduhan kahayang hiji waktos tiasa ngarancang bumi sorangan",
+      "prediction": "abi ayauna kuliah di jurusan arsitektur tiiiti mili jurusan abdi ngagaduhan kahayang hiji waktos tiasa ngarencang bumi sorangan"
+    },
+    {
+      "record_id": "K08:S06:S06_T04_003.wav",
+      "reference": "numutkeun abdi ngarancang bumi téh matak pikaresepeun sabab kedah mikirkeun bentuk fungsi rohangan sareng kumaha jalma bakal nyaman di jerona",
+      "prediction": "numutkeun abdi ngarancang bumi téh matak pikaresepeun sabab kedah mikirkeun bentuk fungsi ruangan sareng kumaha jalma bakal nyaman di jerona"
+    },
+    {
+      "record_id": "K08:S06:S06_T04_004.wav",
+      "reference": "ku diajar arsitektur abdi janten terang yén hiji desain téh sanés ngan ukur katingal saé tapi seueur pertimbangan nu kedah dipikirkeun",
+      "prediction": "ku diajar arsitektur abi janten terang yén hiji desaine téh sanés ngan ngukur katingal saé tapi seueur pertimbangan nu kedah dipikirkeun"
+    },
+    {
+      "record_id": "K08:S06:S06_T04_005.wav",
+      "reference": "salami kuliah naon bagian nu panghéséna sareng nu paling matak bungah",
+      "prediction": "salami kuliah naon bagi anu panghéséna sareng nu paling matak bungah"
+    },
+    {
+      "record_id": "K08:S06:S06_T04_006.wav",
+      "reference": "nu panghéséna mah deadline kadang karasana teu masuk akal tugas desain tiasa seueur pisan sedengkeun waktos kanggo revisi kawates",
+      "prediction": "nu pang héséna mah datline kadang karasana teu masuk akaltugas desin tiasa seueur pisan sedengkeun waktos kanggo pévesi kawatos"
+    },
+    {
+      "record_id": "K08:S06:S06_T04_007.wav",
+      "reference": "upami aya revisi mendadak abdi kedah ngatur deui naon nu janten prioritas éta rada matak stres tapi sekaligus ngalatih supaya langkung rapih dina ngatur waktos",
+      "prediction": "upami aya révisi mendadak abi kedah ngatur deui naon nu janten pioritas éta rada matak sterés tapi scaligus ngalatih supaya langkung rapi dina ngatur waktos"
+    },
+    {
+      "record_id": "K08:S06:S06_T04_008.wav",
+      "reference": "nu paling matak bungah téh mun hasil desain dipuji ku dosen sanaos pujianana sederhana abdi ngarasa usaha sareng waktos nu dikaluarkeun téh aya hasilna",
+      "prediction": "nu paling matak bungah téh mun hasil disain dipuji ku dosén sanaos pujianana saderahana abi ngarasa usaha sareng waktos neu dikaluarkeun téh teu aya hasilna"
+    },
+    {
+      "record_id": "K08:S06:S06_T04_009.wav",
+      "reference": "dina lima atawa sapuluh taun ka payun manéh hoyong janten naon",
+      "prediction": "dina lima atawa sapuluh taun kapayun anjeun hoyong janten naon"
+    },
+    {
+      "record_id": "K08:S06:S06_T04_010.wav",
+      "reference": "abdi hoyong janten arsitek nu tiasa ngarancang rupa rupa bangunan utamina bumi mudah mudahan tiasa gaduh pangalaman nu cekap sareng desain nu mangpaat",
+      "prediction": "abdi hoyong janten arsiték nu tiasa narancang puparupa bangunan utamina bumi mudah mudahan tiasa gaduh pangalama nu cekap sareng desain ruman paat"
+    },
+    {
+      "record_id": "K08:S06:S06_T04_011.wav",
+      "reference": "waktu tugas desain parantos réngsé abdi resep ningali deui hasilna ti skétsa awal dugi ka gambar anu langkung rapih",
+      "prediction": "waktu tugas disaine parangtos réngsé abi resep ningali deui hasilna ti skéte sa awal dugi ka gambar anu langkung rapik"
+    },
+    {
+      "record_id": "K08:S06:S06_T04_012.wav",
+      "reference": "mudah mudahan sababaraha taun deui abdi tiasa damel salaku arsitek sareng ngararancang bumi anu merenah kanggo nu cicing di jerona",
+      "prediction": "mudah mudahan sababaraha taun deui abi tiasa damel sala kuarsiték sareng rarencang bumi anu merenah kanggo nu cicing di elona"
+    },
+    {
+      "record_id": "K08:S06:S06_T05_001.wav",
+      "reference": "naon hobi manéh ti iraha mimiti resep kana éta kagiatan",
+      "prediction": "naon hobi anjeun tiraha mimiti resep kana éta kagiatan"
+    },
+    {
+      "record_id": "K08:S06:S06_T05_002.wav",
+      "reference": "hobi abdi téh balanja abdi resep milih barang ningali model nu béda béda sareng milarian nu paling cocok sareng kabutuhan atawa karesep",
+      "prediction": "hobi abi téh balanja abi resep milih barang ningali modél nu béda béda sareng milarian nu paling cocok sareng kabutuhan atawa karesep"
+    },
+    {
+      "record_id": "K08:S06:S06_T05_003.wav",
+      "reference": "mimitina abdi resep sabab aya rasa bungah mun gaduh barang énggal sanés ngan ukur meserna tapi ningali sareng ngagunakeun barang énggal téh matak senang",
+      "prediction": "mimitina abi resep sabab aya arasabungah mun gaduh barang énggal sanés ngan ngukur mesérna tapi ningali sareng ngagunakeun barang énggal téh matak senang"
+    },
+    {
+      "record_id": "K08:S06:S06_T05_004.wav",
+      "reference": "aya pangalaman balanja nu paling matak inget atawa paling nyenangkeun",
+      "prediction": "aya pangalaman balanja nu paling matak inget atawa paling ngeunangkeun"
+    },
+    {
+      "record_id": "K08:S06:S06_T05_005.wav",
+      "reference": "aya waktos abdi balanja loba barang sakaligus rasana seru pisan sabab tiasa milih sababaraha hal nu tos lami dipikahoyong",
+      "prediction": "aya waktos abi balanja loba barang sakaligus rasana selu pisan sabab tiasa milih sababaraha hal nu tos lami dipikahoyong"
+    },
+    {
+      "record_id": "K08:S06:S06_T05_006.wav",
+      "reference": "mun gaduh waktos luang sapoé pinuh badé ngalakukeun naon",
+      "prediction": "mun gaduh waktos luang sapoé pinuh badé ngalakukeun naon"
+    },
+    {
+      "record_id": "K08:S06:S06_T05_007.wav",
+      "reference": "jawaban abdi mah balanja atuh abdi hoyong jalan santai ka tempat balanja henteu buru buru supaya tiasa ningali seueur pilihan",
+      "prediction": "jawaban abi mah balanja atu abi hoyong jalan santai ka tempat balanja heunteu bul buru supaya tiasa ningaliseur pilihan"
+    },
+    {
+      "record_id": "K08:S06:S06_T05_008.wav",
+      "reference": "sanaos resep balanja abdi nyobian milih barang anu leres leres dipikabutuh atawa bakal sering dianggo janten henteu asal ngagaleuh waé",
+      "prediction": "sa naos resep belanja abi nyobian milih barang anu leres leres diipikabutuh atawa bakal sering dianggo janten heunteu asal ngaggeleuk waé"
+    },
+    {
+      "record_id": "K08:S06:S06_T05_009.wav",
+      "reference": "upami lebet ka toko abdi biasana ningali heula modél sareng warnana tuluy mikir naha barangna bakal sering dianggo",
+      "prediction": "upami lebet katoko abi biasana ningali heula modél sareng warnana tuluy mikir naha barangna bakal seuring dianggo"
+    },
+    {
+      "record_id": "K08:S06:S06_T05_010.wav",
+      "reference": "janten lamun gaduh sapoé kosong abdi bakal resep jalan jalan bari balanja jeung nutup poéna ku tuang anu ngeunah",
+      "prediction": "janten lamun gaduh sapoé kosong abi m bahal resep jajang jalan bari balanja jeung nutu poéna kutuang anu ngeunah"
+    }
+  ]
+}

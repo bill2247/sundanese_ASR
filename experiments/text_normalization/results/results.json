@@ -1,0 +1,2127 @@
+{
+  "experiment": "E5 transcript normalization",
+  "split": "test",
+  "utterances": 311,
+  "manifest": "data/preprocessed/preprocessed_manifest.csv",
+  "main_model": "adapter",
+  "baseline": "default",
+  "models": {
+    "adapter": {
+      "label": "MMS-1B-all + adapter (fine-tuned)",
+      "predictions": "experiments/pretrained_comparison/runs/mms-1b-all-adapter-finetuned/test.json"
+    },
+    "mms300m": {
+      "label": "MMS-300M (fine-tuned)",
+      "predictions": "experiments/pretrained_comparison/runs/mms-300m-finetuned/test.json"
+    },
+    "mms1b": {
+      "label": "MMS-1B (fine-tuned)",
+      "predictions": "experiments/pretrained_comparison/runs/mms-1b-finetuned/test.json"
+    },
+    "zeroshot": {
+      "label": "MMS-1B-all + sun (zero-shot)",
+      "predictions": "experiments/pretrained_comparison/runs/mms-1b-all-sun-zeroshot/test.json"
+    }
+  },
+  "conditions": [
+    {
+      "name": "minimal",
+      "group": "ladder",
+      "rule": "NFC, unify apostrophes/spaces only; keep case, punctuation, hyphens and tags",
+      "compare_to": "minimal",
+      "config": {
+        "unicode_form": "NFC",
+        "tag_policy": "keep",
+        "non_speech_tags": [
+          "noise",
+          "unclear",
+          "overlap",
+          "s"
+        ],
+        "lowercase": false,
+        "remove_punctuation": false,
+        "hyphen": "keep",
+        "apostrophe": "keep",
+        "fold_accents": false,
+        "fold_e_circumflex": false,
+        "remove_fillers": false,
+        "filler_words": [
+          "e",
+          "ee",
+          "eee",
+          "em",
+          "emm",
+          "hm",
+          "hmm",
+          "mm",
+          "uh",
+          "um"
+        ]
+      }
+    },
+    {
+      "name": "lowercase",
+      "group": "ladder",
+      "rule": "minimal + lowercase",
+      "compare_to": "minimal",
+      "config": {
+        "unicode_form": "NFC",
+        "tag_policy": "keep",
+        "non_speech_tags": [
+          "noise",
+          "unclear",
+          "overlap",
+          "s"
+        ],
+        "lowercase": true,
+        "remove_punctuation": false,
+        "hyphen": "keep",
+        "apostrophe": "keep",
+        "fold_accents": false,
+        "fold_e_circumflex": false,
+        "remove_fillers": false,
+        "filler_words": [
+          "e",
+          "ee",
+          "eee",
+          "em",
+          "emm",
+          "hm",
+          "hmm",
+          "mm",
+          "uh",
+          "um"
+        ]
+      }
+    },
+    {
+      "name": "default",
+      "group": "ladder",
+      "rule": "lowercase + remove punctuation (hyphen -> space, apostrophe removed) + unwrap tags + ê -> e (the training-target normalization)",
+      "compare_to": "lowercase",
+      "config": {
+        "unicode_form": "NFC",
+        "tag_policy": "unwrap",
+        "non_speech_tags": [
+          "noise",
+          "unclear",
+          "overlap",
+          "s"
+        ],
+        "lowercase": true,
+        "remove_punctuation": true,
+        "hyphen": "space",
+        "apostrophe": "remove",
+        "fold_accents": false,
+        "fold_e_circumflex": true,
+        "remove_fillers": false,
+        "filler_words": [
+          "e",
+          "ee",
+          "eee",
+          "em",
+          "emm",
+          "hm",
+          "hmm",
+          "mm",
+          "uh",
+          "um"
+        ]
+      }
+    },
+    {
+      "name": "fold_accents",
+      "group": "ladder",
+      "rule": "default + é -> e (all accents folded)",
+      "compare_to": "default",
+      "config": {
+        "unicode_form": "NFC",
+        "tag_policy": "unwrap",
+        "non_speech_tags": [
+          "noise",
+          "unclear",
+          "overlap",
+          "s"
+        ],
+        "lowercase": true,
+        "remove_punctuation": true,
+        "hyphen": "space",
+        "apostrophe": "remove",
+        "fold_accents": true,
+        "fold_e_circumflex": false,
+        "remove_fillers": false,
+        "filler_words": [
+          "e",
+          "ee",
+          "eee",
+          "em",
+          "emm",
+          "hm",
+          "hmm",
+          "mm",
+          "uh",
+          "um"
+        ]
+      }
+    },
+    {
+      "name": "aggressive",
+      "group": "ladder",
+      "rule": "fold_accents + remove filler words",
+      "compare_to": "fold_accents",
+      "config": {
+        "unicode_form": "NFC",
+        "tag_policy": "unwrap",
+        "non_speech_tags": [
+          "noise",
+          "unclear",
+          "overlap",
+          "s"
+        ],
+        "lowercase": true,
+        "remove_punctuation": true,
+        "hyphen": "space",
+        "apostrophe": "remove",
+        "fold_accents": true,
+        "fold_e_circumflex": false,
+        "remove_fillers": true,
+        "filler_words": [
+          "e",
+          "ee",
+          "eee",
+          "em",
+          "emm",
+          "hm",
+          "hmm",
+          "mm",
+          "uh",
+          "um"
+        ]
+      }
+    },
+    {
+      "name": "no_fillers",
+      "group": "variant",
+      "rule": "default + remove filler words",
+      "compare_to": "default",
+      "config": {
+        "unicode_form": "NFC",
+        "tag_policy": "unwrap",
+        "non_speech_tags": [
+          "noise",
+          "unclear",
+          "overlap",
+          "s"
+        ],
+        "lowercase": true,
+        "remove_punctuation": true,
+        "hyphen": "space",
+        "apostrophe": "remove",
+        "fold_accents": false,
+        "fold_e_circumflex": true,
+        "remove_fillers": true,
+        "filler_words": [
+          "e",
+          "ee",
+          "eee",
+          "em",
+          "emm",
+          "hm",
+          "hmm",
+          "mm",
+          "uh",
+          "um"
+        ]
+      }
+    },
+    {
+      "name": "hyphen_remove",
+      "group": "variant",
+      "rule": "default, but hyphens join words (jalan-jalan -> jalanjalan)",
+      "compare_to": "default",
+      "config": {
+        "unicode_form": "NFC",
+        "tag_policy": "unwrap",
+        "non_speech_tags": [
+          "noise",
+          "unclear",
+          "overlap",
+          "s"
+        ],
+        "lowercase": true,
+        "remove_punctuation": true,
+        "hyphen": "remove",
+        "apostrophe": "remove",
+        "fold_accents": false,
+        "fold_e_circumflex": true,
+        "remove_fillers": false,
+        "filler_words": [
+          "e",
+          "ee",
+          "eee",
+          "em",
+          "emm",
+          "hm",
+          "hmm",
+          "mm",
+          "uh",
+          "um"
+        ]
+      }
+    },
+    {
+      "name": "hyphen_keep",
+      "group": "variant",
+      "rule": "default, but hyphens are kept (jalan-jalan stays one token)",
+      "compare_to": "default",
+      "config": {
+        "unicode_form": "NFC",
+        "tag_policy": "unwrap",
+        "non_speech_tags": [
+          "noise",
+          "unclear",
+          "overlap",
+          "s"
+        ],
+        "lowercase": true,
+        "remove_punctuation": true,
+        "hyphen": "keep",
+        "apostrophe": "remove",
+        "fold_accents": false,
+        "fold_e_circumflex": true,
+        "remove_fillers": false,
+        "filler_words": [
+          "e",
+          "ee",
+          "eee",
+          "em",
+          "emm",
+          "hm",
+          "hmm",
+          "mm",
+          "uh",
+          "um"
+        ]
+      }
+    },
+    {
+      "name": "apostrophe_keep",
+      "group": "variant",
+      "rule": "default, but apostrophes are kept",
+      "compare_to": "default",
+      "config": {
+        "unicode_form": "NFC",
+        "tag_policy": "unwrap",
+        "non_speech_tags": [
+          "noise",
+          "unclear",
+          "overlap",
+          "s"
+        ],
+        "lowercase": true,
+        "remove_punctuation": true,
+        "hyphen": "space",
+        "apostrophe": "keep",
+        "fold_accents": false,
+        "fold_e_circumflex": true,
+        "remove_fillers": false,
+        "filler_words": [
+          "e",
+          "ee",
+          "eee",
+          "em",
+          "emm",
+          "hm",
+          "hmm",
+          "mm",
+          "uh",
+          "um"
+        ]
+      }
+    }
+  ],
+  "presets_identical_to_default": [
+    "fold_e_circumflex"
+  ],
+  "bootstrap": {
+    "samples": 2000,
+    "seed": 42,
+    "unit": "utterance",
+    "delta": "condition - default, points"
+  },
+  "scores": {
+    "minimal": {
+      "adapter": {
+        "wer": {
+          "rate": 0.45702247191011236,
+          "errors": 1627,
+          "reference_length": 3560,
+          "substitutions": 1433,
+          "deletions": 77,
+          "insertions": 117,
+          "correct": 2050,
+          "utterances": 311
+        },
+        "cer": {
+          "rate": 0.10621951745867322,
+          "errors": 2461,
+          "reference_length": 23169,
+          "substitutions": 928,
+          "deletions": 1123,
+          "insertions": 410,
+          "correct": 21118,
+          "utterances": 311
+        },
+        "vs_default": {
+          "wer": {
+            "points": 21.214145364779913,
+            "ci95": [
+              19.99732858503277,
+              22.461045828265657
+            ]
+          },
+          "cer": {
+            "points": 4.111477411308662,
+            "ci95": [
+              3.9239338068313248,
+              4.298522134139877
+            ]
+          },
+          "utterances": {
+            "better": 0,
+            "same": 70,
+            "worse": 241
+          }
+        }
+      },
+      "mms300m": {
+        "wer": {
+          "rate": 0.5401685393258427,
+          "errors": 1923,
+          "reference_length": 3560,
+          "substitutions": 1651,
+          "deletions": 92,
+          "insertions": 180,
+          "correct": 1817,
+          "utterances": 311
+        },
+        "cer": {
+          "rate": 0.1403599637446588,
+          "errors": 3252,
+          "reference_length": 23169,
+          "substitutions": 1197,
+          "deletions": 1488,
+          "insertions": 567,
+          "correct": 20484,
+          "utterances": 311
+        },
+        "vs_default": {
+          "wer": {
+            "points": 18.9864167438737,
+            "ci95": [
+              17.72354476128068,
+              20.228124968016672
+            ]
+          },
+          "cer": {
+            "points": 3.977977861688521,
+            "ci95": [
+              3.800808482589748,
+              4.16082469868555
+            ]
+          },
+          "utterances": {
+            "better": 1,
+            "same": 85,
+            "worse": 225
+          }
+        }
+      },
+      "mms1b": {
+        "wer": {
+          "rate": 0.6039325842696629,
+          "errors": 2150,
+          "reference_length": 3560,
+          "substitutions": 1812,
+          "deletions": 124,
+          "insertions": 214,
+          "correct": 1624,
+          "utterances": 311
+        },
+        "cer": {
+          "rate": 0.16621347490180846,
+          "errors": 3851,
+          "reference_length": 23169,
+          "substitutions": 1502,
+          "deletions": 1663,
+          "insertions": 686,
+          "correct": 20004,
+          "utterances": 311
+        },
+        "vs_default": {
+          "wer": {
+            "points": 16.61904702685561,
+            "ci95": [
+              15.370486897606705,
+              17.853210975903952
+            ]
+          },
+          "cer": {
+            "points": 3.804127949900055,
+            "ci95": [
+              3.6166295591710003,
+              3.9815055962938617
+            ]
+          },
+          "utterances": {
+            "better": 1,
+            "same": 93,
+            "worse": 217
+          }
+        }
+      },
+      "zeroshot": {
+        "wer": {
+          "rate": 0.5286516853932585,
+          "errors": 1882,
+          "reference_length": 3560,
+          "substitutions": 1640,
+          "deletions": 166,
+          "insertions": 76,
+          "correct": 1754,
+          "utterances": 311
+        },
+        "cer": {
+          "rate": 0.13988519141956926,
+          "errors": 3241,
+          "reference_length": 23169,
+          "substitutions": 1212,
+          "deletions": 1703,
+          "insertions": 326,
+          "correct": 20254,
+          "utterances": 311
+        },
+        "vs_default": {
+          "wer": {
+            "points": 16.727924488412732,
+            "ci95": [
+              15.643094934242615,
+              17.84978632659318
+            ]
+          },
+          "cer": {
+            "points": 3.793204911920166,
+            "ci95": [
+              3.619793097143183,
+              3.970280496422386
+            ]
+          },
+          "utterances": {
+            "better": 5,
+            "same": 91,
+            "worse": 215
+          }
+        }
+      }
+    },
+    "lowercase": {
+      "adapter": {
+        "wer": {
+          "rate": 0.3842696629213483,
+          "errors": 1368,
+          "reference_length": 3560,
+          "substitutions": 1174,
+          "deletions": 77,
+          "insertions": 117,
+          "correct": 2309,
+          "utterances": 311
+        },
+        "cer": {
+          "rate": 0.09063835297164315,
+          "errors": 2100,
+          "reference_length": 23169,
+          "substitutions": 563,
+          "deletions": 1125,
+          "insertions": 412,
+          "correct": 21481,
+          "utterances": 311
+        },
+        "vs_default": {
+          "wer": {
+            "points": 13.938864465903505,
+            "ci95": [
+              12.817997496779554,
+              15.030008734639125
+            ]
+          },
+          "cer": {
+            "points": 2.553360962605654,
+            "ci95": [
+              2.432880113241766,
+              2.6701366778524216
+            ]
+          },
+          "utterances": {
+            "better": 0,
+            "same": 97,
+            "worse": 214
+          }
+        }
+      },
+      "mms300m": {
+        "wer": {
+          "rate": 0.4721910112359551,
+          "errors": 1681,
+          "reference_length": 3560,
+          "substitutions": 1407,
+          "deletions": 93,
+          "insertions": 181,
+          "correct": 2060,
+          "utterances": 311
+        },
+        "cer": {
+          "rate": 0.12512408822133023,
+          "errors": 2899,
+          "reference_length": 23169,
+          "substitutions": 844,
+          "deletions": 1488,
+          "insertions": 567,
+          "correct": 20837,
+          "utterances": 311
+        },
+        "vs_default": {
+          "wer": {
+            "points": 12.188663934884936,
+            "ci95": [
+              11.173896131038333,
+              13.213152111240747
+            ]
+          },
+          "cer": {
+            "points": 2.4543903093556625,
+            "ci95": [
+              2.333363870835471,
+              2.5682420263329298
+            ]
+          },
+          "utterances": {
+            "better": 1,
+            "same": 113,
+            "worse": 197
+          }
+        }
+      },
+      "mms1b": {
+        "wer": {
+          "rate": 0.5452247191011236,
+          "errors": 1941,
+          "reference_length": 3560,
+          "substitutions": 1601,
+          "deletions": 125,
+          "insertions": 215,
+          "correct": 1834,
+          "utterances": 311
+        },
+        "cer": {
+          "rate": 0.1518839829081963,
+          "errors": 3519,
+          "reference_length": 23169,
+          "substitutions": 1166,
+          "deletions": 1665,
+          "insertions": 688,
+          "correct": 20338,
+          "utterances": 311
+        },
+        "vs_default": {
+          "wer": {
+            "points": 10.748260510001678,
+            "ci95": [
+              9.803059107218543,
+              11.733659033964098
+            ]
+          },
+          "cer": {
+            "points": 2.371178750538838,
+            "ci95": [
+              2.2588285597977706,
+              2.48744852010292
+            ]
+          },
+          "utterances": {
+            "better": 1,
+            "same": 121,
+            "worse": 189
+          }
+        }
+      },
+      "zeroshot": {
+        "wer": {
+          "rate": 0.46039325842696627,
+          "errors": 1639,
+          "reference_length": 3560,
+          "substitutions": 1393,
+          "deletions": 168,
+          "insertions": 78,
+          "correct": 1999,
+          "utterances": 311
+        },
+        "cer": {
+          "rate": 0.12482196037809141,
+          "errors": 2892,
+          "reference_length": 23169,
+          "substitutions": 863,
+          "deletions": 1703,
+          "insertions": 326,
+          "correct": 20603,
+          "utterances": 311
+        },
+        "vs_default": {
+          "wer": {
+            "points": 9.902081791783512,
+            "ci95": [
+              9.089673426221406,
+              10.76719851717803
+            ]
+          },
+          "cer": {
+            "points": 2.286881807772381,
+            "ci95": [
+              2.179076558441114,
+              2.3918021485894303
+            ]
+          },
+          "utterances": {
+            "better": 5,
+            "same": 125,
+            "worse": 181
+          }
+        }
+      }
+    },
+    "default": {
+      "adapter": {
+        "wer": {
+          "rate": 0.24488101826231323,
+          "errors": 885,
+          "reference_length": 3614,
+          "substitutions": 737,
+          "deletions": 81,
+          "insertions": 67,
+          "correct": 2796,
+          "utterances": 311
+        },
+        "cer": {
+          "rate": 0.06510474334558661,
+          "errors": 1470,
+          "reference_length": 22579,
+          "substitutions": 489,
+          "deletions": 552,
+          "insertions": 429,
+          "correct": 21538,
+          "utterances": 311
+        }
+      },
+      "mms300m": {
+        "wer": {
+          "rate": 0.3503043718871057,
+          "errors": 1266,
+          "reference_length": 3614,
+          "substitutions": 1034,
+          "deletions": 99,
+          "insertions": 133,
+          "correct": 2481,
+          "utterances": 311
+        },
+        "cer": {
+          "rate": 0.1005801851277736,
+          "errors": 2271,
+          "reference_length": 22579,
+          "substitutions": 750,
+          "deletions": 926,
+          "insertions": 595,
+          "correct": 20903,
+          "utterances": 311
+        }
+      },
+      "mms1b": {
+        "wer": {
+          "rate": 0.4377421140011068,
+          "errors": 1582,
+          "reference_length": 3614,
+          "substitutions": 1274,
+          "deletions": 136,
+          "insertions": 172,
+          "correct": 2204,
+          "utterances": 311
+        },
+        "cer": {
+          "rate": 0.12817219540280791,
+          "errors": 2894,
+          "reference_length": 22579,
+          "substitutions": 1075,
+          "deletions": 1103,
+          "insertions": 716,
+          "correct": 20401,
+          "utterances": 311
+        }
+      },
+      "zeroshot": {
+        "wer": {
+          "rate": 0.36137244050913114,
+          "errors": 1306,
+          "reference_length": 3614,
+          "substitutions": 1061,
+          "deletions": 168,
+          "insertions": 77,
+          "correct": 2385,
+          "utterances": 311
+        },
+        "cer": {
+          "rate": 0.1019531423003676,
+          "errors": 2302,
+          "reference_length": 22579,
+          "substitutions": 828,
+          "deletions": 1131,
+          "insertions": 343,
+          "correct": 20620,
+          "utterances": 311
+        }
+      }
+    },
+    "fold_accents": {
+      "adapter": {
+        "wer": {
+          "rate": 0.22357498616491422,
+          "errors": 808,
+          "reference_length": 3614,
+          "substitutions": 660,
+          "deletions": 81,
+          "insertions": 67,
+          "correct": 2873,
+          "utterances": 311
+        },
+        "cer": {
+          "rate": 0.05970149253731343,
+          "errors": 1348,
+          "reference_length": 22579,
+          "substitutions": 363,
+          "deletions": 554,
+          "insertions": 431,
+          "correct": 21662,
+          "utterances": 311
+        },
+        "vs_default": {
+          "wer": {
+            "points": -2.130603209739901,
+            "ci95": [
+              -2.6529269129419855,
+              -1.6597402793003424
+            ]
+          },
+          "cer": {
+            "points": -0.5403250808273176,
+            "ci95": [
+              -0.6653554936619469,
+              -0.4298041643322037
+            ]
+          },
+          "utterances": {
+            "better": 68,
+            "same": 243,
+            "worse": 0
+          }
+        }
+      },
+      "mms300m": {
+        "wer": {
+          "rate": 0.34228002213613723,
+          "errors": 1237,
+          "reference_length": 3614,
+          "substitutions": 1005,
+          "deletions": 99,
+          "insertions": 133,
+          "correct": 2510,
+          "utterances": 311
+        },
+        "cer": {
+          "rate": 0.09721422560786572,
+          "errors": 2195,
+          "reference_length": 22579,
+          "substitutions": 674,
+          "deletions": 926,
+          "insertions": 595,
+          "correct": 20979,
+          "utterances": 311
+        },
+        "vs_default": {
+          "wer": {
+            "points": -0.8024349750968496,
+            "ci95": [
+              -1.0851721299659147,
+              -0.5280877520708854
+            ]
+          },
+          "cer": {
+            "points": -0.33659595199078823,
+            "ci95": [
+              -0.4256112975647275,
+              -0.26076415820373167
+            ]
+          },
+          "utterances": {
+            "better": 29,
+            "same": 282,
+            "worse": 0
+          }
+        }
+      },
+      "mms1b": {
+        "wer": {
+          "rate": 0.433038184836746,
+          "errors": 1565,
+          "reference_length": 3614,
+          "substitutions": 1257,
+          "deletions": 136,
+          "insertions": 172,
+          "correct": 2221,
+          "utterances": 311
+        },
+        "cer": {
+          "rate": 0.12520483635236282,
+          "errors": 2827,
+          "reference_length": 22579,
+          "substitutions": 1006,
+          "deletions": 1104,
+          "insertions": 717,
+          "correct": 20469,
+          "utterances": 311
+        },
+        "vs_default": {
+          "wer": {
+            "points": -0.47039291643607983,
+            "ci95": [
+              -0.7194493781533333,
+              -0.260716536479437
+            ]
+          },
+          "cer": {
+            "points": -0.29673590504450953,
+            "ci95": [
+              -0.37308537204153824,
+              -0.22632337291487017
+            ]
+          },
+          "utterances": {
+            "better": 17,
+            "same": 294,
+            "worse": 0
+          }
+        }
+      },
+      "zeroshot": {
+        "wer": {
+          "rate": 0.29579413392363035,
+          "errors": 1069,
+          "reference_length": 3614,
+          "substitutions": 824,
+          "deletions": 168,
+          "insertions": 77,
+          "correct": 2622,
+          "utterances": 311
+        },
+        "cer": {
+          "rate": 0.08649630187342221,
+          "errors": 1953,
+          "reference_length": 22579,
+          "substitutions": 479,
+          "deletions": 1131,
+          "insertions": 343,
+          "correct": 20969,
+          "utterances": 311
+        },
+        "vs_default": {
+          "wer": {
+            "points": -6.557830658550079,
+            "ci95": [
+              -7.365982857934252,
+              -5.760365674300921
+            ]
+          },
+          "cer": {
+            "points": -1.5456840426945395,
+            "ci95": [
+              -1.7190916142990338,
+              -1.3675982549181842
+            ]
+          },
+          "utterances": {
+            "better": 144,
+            "same": 167,
+            "worse": 0
+          }
+        }
+      }
+    },
+    "aggressive": {
+      "adapter": {
+        "wer": {
+          "rate": 0.22357498616491422,
+          "errors": 808,
+          "reference_length": 3614,
+          "substitutions": 660,
+          "deletions": 81,
+          "insertions": 67,
+          "correct": 2873,
+          "utterances": 311
+        },
+        "cer": {
+          "rate": 0.05970149253731343,
+          "errors": 1348,
+          "reference_length": 22579,
+          "substitutions": 363,
+          "deletions": 554,
+          "insertions": 431,
+          "correct": 21662,
+          "utterances": 311
+        },
+        "vs_default": {
+          "wer": {
+            "points": -2.130603209739901,
+            "ci95": [
+              -2.6515495290802447,
+              -1.6601208930689362
+            ]
+          },
+          "cer": {
+            "points": -0.5403250808273176,
+            "ci95": [
+              -0.6563264433110949,
+              -0.4323637713253689
+            ]
+          },
+          "utterances": {
+            "better": 68,
+            "same": 243,
+            "worse": 0
+          }
+        }
+      },
+      "mms300m": {
+        "wer": {
+          "rate": 0.34228002213613723,
+          "errors": 1237,
+          "reference_length": 3614,
+          "substitutions": 1005,
+          "deletions": 99,
+          "insertions": 133,
+          "correct": 2510,
+          "utterances": 311
+        },
+        "cer": {
+          "rate": 0.09721422560786572,
+          "errors": 2195,
+          "reference_length": 22579,
+          "substitutions": 674,
+          "deletions": 926,
+          "insertions": 595,
+          "correct": 20979,
+          "utterances": 311
+        },
+        "vs_default": {
+          "wer": {
+            "points": -0.8024349750968496,
+            "ci95": [
+              -1.0917446606751104,
+              -0.5383543861835
+            ]
+          },
+          "cer": {
+            "points": -0.33659595199078823,
+            "ci95": [
+              -0.42858798702201967,
+              -0.2619285265256572
+            ]
+          },
+          "utterances": {
+            "better": 29,
+            "same": 282,
+            "worse": 0
+          }
+        }
+      },
+      "mms1b": {
+        "wer": {
+          "rate": 0.43193137797454345,
+          "errors": 1561,
+          "reference_length": 3614,
+          "substitutions": 1255,
+          "deletions": 138,
+          "insertions": 168,
+          "correct": 2221,
+          "utterances": 311
+        },
+        "cer": {
+          "rate": 0.12516054741131138,
+          "errors": 2826,
+          "reference_length": 22579,
+          "substitutions": 1001,
+          "deletions": 1113,
+          "insertions": 712,
+          "correct": 20465,
+          "utterances": 311
+        },
+        "vs_default": {
+          "wer": {
+            "points": -0.5810736026563346,
+            "ci95": [
+              -0.8576354697296905,
+              -0.34158352698512057
+            ]
+          },
+          "cer": {
+            "points": -0.301164799149653,
+            "ci95": [
+              -0.3848247810209227,
+              -0.22449431896580524
+            ]
+          },
+          "utterances": {
+            "better": 20,
+            "same": 291,
+            "worse": 0
+          }
+        }
+      },
+      "zeroshot": {
+        "wer": {
+          "rate": 0.29579413392363035,
+          "errors": 1069,
+          "reference_length": 3614,
+          "substitutions": 823,
+          "deletions": 169,
+          "insertions": 77,
+          "correct": 2622,
+          "utterances": 311
+        },
+        "cer": {
+          "rate": 0.08658487975552505,
+          "errors": 1955,
+          "reference_length": 22579,
+          "substitutions": 479,
+          "deletions": 1133,
+          "insertions": 343,
+          "correct": 20967,
+          "utterances": 311
+        },
+        "vs_default": {
+          "wer": {
+            "points": -6.557830658550079,
+            "ci95": [
+              -7.356192435393208,
+              -5.7930491202122685
+            ]
+          },
+          "cer": {
+            "points": -1.5368262544842555,
+            "ci95": [
+              -1.7040905305665492,
+              -1.3749663517870923
+            ]
+          },
+          "utterances": {
+            "better": 144,
+            "same": 167,
+            "worse": 0
+          }
+        }
+      }
+    },
+    "no_fillers": {
+      "adapter": {
+        "wer": {
+          "rate": 0.24488101826231323,
+          "errors": 885,
+          "reference_length": 3614,
+          "substitutions": 737,
+          "deletions": 81,
+          "insertions": 67,
+          "correct": 2796,
+          "utterances": 311
+        },
+        "cer": {
+          "rate": 0.06510474334558661,
+          "errors": 1470,
+          "reference_length": 22579,
+          "substitutions": 489,
+          "deletions": 552,
+          "insertions": 429,
+          "correct": 21538,
+          "utterances": 311
+        },
+        "vs_default": {
+          "wer": {
+            "points": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "cer": {
+            "points": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "utterances": {
+            "better": 0,
+            "same": 311,
+            "worse": 0
+          }
+        }
+      },
+      "mms300m": {
+        "wer": {
+          "rate": 0.3503043718871057,
+          "errors": 1266,
+          "reference_length": 3614,
+          "substitutions": 1034,
+          "deletions": 99,
+          "insertions": 133,
+          "correct": 2481,
+          "utterances": 311
+        },
+        "cer": {
+          "rate": 0.1005801851277736,
+          "errors": 2271,
+          "reference_length": 22579,
+          "substitutions": 750,
+          "deletions": 926,
+          "insertions": 595,
+          "correct": 20903,
+          "utterances": 311
+        },
+        "vs_default": {
+          "wer": {
+            "points": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "cer": {
+            "points": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "utterances": {
+            "better": 0,
+            "same": 311,
+            "worse": 0
+          }
+        }
+      },
+      "mms1b": {
+        "wer": {
+          "rate": 0.43663530713890425,
+          "errors": 1578,
+          "reference_length": 3614,
+          "substitutions": 1272,
+          "deletions": 138,
+          "insertions": 168,
+          "correct": 2204,
+          "utterances": 311
+        },
+        "cer": {
+          "rate": 0.12808361752070507,
+          "errors": 2892,
+          "reference_length": 22579,
+          "substitutions": 1067,
+          "deletions": 1113,
+          "insertions": 712,
+          "correct": 20399,
+          "utterances": 311
+        },
+        "vs_default": {
+          "wer": {
+            "points": -0.11068068622025473,
+            "ci95": [
+              -0.22670599082910275,
+              -0.025541481956786884
+            ]
+          },
+          "cer": {
+            "points": -0.008857788210284157,
+            "ci95": [
+              -0.03858925422073792,
+              0.018243264829472458
+            ]
+          },
+          "utterances": {
+            "better": 4,
+            "same": 307,
+            "worse": 0
+          }
+        }
+      },
+      "zeroshot": {
+        "wer": {
+          "rate": 0.36137244050913114,
+          "errors": 1306,
+          "reference_length": 3614,
+          "substitutions": 1060,
+          "deletions": 169,
+          "insertions": 77,
+          "correct": 2385,
+          "utterances": 311
+        },
+        "cer": {
+          "rate": 0.10199743124141902,
+          "errors": 2303,
+          "reference_length": 22579,
+          "substitutions": 827,
+          "deletions": 1133,
+          "insertions": 343,
+          "correct": 20619,
+          "utterances": 311
+        },
+        "vs_default": {
+          "wer": {
+            "points": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "cer": {
+            "points": 0.004428894105142078,
+            "ci95": [
+              0.0,
+              0.01394914342262288
+            ]
+          },
+          "utterances": {
+            "better": 0,
+            "same": 311,
+            "worse": 0
+          }
+        }
+      }
+    },
+    "hyphen_remove": {
+      "adapter": {
+        "wer": {
+          "rate": 0.27415730337078653,
+          "errors": 976,
+          "reference_length": 3560,
+          "substitutions": 782,
+          "deletions": 77,
+          "insertions": 117,
+          "correct": 2701,
+          "utterances": 311
+        },
+        "cer": {
+          "rate": 0.06748057713651498,
+          "errors": 1520,
+          "reference_length": 22525,
+          "substitutions": 491,
+          "deletions": 549,
+          "insertions": 480,
+          "correct": 21485,
+          "utterances": 311
+        },
+        "vs_default": {
+          "wer": {
+            "points": 2.92762851084733,
+            "ci95": [
+              2.2178625489082533,
+              3.7121266581573558
+            ]
+          },
+          "cer": {
+            "points": 0.23758337909283722,
+            "ci95": [
+              0.1782841702169907,
+              0.29850467330745895
+            ]
+          },
+          "utterances": {
+            "better": 0,
+            "same": 262,
+            "worse": 49
+          }
+        }
+      },
+      "mms300m": {
+        "wer": {
+          "rate": 0.375,
+          "errors": 1335,
+          "reference_length": 3560,
+          "substitutions": 1061,
+          "deletions": 93,
+          "insertions": 181,
+          "correct": 2406,
+          "utterances": 311
+        },
+        "cer": {
+          "rate": 0.10295227524972253,
+          "errors": 2319,
+          "reference_length": 22525,
+          "substitutions": 754,
+          "deletions": 921,
+          "insertions": 644,
+          "correct": 20850,
+          "utterances": 311
+        },
+        "vs_default": {
+          "wer": {
+            "points": 2.4695628112894275,
+            "ci95": [
+              1.7815194315240888,
+              3.1926281028656285
+            ]
+          },
+          "cer": {
+            "points": 0.23720901219489304,
+            "ci95": [
+              0.1738036006920368,
+              0.2991931667501366
+            ]
+          },
+          "utterances": {
+            "better": 1,
+            "same": 270,
+            "worse": 40
+          }
+        }
+      },
+      "mms1b": {
+        "wer": {
+          "rate": 0.4606741573033708,
+          "errors": 1640,
+          "reference_length": 3560,
+          "substitutions": 1294,
+          "deletions": 128,
+          "insertions": 218,
+          "correct": 2138,
+          "utterances": 311
+        },
+        "cer": {
+          "rate": 0.13034406215316316,
+          "errors": 2936,
+          "reference_length": 22525,
+          "substitutions": 1081,
+          "deletions": 1094,
+          "insertions": 761,
+          "correct": 20350,
+          "utterances": 311
+        },
+        "vs_default": {
+          "wer": {
+            "points": 2.2932043302264002,
+            "ci95": [
+              1.6381157442836383,
+              2.9602627062050955
+            ]
+          },
+          "cer": {
+            "points": 0.21718667503552447,
+            "ci95": [
+              0.15387830638627015,
+              0.2859968757214339
+            ]
+          },
+          "utterances": {
+            "better": 3,
+            "same": 271,
+            "worse": 37
+          }
+        }
+      },
+      "zeroshot": {
+        "wer": {
+          "rate": 0.3660112359550562,
+          "errors": 1303,
+          "reference_length": 3560,
+          "substitutions": 1057,
+          "deletions": 168,
+          "insertions": 78,
+          "correct": 2335,
+          "utterances": 311
+        },
+        "cer": {
+          "rate": 0.10233074361820199,
+          "errors": 2305,
+          "reference_length": 22525,
+          "substitutions": 826,
+          "deletions": 1133,
+          "insertions": 346,
+          "correct": 20566,
+          "utterances": 311
+        },
+        "vs_default": {
+          "wer": {
+            "points": 0.4638795445925048,
+            "ci95": [
+              0.08701121765546327,
+              0.8586473914217537
+            ]
+          },
+          "cer": {
+            "points": 0.0377601317834389,
+            "ci95": [
+              -7.878514666579545e-05,
+              0.07864144617075185
+            ]
+          },
+          "utterances": {
+            "better": 15,
+            "same": 286,
+            "worse": 10
+          }
+        }
+      }
+    },
+    "hyphen_keep": {
+      "adapter": {
+        "wer": {
+          "rate": 0.27415730337078653,
+          "errors": 976,
+          "reference_length": 3560,
+          "substitutions": 782,
+          "deletions": 77,
+          "insertions": 117,
+          "correct": 2701,
+          "utterances": 311
+        },
+        "cer": {
+          "rate": 0.06745205722131184,
+          "errors": 1523,
+          "reference_length": 22579,
+          "substitutions": 542,
+          "deletions": 552,
+          "insertions": 429,
+          "correct": 21485,
+          "utterances": 311
+        },
+        "vs_default": {
+          "wer": {
+            "points": 2.92762851084733,
+            "ci95": [
+              2.205914992196304,
+              3.7018877004289106
+            ]
+          },
+          "cer": {
+            "points": 0.2347313875725232,
+            "ci95": [
+              0.1771720578182627,
+              0.29246733373098593
+            ]
+          },
+          "utterances": {
+            "better": 0,
+            "same": 262,
+            "worse": 49
+          }
+        }
+      },
+      "mms300m": {
+        "wer": {
+          "rate": 0.3752808988764045,
+          "errors": 1336,
+          "reference_length": 3560,
+          "substitutions": 1062,
+          "deletions": 93,
+          "insertions": 181,
+          "correct": 2405,
+          "utterances": 311
+        },
+        "cer": {
+          "rate": 0.10288321006244741,
+          "errors": 2323,
+          "reference_length": 22579,
+          "substitutions": 802,
+          "deletions": 926,
+          "insertions": 595,
+          "correct": 20851,
+          "utterances": 311
+        },
+        "vs_default": {
+          "wer": {
+            "points": 2.4976526989298753,
+            "ci95": [
+              1.825615678262968,
+              3.1864467434606643
+            ]
+          },
+          "cer": {
+            "points": 0.23030249346738113,
+            "ci95": [
+              0.17675842297207855,
+              0.2864878168159686
+            ]
+          },
+          "utterances": {
+            "better": 1,
+            "same": 269,
+            "worse": 41
+          }
+        }
+      },
+      "mms1b": {
+        "wer": {
+          "rate": 0.4606741573033708,
+          "errors": 1640,
+          "reference_length": 3560,
+          "substitutions": 1294,
+          "deletions": 128,
+          "insertions": 218,
+          "correct": 2138,
+          "utterances": 311
+        },
+        "cer": {
+          "rate": 0.1304309313964303,
+          "errors": 2945,
+          "reference_length": 22579,
+          "substitutions": 1126,
+          "deletions": 1103,
+          "insertions": 716,
+          "correct": 20350,
+          "utterances": 311
+        },
+        "vs_default": {
+          "wer": {
+            "points": 2.2932043302264002,
+            "ci95": [
+              1.6359187963193436,
+              2.9744329958197038
+            ]
+          },
+          "cer": {
+            "points": 0.22587359936223905,
+            "ci95": [
+              0.16789433984322313,
+              0.2840687128392825
+            ]
+          },
+          "utterances": {
+            "better": 3,
+            "same": 271,
+            "worse": 37
+          }
+        }
+      },
+      "zeroshot": {
+        "wer": {
+          "rate": 0.36713483146067416,
+          "errors": 1307,
+          "reference_length": 3560,
+          "substitutions": 1061,
+          "deletions": 168,
+          "insertions": 78,
+          "correct": 2331,
+          "utterances": 311
+        },
+        "cer": {
+          "rate": 0.10252889853403604,
+          "errors": 2315,
+          "reference_length": 22579,
+          "substitutions": 841,
+          "deletions": 1131,
+          "insertions": 343,
+          "correct": 20607,
+          "utterances": 311
+        },
+        "vs_default": {
+          "wer": {
+            "points": 0.5762390951543017,
+            "ci95": [
+              0.2484946585567574,
+              0.9371281467765756
+            ]
+          },
+          "cer": {
+            "points": 0.05757562336684424,
+            "ci95": [
+              0.029442189296370845,
+              0.08819517786377089
+            ]
+          },
+          "utterances": {
+            "better": 15,
+            "same": 286,
+            "worse": 10
+          }
+        }
+      }
+    },
+    "apostrophe_keep": {
+      "adapter": {
+        "wer": {
+          "rate": 0.24488101826231323,
+          "errors": 885,
+          "reference_length": 3614,
+          "substitutions": 737,
+          "deletions": 81,
+          "insertions": 67,
+          "correct": 2796,
+          "utterances": 311
+        },
+        "cer": {
+          "rate": 0.06510474334558661,
+          "errors": 1470,
+          "reference_length": 22579,
+          "substitutions": 489,
+          "deletions": 552,
+          "insertions": 429,
+          "correct": 21538,
+          "utterances": 311
+        },
+        "vs_default": {
+          "wer": {
+            "points": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "cer": {
+            "points": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "utterances": {
+            "better": 0,
+            "same": 311,
+            "worse": 0
+          }
+        }
+      },
+      "mms300m": {
+        "wer": {
+          "rate": 0.3503043718871057,
+          "errors": 1266,
+          "reference_length": 3614,
+          "substitutions": 1034,
+          "deletions": 99,
+          "insertions": 133,
+          "correct": 2481,
+          "utterances": 311
+        },
+        "cer": {
+          "rate": 0.1005801851277736,
+          "errors": 2271,
+          "reference_length": 22579,
+          "substitutions": 750,
+          "deletions": 926,
+          "insertions": 595,
+          "correct": 20903,
+          "utterances": 311
+        },
+        "vs_default": {
+          "wer": {
+            "points": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "cer": {
+            "points": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "utterances": {
+            "better": 0,
+            "same": 311,
+            "worse": 0
+          }
+        }
+      },
+      "mms1b": {
+        "wer": {
+          "rate": 0.4377421140011068,
+          "errors": 1582,
+          "reference_length": 3614,
+          "substitutions": 1274,
+          "deletions": 136,
+          "insertions": 172,
+          "correct": 2204,
+          "utterances": 311
+        },
+        "cer": {
+          "rate": 0.12817219540280791,
+          "errors": 2894,
+          "reference_length": 22579,
+          "substitutions": 1075,
+          "deletions": 1103,
+          "insertions": 716,
+          "correct": 20401,
+          "utterances": 311
+        },
+        "vs_default": {
+          "wer": {
+            "points": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "cer": {
+            "points": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "utterances": {
+            "better": 0,
+            "same": 311,
+            "worse": 0
+          }
+        }
+      },
+      "zeroshot": {
+        "wer": {
+          "rate": 0.36137244050913114,
+          "errors": 1306,
+          "reference_length": 3614,
+          "substitutions": 1061,
+          "deletions": 168,
+          "insertions": 77,
+          "correct": 2385,
+          "utterances": 311
+        },
+        "cer": {
+          "rate": 0.10199743124141902,
+          "errors": 2303,
+          "reference_length": 22579,
+          "substitutions": 828,
+          "deletions": 1131,
+          "insertions": 344,
+          "correct": 20620,
+          "utterances": 311
+        },
+        "vs_default": {
+          "wer": {
+            "points": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "cer": {
+            "points": 0.004428894105142078,
+            "ci95": [
+              0.0,
+              0.013786375159298937
+            ]
+          },
+          "utterances": {
+            "better": 0,
+            "same": 311,
+            "worse": 0
+          }
+        }
+      }
+    }
+  },
+  "phenomena": {
+    "reference_words": 3614,
+    "reference_words_with_accent": 342,
+    "accent_only_substitutions": 77,
+    "top_accent_only_substitutions": [
+      [
+        "ogé -> oge",
+        7
+      ],
+      [
+        "téh -> teh",
+        6
+      ],
+      [
+        "éta -> eta",
+        4
+      ],
+      [
+        "dibereskeun -> dibéréskeun",
+        3
+      ],
+      [
+        "téknologi -> teknologi",
+        2
+      ],
+      [
+        "téknik -> teknik",
+        2
+      ],
+      [
+        "matéri -> materi",
+        2
+      ],
+      [
+        "néangan -> neangan",
+        2
+      ],
+      [
+        "pagawéan -> pagawean",
+        2
+      ],
+      [
+        "béda -> beda",
+        2
+      ]
+    ],
+    "filler_alignment_ops": {},
+    "raw_reference_hyphens": 54,
+    "raw_reference_uppercase_letters": 375,
+    "raw_reference_punctuation": 590
+  },
+  "examples": {
+    "lowercase": [
+      {
+        "record_id": "K08:S06:S06_T01_002.wav",
+        "raw_reference": "Sapopoé mah abdi biasana hudang, terus tuang heula upami tos lapar. Saatos éta mandi sareng siap-siap kanggo kuliah. Jadwalna teu salawasna sami, tapi seueur kagiatan nu kedah dibereskeun.",
+        "raw_prediction": "sapopoé mah abdi biasana hudang terus tuang heula upami tos lapar saatos éta mandi sareng siap siap kanggo kuliah jadwalna teu salawasna sami tapi seueur kagiatan nu kedah dibéréskeun",
+        "before": {
+          "reference": "Sapopoé mah abdi biasana hudang, terus tuang heula upami tos lapar. Saatos éta mandi sareng siap-siap kanggo kuliah. Jadwalna teu salawasna sami, tapi seueur kagiatan nu kedah dibereskeun.",
+          "prediction": "sapopoé mah abdi biasana hudang terus tuang heula upami tos lapar saatos éta mandi sareng siap siap kanggo kuliah jadwalna teu salawasna sami tapi seueur kagiatan nu kedah dibéréskeun",
+          "word_errors": 10
+        },
+        "after": {
+          "reference": "sapopoé mah abdi biasana hudang, terus tuang heula upami tos lapar. saatos éta mandi sareng siap-siap kanggo kuliah. jadwalna teu salawasna sami, tapi seueur kagiatan nu kedah dibereskeun.",
+          "prediction": "sapopoé mah abdi biasana hudang terus tuang heula upami tos lapar saatos éta mandi sareng siap siap kanggo kuliah jadwalna teu salawasna sami tapi seueur kagiatan nu kedah dibéréskeun",
+          "word_errors": 7
+        }
+      },
+      {
+        "record_id": "K08:S05:S05_T01_003.wav",
+        "raw_reference": "Sanggeus kitu, abdi mimiti gawé magang. Sok aya waé nu kudu dikerjakeun unggal poé, jadi kudu bisa ngabagi waktu. Mun geus waktuna kuliah, abdi langsung pindah fokus kana kelas.",
+        "raw_prediction": "sanggeus kitu abdi mimiti gawé magang sok aya waya nu kudu dikerjakeun unggal poé jadi kudu bisa ngabagé waktu mun geus waktuna kuliah abdi langsung pinda fokus kana kelas",
+        "before": {
+          "reference": "Sanggeus kitu, abdi mimiti gawé magang. Sok aya waé nu kudu dikerjakeun unggal poé, jadi kudu bisa ngabagi waktu. Mun geus waktuna kuliah, abdi langsung pindah fokus kana kelas.",
+          "prediction": "sanggeus kitu abdi mimiti gawé magang sok aya waya nu kudu dikerjakeun unggal poé jadi kudu bisa ngabagé waktu mun geus waktuna kuliah abdi langsung pinda fokus kana kelas",
+          "word_errors": 12
+        },
+        "after": {
+          "reference": "sanggeus kitu, abdi mimiti gawé magang. sok aya waé nu kudu dikerjakeun unggal poé, jadi kudu bisa ngabagi waktu. mun geus waktuna kuliah, abdi langsung pindah fokus kana kelas.",
+          "prediction": "sanggeus kitu abdi mimiti gawé magang sok aya waya nu kudu dikerjakeun unggal poé jadi kudu bisa ngabagé waktu mun geus waktuna kuliah abdi langsung pinda fokus kana kelas",
+          "word_errors": 9
+        }
+      },
+      {
+        "record_id": "K08:S05:S05_T03_007.wav",
+        "raw_reference": "Abdi mah resepna mun dahar bareng téh mesen sababaraha menu tuluy dibagi. Jadi nu datang teu ngan nyobaan hiji rasa hungkul, tapi bisa ngarasa suasana dahar Sunda ogé.",
+        "raw_prediction": "abdi mah resepna mundahar bareng téh meusen sababaraha men nu tuluy dibagi jadi nu datang teungan nyobaan hiji rasa wungkul tapi bisa ngarasa suasana dahar sunda ogé",
+        "before": {
+          "reference": "Abdi mah resepna mun dahar bareng téh mesen sababaraha menu tuluy dibagi. Jadi nu datang teu ngan nyobaan hiji rasa hungkul, tapi bisa ngarasa suasana dahar Sunda ogé.",
+          "prediction": "abdi mah resepna mundahar bareng téh meusen sababaraha men nu tuluy dibagi jadi nu datang teungan nyobaan hiji rasa wungkul tapi bisa ngarasa suasana dahar sunda ogé",
+          "word_errors": 13
+        },
+        "after": {
+          "reference": "abdi mah resepna mun dahar bareng téh mesen sababaraha menu tuluy dibagi. jadi nu datang teu ngan nyobaan hiji rasa hungkul, tapi bisa ngarasa suasana dahar sunda ogé.",
+          "prediction": "abdi mah resepna mundahar bareng téh meusen sababaraha men nu tuluy dibagi jadi nu datang teungan nyobaan hiji rasa wungkul tapi bisa ngarasa suasana dahar sunda ogé",
+          "word_errors": 10
+        }
+      }
+    ],
+    "default": [
+      {
+        "record_id": "K08:S05:S05_T02_009.wav",
+        "raw_reference": "Nu paling inget mah nya, waktu liburan ka luar negeri bareng kulawarga. Rasana béda pisan jeung poé biasa, sabab urang bisa jalan-jalan bari teu kaburu ku jadwal masing-masing.",
+        "raw_prediction": "nu paling inget mah nya waktu liburan kalauar negri bareng kulawarga rasana béda pisan jeung poé biasa sabab urang bisa jalan jalan bari teu kaburu ku jadwal masing masing",
+        "before": {
+          "reference": "nu paling inget mah nya, waktu liburan ka luar negeri bareng kulawarga. rasana béda pisan jeung poé biasa, sabab urang bisa jalan-jalan bari teu kaburu ku jadwal masing-masing.",
+          "prediction": "nu paling inget mah nya waktu liburan kalauar negri bareng kulawarga rasana béda pisan jeung poé biasa sabab urang bisa jalan jalan bari teu kaburu ku jadwal masing masing",
+          "word_errors": 10
+        },
+        "after": {
+          "reference": "nu paling inget mah nya waktu liburan ka luar negeri bareng kulawarga rasana béda pisan jeung poé biasa sabab urang bisa jalan jalan bari teu kaburu ku jadwal masing masing",
+          "prediction": "nu paling inget mah nya waktu liburan kalauar negri bareng kulawarga rasana béda pisan jeung poé biasa sabab urang bisa jalan jalan bari teu kaburu ku jadwal masing masing",
+          "word_errors": 3
+        }
+      },
+      {
+        "record_id": "K08:S06:S06_T02_003.wav",
+        "raw_reference": "Bapa sok tanggung jawab sareng ngurus hal-hal nu diperyogikeun kulawarga. Indung ogé perhatian, sering ngingetan hal-hal leutik améh sadayana teu hilap.",
+        "raw_prediction": "bapa sok taung jawab sareng ngurus hal hal nu diperiogikeun kulawarga indung ogé perhatian sering ngingetan hal hal leutik améh sadayana teu hilap",
+        "before": {
+          "reference": "bapa sok tanggung jawab sareng ngurus hal-hal nu diperyogikeun kulawarga. indung ogé perhatian, sering ngingetan hal-hal leutik améh sadayana teu hilap.",
+          "prediction": "bapa sok taung jawab sareng ngurus hal hal nu diperiogikeun kulawarga indung ogé perhatian sering ngingetan hal hal leutik améh sadayana teu hilap",
+          "word_errors": 9
+        },
+        "after": {
+          "reference": "bapa sok tanggung jawab sareng ngurus hal hal nu diperyogikeun kulawarga indung ogé perhatian sering ngingetan hal hal leutik améh sadayana teu hilap",
+          "prediction": "bapa sok taung jawab sareng ngurus hal hal nu diperiogikeun kulawarga indung ogé perhatian sering ngingetan hal hal leutik améh sadayana teu hilap",
+          "word_errors": 2
+        }
+      },
+      {
+        "record_id": "K08:S06:S06_T01_002.wav",
+        "raw_reference": "Sapopoé mah abdi biasana hudang, terus tuang heula upami tos lapar. Saatos éta mandi sareng siap-siap kanggo kuliah. Jadwalna teu salawasna sami, tapi seueur kagiatan nu kedah dibereskeun.",
+        "raw_prediction": "sapopoé mah abdi biasana hudang terus tuang heula upami tos lapar saatos éta mandi sareng siap siap kanggo kuliah jadwalna teu salawasna sami tapi seueur kagiatan nu kedah dibéréskeun",
+        "before": {
+          "reference": "sapopoé mah abdi biasana hudang, terus tuang heula upami tos lapar. saatos éta mandi sareng siap-siap kanggo kuliah. jadwalna teu salawasna sami, tapi seueur kagiatan nu kedah dibereskeun.",
+          "prediction": "sapopoé mah abdi biasana hudang terus tuang heula upami tos lapar saatos éta mandi sareng siap siap kanggo kuliah jadwalna teu salawasna sami tapi seueur kagiatan nu kedah dibéréskeun",
+          "word_errors": 7
+        },
+        "after": {
+          "reference": "sapopoé mah abdi biasana hudang terus tuang heula upami tos lapar saatos éta mandi sareng siap siap kanggo kuliah jadwalna teu salawasna sami tapi seueur kagiatan nu kedah dibereskeun",
+          "prediction": "sapopoé mah abdi biasana hudang terus tuang heula upami tos lapar saatos éta mandi sareng siap siap kanggo kuliah jadwalna teu salawasna sami tapi seueur kagiatan nu kedah dibéréskeun",
+          "word_errors": 1
+        }
+      }
+    ],
+    "fold_accents": [
+      {
+        "record_id": "K04:S08:S08_T02_059.wav",
+        "raw_reference": "atawa ngobrol jeung babaturan. Kadang-kadang abdi ogé resep néangan",
+        "raw_prediction": "atawa ngobrol jeung babaturan kadang kadang abdi oge resep neangan",
+        "before": {
+          "reference": "atawa ngobrol jeung babaturan kadang kadang abdi ogé resep néangan",
+          "prediction": "atawa ngobrol jeung babaturan kadang kadang abdi oge resep neangan",
+          "word_errors": 2
+        },
+        "after": {
+          "reference": "atawa ngobrol jeung babaturan kadang kadang abdi oge resep neangan",
+          "prediction": "atawa ngobrol jeung babaturan kadang kadang abdi oge resep neangan",
+          "word_errors": 0
+        }
+      },
+      {
+        "record_id": "K04:S08:S08_T03_005.wav",
+        "raw_reference": "umur kami lima taun. Ku sabab béda umur éta, aya sababaraha",
+        "raw_prediction": "numur kami lima taun kusabab beda umur eta aya sababerah",
+        "before": {
+          "reference": "umur kami lima taun ku sabab béda umur éta aya sababaraha",
+          "prediction": "numur kami lima taun kusabab beda umur eta aya sababerah",
+          "word_errors": 6
+        },
+        "after": {
+          "reference": "umur kami lima taun ku sabab beda umur eta aya sababaraha",
+          "prediction": "numur kami lima taun kusabab beda umur eta aya sababerah",
+          "word_errors": 4
+        }
+      },
+      {
+        "record_id": "K04:S08:S08_T02_037.wav",
+        "raw_reference": "béda pamadegan, tapi biasana bisa diréngsékeun ku cara",
+        "raw_prediction": "beda pamadegan tapi biasana bisa direngsekeun kucara",
+        "before": {
+          "reference": "béda pamadegan tapi biasana bisa diréngsékeun ku cara",
+          "prediction": "beda pamadegan tapi biasana bisa direngsekeun kucara",
+          "word_errors": 4
+        },
+        "after": {
+          "reference": "beda pamadegan tapi biasana bisa direngsekeun ku cara",
+          "prediction": "beda pamadegan tapi biasana bisa direngsekeun kucara",
+          "word_errors": 2
+        }
+      }
+    ],
+    "aggressive": [],
+    "no_fillers": [],
+    "hyphen_remove": [
+      {
+        "record_id": "K08:S05:S05_T02_009.wav",
+        "raw_reference": "Nu paling inget mah nya, waktu liburan ka luar negeri bareng kulawarga. Rasana béda pisan jeung poé biasa, sabab urang bisa jalan-jalan bari teu kaburu ku jadwal masing-masing.",
+        "raw_prediction": "nu paling inget mah nya waktu liburan kalauar negri bareng kulawarga rasana béda pisan jeung poé biasa sabab urang bisa jalan jalan bari teu kaburu ku jadwal masing masing",
+        "before": {
+          "reference": "nu paling inget mah nya waktu liburan ka luar negeri bareng kulawarga rasana béda pisan jeung poé biasa sabab urang bisa jalan jalan bari teu kaburu ku jadwal masing masing",
+          "prediction": "nu paling inget mah nya waktu liburan kalauar negri bareng kulawarga rasana béda pisan jeung poé biasa sabab urang bisa jalan jalan bari teu kaburu ku jadwal masing masing",
+          "word_errors": 3
+        },
+        "after": {
+          "reference": "nu paling inget mah nya waktu liburan ka luar negeri bareng kulawarga rasana béda pisan jeung poé biasa sabab urang bisa jalanjalan bari teu kaburu ku jadwal masingmasing",
+          "prediction": "nu paling inget mah nya waktu liburan kalauar negri bareng kulawarga rasana béda pisan jeung poé biasa sabab urang bisa jalan jalan bari teu kaburu ku jadwal masing masing",
+          "word_errors": 7
+        }
+      },
+      {
+        "record_id": "K08:S06:S06_T02_003.wav",
+        "raw_reference": "Bapa sok tanggung jawab sareng ngurus hal-hal nu diperyogikeun kulawarga. Indung ogé perhatian, sering ngingetan hal-hal leutik améh sadayana teu hilap.",
+        "raw_prediction": "bapa sok taung jawab sareng ngurus hal hal nu diperiogikeun kulawarga indung ogé perhatian sering ngingetan hal hal leutik améh sadayana teu hilap",
+        "before": {
+          "reference": "bapa sok tanggung jawab sareng ngurus hal hal nu diperyogikeun kulawarga indung ogé perhatian sering ngingetan hal hal leutik améh sadayana teu hilap",
+          "prediction": "bapa sok taung jawab sareng ngurus hal hal nu diperiogikeun kulawarga indung ogé perhatian sering ngingetan hal hal leutik améh sadayana teu hilap",
+          "word_errors": 2
+        },
+        "after": {
+          "reference": "bapa sok tanggung jawab sareng ngurus halhal nu diperyogikeun kulawarga indung ogé perhatian sering ngingetan halhal leutik améh sadayana teu hilap",
+          "prediction": "bapa sok taung jawab sareng ngurus hal hal nu diperiogikeun kulawarga indung ogé perhatian sering ngingetan hal hal leutik améh sadayana teu hilap",
+          "word_errors": 6
+        }
+      },
+      {
+        "record_id": "K08:S06:S06_T01_002.wav",
+        "raw_reference": "Sapopoé mah abdi biasana hudang, terus tuang heula upami tos lapar. Saatos éta mandi sareng siap-siap kanggo kuliah. Jadwalna teu salawasna sami, tapi seueur kagiatan nu kedah dibereskeun.",
+        "raw_prediction": "sapopoé mah abdi biasana hudang terus tuang heula upami tos lapar saatos éta mandi sareng siap siap kanggo kuliah jadwalna teu salawasna sami tapi seueur kagiatan nu kedah dibéréskeun",
+        "before": {
+          "reference": "sapopoé mah abdi biasana hudang terus tuang heula upami tos lapar saatos éta mandi sareng siap siap kanggo kuliah jadwalna teu salawasna sami tapi seueur kagiatan nu kedah dibereskeun",
+          "prediction": "sapopoé mah abdi biasana hudang terus tuang heula upami tos lapar saatos éta mandi sareng siap siap kanggo kuliah jadwalna teu salawasna sami tapi seueur kagiatan nu kedah dibéréskeun",
+          "word_errors": 1
+        },
+        "after": {
+          "reference": "sapopoé mah abdi biasana hudang terus tuang heula upami tos lapar saatos éta mandi sareng siapsiap kanggo kuliah jadwalna teu salawasna sami tapi seueur kagiatan nu kedah dibereskeun",
+          "prediction": "sapopoé mah abdi biasana hudang terus tuang heula upami tos lapar saatos éta mandi sareng siap siap kanggo kuliah jadwalna teu salawasna sami tapi seueur kagiatan nu kedah dibéréskeun",
+          "word_errors": 3
+        }
+      }
+    ],
+    "hyphen_keep": [
+      {
+        "record_id": "K08:S05:S05_T02_009.wav",
+        "raw_reference": "Nu paling inget mah nya, waktu liburan ka luar negeri bareng kulawarga. Rasana béda pisan jeung poé biasa, sabab urang bisa jalan-jalan bari teu kaburu ku jadwal masing-masing.",
+        "raw_prediction": "nu paling inget mah nya waktu liburan kalauar negri bareng kulawarga rasana béda pisan jeung poé biasa sabab urang bisa jalan jalan bari teu kaburu ku jadwal masing masing",
+        "before": {
+          "reference": "nu paling inget mah nya waktu liburan ka luar negeri bareng kulawarga rasana béda pisan jeung poé biasa sabab urang bisa jalan jalan bari teu kaburu ku jadwal masing masing",
+          "prediction": "nu paling inget mah nya waktu liburan kalauar negri bareng kulawarga rasana béda pisan jeung poé biasa sabab urang bisa jalan jalan bari teu kaburu ku jadwal masing masing",
+          "word_errors": 3
+        },
+        "after": {
+          "reference": "nu paling inget mah nya waktu liburan ka luar negeri bareng kulawarga rasana béda pisan jeung poé biasa sabab urang bisa jalan-jalan bari teu kaburu ku jadwal masing-masing",
+          "prediction": "nu paling inget mah nya waktu liburan kalauar negri bareng kulawarga rasana béda pisan jeung poé biasa sabab urang bisa jalan jalan bari teu kaburu ku jadwal masing masing",
+          "word_errors": 7
+        }
+      },
+      {
+        "record_id": "K08:S06:S06_T02_003.wav",
+        "raw_reference": "Bapa sok tanggung jawab sareng ngurus hal-hal nu diperyogikeun kulawarga. Indung ogé perhatian, sering ngingetan hal-hal leutik améh sadayana teu hilap.",
+        "raw_prediction": "bapa sok taung jawab sareng ngurus hal hal nu diperiogikeun kulawarga indung ogé perhatian sering ngingetan hal hal leutik améh sadayana teu hilap",
+        "before": {
+          "reference": "bapa sok tanggung jawab sareng ngurus hal hal nu diperyogikeun kulawarga indung ogé perhatian sering ngingetan hal hal leutik améh sadayana teu hilap",
+          "prediction": "bapa sok taung jawab sareng ngurus hal hal nu diperiogikeun kulawarga indung ogé perhatian sering ngingetan hal hal leutik améh sadayana teu hilap",
+          "word_errors": 2
+        },
+        "after": {
+          "reference": "bapa sok tanggung jawab sareng ngurus hal-hal nu diperyogikeun kulawarga indung ogé perhatian sering ngingetan hal-hal leutik améh sadayana teu hilap",
+          "prediction": "bapa sok taung jawab sareng ngurus hal hal nu diperiogikeun kulawarga indung ogé perhatian sering ngingetan hal hal leutik améh sadayana teu hilap",
+          "word_errors": 6
+        }
+      },
+      {
+        "record_id": "K08:S06:S06_T01_002.wav",
+        "raw_reference": "Sapopoé mah abdi biasana hudang, terus tuang heula upami tos lapar. Saatos éta mandi sareng siap-siap kanggo kuliah. Jadwalna teu salawasna sami, tapi seueur kagiatan nu kedah dibereskeun.",
+        "raw_prediction": "sapopoé mah abdi biasana hudang terus tuang heula upami tos lapar saatos éta mandi sareng siap siap kanggo kuliah jadwalna teu salawasna sami tapi seueur kagiatan nu kedah dibéréskeun",
+        "before": {
+          "reference": "sapopoé mah abdi biasana hudang terus tuang heula upami tos lapar saatos éta mandi sareng siap siap kanggo kuliah jadwalna teu salawasna sami tapi seueur kagiatan nu kedah dibereskeun",
+          "prediction": "sapopoé mah abdi biasana hudang terus tuang heula upami tos lapar saatos éta mandi sareng siap siap kanggo kuliah jadwalna teu salawasna sami tapi seueur kagiatan nu kedah dibéréskeun",
+          "word_errors": 1
+        },
+        "after": {
+          "reference": "sapopoé mah abdi biasana hudang terus tuang heula upami tos lapar saatos éta mandi sareng siap-siap kanggo kuliah jadwalna teu salawasna sami tapi seueur kagiatan nu kedah dibereskeun",
+          "prediction": "sapopoé mah abdi biasana hudang terus tuang heula upami tos lapar saatos éta mandi sareng siap siap kanggo kuliah jadwalna teu salawasna sami tapi seueur kagiatan nu kedah dibéréskeun",
+          "word_errors": 3
+        }
+      }
+    ],
+    "apostrophe_keep": []
+  }
+}

@@ -43,7 +43,8 @@ def resolve_checkpoint(path: Path) -> Path:
     path = Path(path)
     for candidate in (path / "best", path):
         if (candidate / "config.json").is_file():
-            missing = [name for name in ("model.safetensors", "vocab.json", "preprocessor_config.json")
+            weights = "adapter.safetensors" if (candidate / "base_model.json").is_file() else "model.safetensors"
+            missing = [name for name in (weights, "vocab.json", "preprocessor_config.json")
                        if not (candidate / name).is_file()]
             if missing:
                 raise FileNotFoundError(f"{candidate}: incomplete checkpoint, missing {', '.join(missing)}")

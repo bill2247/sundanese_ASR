@@ -35,6 +35,13 @@ def transcribe(loaded: LoadedModel, value) -> tuple[str, str]:
     return result.text or EMPTY_TEXT, details
 
 
+def warm_up(loaded: LoadedModel, seconds: float = 3.0, runs: int = 2) -> None:
+    """Run the model on silence so the first real request is not slowed by one-time initialization."""
+    silence = np.zeros(int(seconds * 16_000), dtype=np.float32)
+    for _ in range(runs):
+        transcribe_array(loaded, silence, 16_000, preprocess=False)
+
+
 def model_card(loaded: LoadedModel) -> str:
     info = loaded.info()
     return (
