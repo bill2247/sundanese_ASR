@@ -1,10 +1,10 @@
 # Pengenalan ucapan bahasa Sunda
 
-Sistem Automatic Speech Recognition (ASR) untuk Tugas Besar Fase 2 IF4071 Pemrosesan Ucapan, Semester 1 2026/2027. Model utama mengadaptasi MMS-1B berbasis wav2vec 2.0 dengan CTC pada korpus bahasa Sunda K04 dan K08. Checkpoint epoch ke-21 mencapai **WER 26,87%** dan **CER 7,38%** pada 311 ujaran dari tiga penutur uji. [Metrik evaluasi akhir](experiments/error_analysis/results/mms-1b-refinement/analisis/model_utama/utama-test/metrics.json)
+Sistem Automatic Speech Recognition (ASR) bahasa Sunda berbasis MMS-1B dan CTC. Model utama mengadaptasi MMS-1B berbasis wav2vec 2.0 dengan CTC pada korpus bahasa Sunda K04 dan K08. Checkpoint epoch ke-21 mencapai **WER 26,87%** dan **CER 7,38%** pada 311 ujaran dari tiga penutur uji. [Metrik evaluasi akhir](experiments/error_analysis/results/mms-1b-refinement/analisis/model_utama/utama-test/metrics.json)
 
 [![Demo MMS-1B yang menampilkan audio masukan, hasil transkripsi, dan metrik waktu](docs/figures/demo-mms-1b.gif)](docs/figures/demo-mms-1b-laporan.png)
 
-*Animasi dari Gambar 14 pada laporan proyek. Ujaran berdurasi 4,23 detik diproses dalam 28,11 detik pada CPU lokal. [Laporan proyek](https://docs.google.com/document/d/17rcI_Lb61uS7I_zDiVx5s4ywd-jhllBJAuaDWSC_leM/edit?tab=t.1zac4nyu18tl#heading=h.g1zfhkxx8hdq)*
+*Contoh antarmuka inferensi dengan keluaran transkripsi dan metrik waktu.*
 
 ## Arsitektur
 
@@ -12,11 +12,11 @@ Audio diubah menjadi mono 16 kHz. Ekstraktor konvolusional MMS-1B menghasilkan f
 
 ![Arsitektur MMS-1B dan CTC dengan alur ekstraksi fitur, Transformer, dekode greedy, dan fungsi loss pelatihan](docs/figures/arsitektur-mms-1b.png)
 
-*Diagram arsitektur pada Gambar 2 laporan proyek. [Laporan proyek](https://docs.google.com/document/d/17rcI_Lb61uS7I_zDiVx5s4ywd-jhllBJAuaDWSC_leM/edit?tab=t.1zac4nyu18tl)*
+*Alur pemrosesan audio, ekstraksi fitur, Transformer, dan dekode CTC.*
 
 ## Notebook dan dataset
 
-Eksperimen utama memakai notebook [Speech ASR 5.0](https://www.kaggle.com/code/rusminnurwadin/speech-asr-5-0/notebook). Salinan notebook dengan keluaran sel tersedia di [repo](notebooks/speech-asr%205.0.ipynb). Dua notebook pembanding tersedia di [ASR MMS-1B](https://www.kaggle.com/code/naylazahira9/asr-mms-1b) dan [Speech ASR 2.0](https://www.kaggle.com/code/rusminnurwadin/speech-asr-2-0).
+Notebook utama terdiri atas [Speech ASR 5.0](https://www.kaggle.com/code/rusminnurwadin/speech-asr-5-0/notebook) untuk pelatihan dan [evaluasi final](notebooks/asr_evaluasi_final_executed.ipynb) untuk pengukuran. Notebook Speech ASR 5.0 juga tersedia di [repo](notebooks/speech-asr%205.0.ipynb). Arsip lain di direktori `notebooks/` menjadi referensi pembanding dan riwayat eksperimen.
 
 Dataset K04 dan K08 tersedia di [Google Drive](https://drive.google.com/file/d/1oW_2kR1rMIltoDMmbys3-8f0W2HJRr-C/view?usp=sharing). Lampiran dataset pada notebook Kaggle dapat memerlukan izin akses.
 
