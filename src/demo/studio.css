@@ -1,0 +1,368 @@
+@font-face {
+    font-family: "Satoshi Web";
+    src: url("https://cdn.fontshare.com/wf/NWBQYJIM7GCZ5XWD7D26ARB3VDY55ZRT/K63EV2KZIGKLE7RANQ2U42S6SVHU5RJ7/X6XYTKIVDUW7GZTZPZNN4EUM5KH54KHF.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 300 900;
+    font-display: swap;
+}
+
+.gradio-container {
+    --font: Satoshi, "Satoshi Web", system-ui, sans-serif;
+    --studio-ink: var(--body-text-color);
+    --studio-muted: var(--body-text-color-subdued);
+    --studio-border: var(--border-color-primary);
+    --studio-panel: var(--block-background-fill);
+    --studio-field: var(--input-background-fill);
+    --studio-accent: var(--color-accent);
+    background:
+        repeating-linear-gradient(135deg, transparent 0 44px, #8cb5ce14 44px 45px,
+            transparent 45px 50px, #8cb5ce0a 50px 51px, transparent 51px 96px),
+        radial-gradient(ellipse at 50% 0%, #213e56 0%, var(--body-background-fill) 67%) !important;
+    min-height: 100vh;
+}
+
+.gradio-container main.app {
+    max-width: 1280px;
+    padding-inline: 0 !important;
+}
+
+.gradio-container main.app > .wrap {
+    max-width: 1180px;
+    margin-inline: auto;
+    padding: clamp(16px, 4vw, 52px) clamp(16px, 4vw, 48px) 36px;
+    gap: 20px;
+}
+
+#asr-hero {
+    padding: 0;
+}
+
+.asr-banner {
+    isolation: isolate;
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: center;
+    gap: 24px;
+    overflow: hidden;
+    padding: clamp(30px, 5vw, 54px) clamp(24px, 6vw, 64px);
+    border: 1px solid #516980;
+    border-radius: 24px;
+    background:
+        radial-gradient(ellipse at 100% 7%, #52637c 0%, transparent 52%),
+        linear-gradient(108deg, #172a42 5%, #234260 100%);
+    box-shadow: 0 18px 40px #070f1b66;
+}
+
+.asr-banner-copy,
+.asr-wave {
+    z-index: 1;
+}
+
+/* Diagonal bands and nested diamonds are inspired by Batik Tulis Garutan. */
+.asr-ornament {
+    --ornament-angle: -26deg;
+    position: absolute;
+    top: -37%;
+    right: -5%;
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    place-items: center;
+    pointer-events: none;
+    width: 57%;
+    height: 174%;
+    background: repeating-linear-gradient(90deg, #ebbb831a 0 1px,
+        transparent 1px 8px, #ebbb8312 8px 9px, transparent 9px 64px);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 50%);
+    transform: rotate(var(--ornament-angle));
+}
+
+.asr-ornament span {
+    position: relative;
+    width: clamp(10px, 3vw, 29px);
+    aspect-ratio: 1;
+    color: #ebbb8380;
+    border: 1px solid currentColor;
+    border-radius: 2px;
+    transform: rotate(calc(45deg - var(--ornament-angle)));
+}
+
+.asr-ornament span::before {
+    position: absolute;
+    inset: 18%;
+    border: 1px solid currentColor;
+    border-radius: 1px;
+    content: "";
+}
+
+.asr-ornament span::after {
+    position: absolute;
+    inset: 40%;
+    border-radius: 50%;
+    background: currentColor;
+    content: "";
+}
+
+.asr-ornament span:nth-child(even) {
+    color: #a5c5d267;
+}
+
+.asr-ornament span:nth-child(even)::before {
+    border-radius: 50% 0;
+}
+
+#asr-hero .asr-banner h1 {
+    margin: 0;
+    color: #f4f8fc;
+    font-family: inherit;
+    font-size: clamp(34px, 5.7vw, 72px);
+    font-weight: 700;
+    letter-spacing: -0.055em;
+    line-height: 1.02;
+}
+
+.asr-banner p {
+    margin: 16px 0 0;
+    color: #c7d8e6;
+    font-size: clamp(14px, 1.7vw, 16px);
+    line-height: 1.5;
+}
+
+.asr-wave {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: clamp(2px, 0.62vw, 8px);
+    height: 158px;
+    min-width: 0;
+    padding-inline: 8px;
+    background: radial-gradient(ellipse at 50% 50%, #13283ded 0%, transparent 72%);
+}
+
+.asr-wave::before {
+    position: absolute;
+    inset: 50% 0 auto;
+    border-top: 1px solid #b5d0e763;
+    content: "";
+}
+
+.asr-wave span {
+    z-index: 1;
+    flex: 1 1 0;
+    height: calc(var(--bar-height) * 1px);
+    border-radius: 100px;
+    background: #a0c7d9;
+}
+
+.asr-wave span:nth-child(n+9):nth-child(-n+26) {
+    background: var(--studio-accent);
+}
+
+#asr-workspace {
+    align-items: stretch;
+    gap: 18px;
+}
+
+.asr-panel {
+    min-width: 0 !important;
+    gap: 16px !important;
+    padding: clamp(20px, 3vw, 28px);
+    border: 1px solid var(--studio-border);
+    border-radius: 19px;
+    background: var(--studio-panel);
+    box-shadow: 0 12px 32px #070f1b47;
+}
+
+.asr-panel > .form {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.asr-heading {
+    padding: 0 !important;
+}
+
+.asr-heading h2 {
+    margin: 0 !important;
+    color: var(--studio-ink) !important;
+    font-size: 21px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.025em;
+}
+
+#asr-audio,
+#asr-result,
+#asr-reference,
+#asr-examples,
+#asr-metrics {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+#asr-audio {
+    min-height: 124px;
+    overflow: hidden;
+    border: 1px solid var(--studio-border);
+    border-radius: 12px;
+    background: var(--studio-field);
+    color: var(--studio-ink);
+}
+
+#asr-audio .audio-container > .wrap:has(input[type="file"]) {
+    height: 174px;
+    min-height: 174px;
+}
+
+#asr-submit {
+    min-height: 46px;
+    border-radius: 10px;
+    font-weight: 700;
+}
+
+#asr-result textarea,
+#asr-reference textarea {
+    padding: 12px 16px;
+    color: var(--studio-ink);
+    background: var(--studio-field);
+    border: 1px solid var(--studio-border);
+    border-radius: 10px;
+    box-shadow: none;
+    line-height: 1.55;
+}
+
+#asr-result textarea {
+    padding-right: 46px;
+    font-size: 16px;
+}
+
+#asr-examples input {
+    color: var(--studio-ink);
+}
+
+#asr-examples [data-testid="block-info"],
+#asr-reference [data-testid="block-info"] {
+    display: block;
+    margin: 0 0 8px;
+    padding: 0;
+    color: var(--studio-ink);
+    background: transparent;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 20px;
+}
+
+#asr-examples .container > .wrap {
+    border-color: var(--studio-border);
+    border-radius: 10px;
+}
+
+#asr-examples .wrap-inner {
+    padding: 8px 12px;
+}
+
+#asr-metrics table {
+    width: 100%;
+    margin: 0;
+    border: 1px solid var(--studio-border);
+    border-spacing: 0;
+    border-collapse: separate;
+    border-radius: 10px;
+    table-layout: fixed;
+    background: #1a3046;
+}
+
+#asr-metrics tr {
+    background: transparent;
+}
+
+#asr-metrics:is(:empty, :has(.prose:empty)) {
+    display: none;
+}
+
+#asr-metrics :is(th, td) {
+    height: auto;
+    padding-inline: clamp(5px, 1.25vw, 13px);
+    border: 0;
+    border-right: 1px solid var(--studio-border);
+    text-align: left;
+    white-space: normal;
+}
+
+#asr-metrics :is(th, td):last-child {
+    border-right: 0;
+}
+
+#asr-metrics th {
+    padding-top: 9px;
+    padding-bottom: 3px;
+    color: var(--studio-muted);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+#asr-metrics td {
+    padding-top: 0;
+    padding-bottom: 9px;
+    color: var(--studio-ink);
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+}
+
+#asr-model {
+    border: 1px solid var(--studio-border);
+    border-radius: 12px;
+    background: var(--studio-panel);
+}
+
+#asr-model code {
+    overflow-wrap: anywhere;
+}
+
+.asr-panel :focus-visible,
+#asr-model :focus-visible {
+    outline: 2px solid var(--studio-accent);
+    outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+    #asr-workspace {
+        flex-direction: column;
+    }
+
+    .asr-wave {
+        height: 120px;
+    }
+
+    .asr-wave span {
+        height: calc(var(--bar-height) * 0.75px);
+    }
+}
+
+@media (max-width: 520px) {
+    .asr-banner {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .asr-ornament {
+        right: -10%;
+        width: 67%;
+        opacity: 0.6;
+    }
+
+    .asr-wave {
+        width: min(100%, 310px);
+        height: 40px;
+        gap: 5px;
+        padding-inline: 0;
+    }
+
+    .asr-wave span {
+        height: calc(var(--bar-height) * 0.3px);
+    }
+}
