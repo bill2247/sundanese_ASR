@@ -1,6 +1,6 @@
-# Analisis inferensi MMS-1B hasil fine-tuning
+# Analisis tambahan jalur inferensi MMS-1B hasil fine-tuning
 
-Checkpoint `experiments/fine_tuning/runs/kaggle-mms-1b/best`, normalisasi `default`, dan dekode greedy CTC. Angka pada halaman ini berasal dari uji audio gabungan dan perbandingan jalur inferensi. [Evaluasi akhir pada 311 ujaran](../../../error_analysis/results/mms-1b-refinement/ringkasan_evaluasi.md)
+Checkpoint `experiments/fine_tuning/runs/kaggle-mms-1b/best`, normalisasi `default`, dan dekode greedy CTC. Halaman ini mencatat uji audio gabungan dan konsistensi jalur inferensi pada subset 40 ujaran. [Evaluasi akhir pada 311 ujaran](../../../error_analysis/results/mms-1b-refinement/ringkasan_evaluasi.md)
 
 ## Audio panjang
 
@@ -23,7 +23,7 @@ SINGLE: i mah jeung loba kenangan ti mangsek na pikeun abdi kaluwargas henteu ku
 
 | Kondisi | Ujaran | Teks identik dengan kondisi acuan | WER | CER |
 | --- | --- | --- | --- | --- |
-| Audio hasil prapemrosesan, ukuran batch 1 | - | - | 28.5% | 7.4% |
+| Audio hasil prapemrosesan, ukuran batch 1 | 40 | - | 28.5% | 7.4% |
 | Audio hasil prapemrosesan, ukuran batch 8 | 40 | 40 | 28.5% | 7.4% |
 | Audio sumber dengan prapemrosesan lengkap, ukuran batch 1 | 40 | 40 | 28.5% | 7.4% |
 

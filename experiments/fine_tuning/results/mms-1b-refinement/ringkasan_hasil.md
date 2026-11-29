@@ -8,7 +8,7 @@ Speech ASR 5.0 memilih checkpoint MMS-1B epoch ke-21. Evaluasi akhir pada 311 uj
 
 | Eksperimen | Hasil dan sumber |
 | --- | --- |
-| [E1 · Perbandingan sistem](experiments/e1_perbandingan_model.md) | Pada referensi terkoreksi, model utama mencapai WER 26,87% dan MMS-1B-All dengan adaptor Sunda hasil fine-tuning mencapai 24,49%. |
+| [E1 · Perbandingan sistem](experiments/e1_perbandingan_model.md) | Pada referensi terkoreksi, checkpoint akhir MMS-1B mencapai WER 26,87% dan CER 7,38%. Skor sistem pembanding tersedia di laporan E1. |
 | [E2 · Laju belajar](experiments/e2_laju_belajar.md) | WER validasi pada epoch ke-12 berkisar antara 50,13% dan 56,30%. Laju `3e-5` menghasilkan WER terendah. |
 | [E3 · Ekstraktor konvolusional](experiments/e3_ekstraktor.md) | Pada epoch ke-8, pembaruan ekstraktor menurunkan WER validasi sebesar 0,93 poin persentase. Profil pelatihan penuh memakai ekstraktor beku. |
 | [E4 · Jumlah data latih](experiments/e4_jumlah_data.md) | Dari 25% ke 100% data latih, WER uji terkoreksi turun 6,36 poin persentase dan CER turun 1,07 poin persentase pada epoch ke-8. |

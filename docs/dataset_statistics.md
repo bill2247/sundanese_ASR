@@ -1,10 +1,10 @@
-# Statistik korpus bahasa Sunda
+# Statistik korpus bahasa Sunda sebelum kurasi
 
 Tabel ini mendokumentasikan 2.206 ujaran korpus K04 dan K08 sebelum kurasi, berdasarkan snapshot manifest pada commit `419b725`. Jumlah 1.536 ujaran latih dan 359 ujaran validasi berasal dari pembagian awal. Setelah kurasi, Speech ASR 5.0 memakai 1.499 ujaran latih, 354 ujaran validasi, dan 311 ujaran uji. [Hasil prapemrosesan](../data/preprocessed/preprocessing_summary.json)
 
 ![Distribusi data korpus untuk set latih, validasi, dan uji](../experiments/fine_tuning/results/mms-1b-refinement/figures/01-korpus.png)
 
-*Distribusi korpus menurut pembagian data pada Speech ASR 5.0.*
+*Distribusi data yang digunakan Speech ASR 5.0 setelah kurasi. Tabel berikut mendokumentasikan korpus sumber sebelum kurasi.*
 
 Perintah berikut menghitung statistik dari versi manifest yang tersedia.
 

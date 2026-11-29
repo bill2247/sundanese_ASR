@@ -1,6 +1,6 @@
-# Evaluation report: utama
+# Analisis sensitivitas normalisasi · aggressive
 
-> Evaluasi ini menggunakan referensi uji terkoreksi. Protokol, skor pembanding, dan konteks penghitungan ulang tersedia pada [ringkasan evaluasi akhir](../../../../ringkasan_evaluasi.md).
+> Preset `aggressive` diterapkan pada prediksi dan referensi uji terkoreksi. Skor utama MMS-1B memakai preset `default`. [Laporan checkpoint akhir](../../../model_utama/utama-test/report.md)
 
 - Split: `test` (311 utterances, 3 speakers, 29.9 min)
 - Predictions: `experiments/fine_tuning/results/mms-1b-refinement/training/test.json`

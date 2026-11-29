@@ -14,8 +14,8 @@ E4 membandingkan MMS-1B pada 25%, 50%, dan 100% set latih menggunakan konfiguras
 
 WER dan CER turun secara bertahap pada validasi dan uji. Dari 25% ke 100%, WER uji berkurang 6,36 poin persentase dan CER uji berkurang 1,07 poin persentase berdasarkan skor sebelum pembulatan. Dengan jumlah epoch dan akumulasi gradien yang sama, jumlah percobaan pembaruan optimizer per epoch ikut bertambah, dari 94 menjadi 188 lalu 375. Hasil ini menggambarkan gabungan jumlah data dan langkah optimisasi pada anggaran delapan epoch.
 
-Pada referensi lama, WER uji untuk 50% dan 100% data masing-masing 41,89% dan 41,95%. Setelah referensi diperbaiki, kondisi 100% memiliki WER dan CER uji terendah di E4. Skor 29,99% dan 7,94% berasal dari checkpoint epoch ke-8. Skor utama 26,87% dan 7,38% berasal dari checkpoint epoch ke-21.
+Pada referensi terkoreksi, kondisi 100% memiliki WER dan CER uji terendah di E4, yaitu 29,99% dan 7,94% pada epoch ke-8. Evaluasi model akhir menggunakan checkpoint epoch ke-21 dengan WER 26,87% dan CER 7,38%. [Notebook evaluasi akhir](../../../../../notebooks/asr_evaluasi_final_executed.ipynb)
 
-- [Skor validasi dan uji awal](e4_data_quantity.json)
+- [Skor validasi dan arsip uji sebelum koreksi](e4_data_quantity.json)
 - [Analisis uji terkoreksi per subset](../../../../error_analysis/results/mms-1b-refinement/analisis/e4/)
 - [Notebook perbandingan referensi lama dan terkoreksi](../../../../../notebooks/asr_rescore_5_0_executed.ipynb)

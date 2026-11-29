@@ -1,6 +1,6 @@
 # E3 · Strategi ekstraktor konvolusional
 
-E3 mengukur perubahan galat validasi ketika parameter ekstraktor konvolusional MMS-1B ikut diperbarui. Kedua kondisi memakai 750 ujaran latih, 354 ujaran validasi, kosakata yang sama, dan seed 42. Skor diambil pada epoch ke-8.
+E3 mengukur perubahan galat validasi ketika parameter ekstraktor konvolusional MMS-1B ikut diperbarui. Kedua kondisi memakai 750 ujaran latih, 354 ujaran validasi, kosakata yang sama, dan seed 42. Skor diambil pada epoch ke-8. Profil yang terpilih untuk pelatihan penuh memakai ekstraktor beku.
 
 ## Rancangan
 
