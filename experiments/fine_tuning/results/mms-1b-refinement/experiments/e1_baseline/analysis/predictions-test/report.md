@@ -1,5 +1,7 @@
 # Evaluation report: predictions
 
+> Arsip Speech ASR 5.0 menggunakan referensi uji sebelum koreksi. Lihat [evaluasi pada referensi terkoreksi](../../../../../../../error_analysis/results/mms-1b-refinement/analisis/tambahan/e1_baseline-test/report.md) untuk skor akhir pada kondisi yang sama.
+
 - Split: `test` (311 utterances, 3 speakers, 29.9 min)
 - Predictions: `/kaggle/working/asr-output/mms-1b-refinement/experiments/e1_baseline/predictions/test.json`
 - Checkpoint: `facebook/mms-1b-all@3d33597edbdaaba14a8e858e2c8caa76e3cec0cd · sun`

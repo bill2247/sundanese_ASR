@@ -1,65 +1,43 @@
-# E4 — Data Quantity
+# Uji jumlah data latih dengan MMS-300M
 
-E4 compares wav2vec 2.0 CTC fine-tuning with 25%, 50%, and 100% of the
-preprocessed training split. Validation and test records remain exactly the
-same for all three conditions. The training subsets are deterministic, nested,
-and stratified by the source-scoped speaker record counts.
+Eksperimen mandiri ini menyiapkan subset 25%, 50%, dan 100% dari set latih. Subset dipilih secara deterministik dengan mempertimbangkan jumlah ujaran per penutur dan korpus. Subset yang lebih kecil menjadi bagian dari subset yang lebih besar. Set validasi dan uji sama pada ketiga kondisi. Hasil final E4 berasal dari MMS-1B pada Speech ASR 5.0. [Laporan E4](../fine_tuning/results/mms-1b-refinement/experiments/e4_jumlah_data.md)
 
-Untuk menjalankan eksperimen di Google Colab dengan GPU, buka notebook
-[`data_quantity_colab.ipynb`](data_quantity_colab.ipynb). Notebook sudah menyertakan seluruh source code eksperimen sehingga folder kode tidak perlu diunggah. Notebook membaca `preprocessed/` dan `tokenizer/` dari folder data Drive, menyalinnya ke disk lokal Colab, menjalankan tiga kondisi training, menampilkan WER/CER beserta grafik, lalu menyimpan artifacts ke `dataset/data_quantity_artifacts/`.
+![Perbandingan WER dan CER menurut proporsi data pada eksperimen final MMS-1B](../error_analysis/results/mms-1b-refinement/grafik/jumlah-data-latih.png)
 
-Untuk menjalankan seluruh eksperimen secara lokal menggunakan CPU, buka [`data_quantity_local_cpu.ipynb`](data_quantity_local_cpu.ipynb) dari root repository. Notebook memasang semua dependensi dari `requirements-fine-tuning.txt` dengan wheel CPU PyTorch dan menyimpan hasil terpisah di `artifacts_local_cpu/`.
+*Grafik E4 pada MMS-1B. Percobaan Colab MMS-300M pada halaman ini berhenti sebelum menghasilkan skor.*
 
-## Prepare manifests and artifacts
+## Menyiapkan manifest
+
+Jalankan perintah dari direktori utama repositori.
 
 ```bash
 python -m experiments.data_quantity.run
 ```
 
-This writes `artifacts/train_025pct.csv`, `artifacts/train_050pct.csv`, and
-`artifacts/train_100pct.csv`, each containing its selected train subset and the
-full fixed validation/test splits. The manifests keep audio paths resolvable
-from their own directory. `artifacts/config.json` records the seed, input hash,
-fixed holdout hashes, subset membership hashes, model, and training settings.
+Runner menulis manifest `artifacts/train_025pct.csv`, `artifacts/train_050pct.csv`, dan `artifacts/train_100pct.csv`. Masing-masing memuat subset latih terpilih beserta set validasi dan uji lengkap. Pengaturan pelatihan, seed, dan hash pembagian tersimpan pada `artifacts/config.json`. Ringkasan dan grafik memakai skor dari run yang sudah menyelesaikan evaluasi.
 
-The preparation command also creates `summary.md`, `results.json`,
-`data_quantity.svg`, and `wer_cer.svg`. WER/CER remain blank until model runs
-have completed; no illustrative values are inserted into the result table.
+## Menjalankan pelatihan
 
-## Run fine-tuning and test evaluation
+Pada Colab dengan GPU, [notebook Colab](data_quantity_colab.ipynb) membaca `preprocessed/` dan `tokenizer/` dari Google Drive. Notebook menyalin masukan ke ruang kerja lokal Colab dan menyimpan hasil di `dataset/data_quantity_artifacts/`.
 
-Create a Python 3.12 virtual environment, install
-`requirements-fine-tuning.txt`, and run all three training/evaluation
-conditions with one command:
+Untuk menjalankan di CPU lokal, gunakan [notebook CPU](data_quantity_local_cpu.ipynb) dari direktori utama repositori. Notebook memasang dependensi pada [requirements-fine-tuning.txt](../../requirements-fine-tuning.txt) dan menyimpan hasil ke `artifacts_local_cpu/`.
+
+Untuk menjalankan pelatihan dan evaluasi dari terminal, gunakan Python 3.12.
 
 ```bash
 bash experiments/data_quantity/run_experiment.sh
 ```
 
-The wrapper uses `.venv/` and downloads the pinned `facebook/mms-300m`
-checkpoint if it is not cached. Set `ALLOW_MODEL_DOWNLOAD=0` to run offline;
-the checkpoint must then already be available in the Hugging Face cache. Set
-`PYTHON_BIN` or `VENV_DIR` to choose another Python 3.12 executable or
-virtualenv path.
+Skrip menggunakan `.venv/` dan mengunduh revisi `facebook/mms-300m` yang ditetapkan proyek apabila checkpoint belum tersedia. Gunakan `ALLOW_MODEL_DOWNLOAD=0` untuk menjalankan dengan checkpoint yang sudah tersedia di cache Hugging Face. Gunakan `PYTHON_BIN` atau `VENV_DIR` untuk mengganti executable Python atau direktori lingkungan virtual.
 
-Each condition trains with identical model, tokenizer, seed, epochs, batch
-size, accumulation, learning rate, and feature encoder settings. The test
-command evaluates all conditions on the unchanged test set. Logs and outputs
-are stored under `artifacts/runs/<condition>/`.
-
-Additional options are passed to `run.py`, for example:
+Opsi tambahan diteruskan ke `run.py`. Perintah berikut, misalnya, memakai CUDA dan tiga epoch untuk setiap kondisi.
 
 ```bash
 bash experiments/data_quantity/run_experiment.sh --epochs 3 --device cuda
 ```
 
-Change the shared training seed, epoch count, or other hyperparameters with
-the matching command-line options. Keep those options fixed when comparing
-data quantities.
+Samakan konfigurasi model, tokenizer, jadwal, dan seed pada ketiga kondisi. Log dan keluaran dari skrip tersimpan di `artifacts/runs/<condition>/`.
 
-## Current run status
+## Catatan percobaan Colab
 
-The latest Colab run failed in the 25% condition because a referenced audio
-file was not 16 kHz mono PCM16. The 50% and 100% subsets were prepared but not
-trained; WER/CER are unavailable. See [`analysis_report.md`](analysis_report.md)
-for the run analysis and the required audio preprocessing fix.
+Percobaan 29 November 2026 berhenti saat memuat audio pada kondisi 25%. Kondisi 50% dan 100% mencapai tahap persiapan subset. [Diagnosis dan format masukan yang diperlukan](analysis_report.md)
