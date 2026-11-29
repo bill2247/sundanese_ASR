@@ -11,7 +11,7 @@ E1 membandingkan checkpoint akhir MMS-1B dengan tiga sistem pada 311 ujaran uji 
 
 ![Perbandingan WER dan CER empat sistem pada referensi uji terkoreksi](../../../../error_analysis/results/mms-1b-refinement/grafik/07-perbandingan-model.png)
 
-*Gambar 1. Keempat sistem dinilai dengan manifest uji dan aturan normalisasi yang sama.*
+*Gambar 1. Warna menandai checkpoint MMS-1B yang digunakan pada laporan proyek. Sistem pembanding ditampilkan dalam abu-abu.*
 
 Model utama memakai checkpoint epoch ke-21 yang dipilih melalui validasi. WER-nya 9,27 poin persentase lebih rendah daripada sistem zero-shot dengan adaptor Sunda bawaan. MMS-1B-All yang diadaptasi lebih lanjut menghasilkan skor terendah pada tabel ini. Hasil tersebut membandingkan sistem secara keseluruhan. Bobot awal, bagian model yang dilatih, dan anggaran pelatihan berbeda antarsistem.
 
