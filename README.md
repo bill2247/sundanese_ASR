@@ -1,6 +1,6 @@
 # Pengenalan ucapan bahasa Sunda
 
-Sistem Automatic Speech Recognition (ASR) bahasa Sunda berbasis MMS-1B dan CTC. Model utama mengadaptasi MMS-1B berbasis wav2vec 2.0 dengan CTC pada korpus bahasa Sunda K04 dan K08. Checkpoint epoch ke-21 mencapai **WER 26,87%** dan **CER 7,38%** pada 311 ujaran dari tiga penutur uji. [Metrik evaluasi akhir](experiments/error_analysis/results/mms-1b-refinement/analisis/model_utama/utama-test/metrics.json)
+Sistem pengenalan ucapan otomatis (ASR) ini mengadaptasi MMS-1B berbasis wav2vec 2.0 dengan *Connectionist Temporal Classification* (CTC) pada korpus bahasa Sunda K04 dan K08. Checkpoint epoch ke-21 mencapai **WER 26,87%** dan **CER 7,38%** pada 311 ujaran dari tiga penutur uji dengan referensi terkoreksi. WER dan CER masing-masing mengukur tingkat kesalahan kata dan karakter. [Metrik evaluasi akhir](experiments/error_analysis/results/mms-1b-refinement/analisis/model_utama/utama-test/metrics.json)
 
 [![Demo MMS-1B yang menampilkan audio masukan, hasil transkripsi, dan metrik waktu](docs/figures/demo-mms-1b.gif)](docs/figures/demo-mms-1b-laporan.png)
 
@@ -16,7 +16,11 @@ Audio diubah menjadi mono 16 kHz. Ekstraktor konvolusional MMS-1B menghasilkan f
 
 ## Notebook dan dataset
 
-Notebook utama terdiri atas [Speech ASR 5.0](https://www.kaggle.com/code/rusminnurwadin/speech-asr-5-0/notebook) untuk pelatihan dan [evaluasi final](notebooks/asr_evaluasi_final_executed.ipynb) untuk pengukuran. Notebook Speech ASR 5.0 juga tersedia di [repo](notebooks/speech-asr%205.0.ipynb). Arsip lain di direktori `notebooks/` menjadi referensi pembanding dan riwayat eksperimen.
+| Notebook | Isi |
+| --- | --- |
+| [Speech ASR 5.0](notebooks/speech-asr%205.0.ipynb) | Persiapan data, seleksi konfigurasi, pelatihan, dan hasil awal Kaggle. [Versi Kaggle](https://www.kaggle.com/code/rusminnurwadin/speech-asr-5-0/notebook) |
+| [Evaluasi akhir](notebooks/asr_evaluasi_final_executed.ipynb) | Skor pada referensi terkoreksi, analisis kesalahan, grafik E1 sampai E5, dan contoh ujaran. |
+| [Evaluasi ulang referensi](notebooks/asr_rescore_5_0_executed.ipynb) | Perbandingan skor sebelum dan sesudah koreksi pada prediksi yang sama. |
 
 Dataset K04 dan K08 tersedia di [Google Drive](https://drive.google.com/file/d/1oW_2kR1rMIltoDMmbys3-8f0W2HJRr-C/view?usp=sharing). Lampiran dataset pada notebook Kaggle dapat memerlukan izin akses.
 
@@ -41,11 +45,11 @@ python -m src.demo.app \
   --device auto
 ```
 
-Buka `http://127.0.0.1:7860`. Unggah berkas WAV, rekam dari mikrofon, atau pilih contoh data uji dari arsip model. Demo menampilkan transkripsi, durasi audio, waktu inferensi, dan *real-time factor* (RTF). Untuk memakai referensi uji yang telah dikoreksi, jalankan preprocessing dan gunakan `--manifest data/preprocessed/preprocessed_manifest.csv`.
+Buka `http://127.0.0.1:7860`. Unggah berkas WAV, rekam dari mikrofon, atau pilih contoh data uji dari arsip model. Demo menampilkan transkripsi, durasi audio, waktu inferensi, dan *real-time factor* (RTF). Arsip model mengikuti referensi run Kaggle. Untuk menampilkan referensi terkoreksi bersama audio, jalankan prapemrosesan dari manifest proyek dan gunakan `--manifest data/preprocessed/preprocessed_manifest.csv`.
 
 ## Data
 
-Korpus sumber memuat 2.206 ujaran dari 21 penutur dengan total durasi 3,56 jam. Penutur pada ketiga set terpisah. Manifest, metadata, dan hasil kurasi tersedia di `data/`. [Inventaris korpus](docs/dataset_inventory.md) dan [statistik dataset](docs/dataset_statistics.md)
+Korpus sumber memuat 2.206 ujaran dari 21 penutur dengan total durasi 3,56 jam. Setelah kurasi, tersisa 2.164 ujaran. Set latih, validasi, dan uji memiliki penutur yang terpisah. [Inventaris korpus](docs/dataset_inventory.md) · [Statistik korpus sebelum kurasi](docs/dataset_statistics.md) · [Ringkasan prapemrosesan](data/preprocessed/preprocessing_summary.json)
 
 | Set | Ujaran setelah kurasi | Penutur |
 | --- | ---: | ---: |
@@ -63,20 +67,22 @@ python -m src.preprocessing.preprocess_pipeline
 
 ## Hasil eksperimen
 
-| Sistem pada 311 ujaran uji | WER | CER |
-| --- | ---: | ---: |
-| **MMS-1B, checkpoint utama** | **26,87%** | **7,38%** |
-| MMS-1B-All dengan adaptor Sunda, zero-shot | 36,14% | 10,20% |
-| MMS-300M hasil fine-tuning | 35,03% | 10,06% |
-| MMS-1B-All dengan adaptor Sunda hasil fine-tuning | 24,49% | 6,51% |
+Evaluasi akhir memasangkan prediksi tersimpan dengan referensi berdasarkan ID rekaman. Penyelarasan 157 transkripsi K04:S08 mengubah skor checkpoint yang sama dari **39,40% WER dan 21,21% CER** menjadi **26,87% WER dan 7,38% CER**. [Daftar koreksi](data/curation/s08_realignment.csv) · [Ringkasan evaluasi akhir](experiments/error_analysis/results/mms-1b-refinement/ringkasan_evaluasi.md)
 
-Evaluasi akhir memakai prediksi tersimpan dan referensi uji yang telah diselaraskan kembali pada 157 ujaran K04:S08. Skor awal 39,40% WER dan 21,21% CER tercatat di arsip run Kaggle. [Koreksi referensi](data/curation/s08_realignment.csv), [ringkasan evaluasi akhir](experiments/error_analysis/results/mms-1b-refinement/ringkasan_evaluasi.md), dan [arsip run Kaggle](experiments/fine_tuning/results/mms-1b-refinement/README.md)
+![WER dan CER empat sistem pada 311 ujaran uji dengan referensi terkoreksi](experiments/error_analysis/results/mms-1b-refinement/grafik/07-perbandingan-model.png)
 
-- **E1 sampai E5** mencakup perbandingan sistem, laju belajar, strategi ekstraktor, jumlah data latih, dan normalisasi transkripsi. [Ringkasan dan grafik evaluasi](experiments/error_analysis/results/mms-1b-refinement/). Laporan khusus [E2](experiments/fine_tuning/results/mms-1b-refinement/experiments/e2_laju_belajar.md) dan [E3](experiments/fine_tuning/results/mms-1b-refinement/experiments/e3_ekstraktor.md) menjelaskan rancangan dan keputusan seleksi.
-- **E6** pada laporan mengukur latensi MMS-300M pada CUDA untuk seluruh 311 ujaran uji. [Laporan E6](experiments/fine_tuning/results/mms-1b-refinement/experiments/e6_efisiensi_inferensi.md) menjelaskan acuan laporan dan benchmark lokal pelengkap.
-- **Reproduksi pelatihan** memakai konfigurasi serta checkpoint yang dipilih berdasarkan validasi. [Panduan MMS-1B](docs/mms_refinement.md) dan [riwayat pelatihan](experiments/fine_tuning/results/mms-1b-refinement/training/history.json)
+*Perbandingan model dengan normalisasi `default` pada manifest uji yang sama.*
 
-Hitung ulang WER dan CER model utama dari prediksi tersimpan. Perintah berikut memakai manifest repositori dan dapat dijalankan tanpa bobot model atau GPU.
+| Eksperimen | Temuan |
+| --- | --- |
+| [E1 · Perbandingan sistem](experiments/fine_tuning/results/mms-1b-refinement/experiments/e1_perbandingan_model.md) | MMS-1B utama memperoleh WER 26,87%. MMS-1B-All dengan adaptor Sunda hasil fine-tuning memperoleh WER terendah, 24,49%, di antara empat sistem. |
+| [E2 · Laju belajar](experiments/fine_tuning/results/mms-1b-refinement/experiments/e2_laju_belajar.md) | Laju backbone `3e-5` menghasilkan WER validasi terendah pada epoch ke-12, yaitu 50,13%. |
+| [E3 · Ekstraktor konvolusional](experiments/fine_tuning/results/mms-1b-refinement/experiments/e3_ekstraktor.md) | Pembaruan ekstraktor menurunkan WER validasi dari 52,39% menjadi 51,47% pada epoch ke-8. Profil terpilih untuk pelatihan penuh memakai ekstraktor beku. |
+| [E4 · Jumlah data latih](experiments/fine_tuning/results/mms-1b-refinement/experiments/e4_jumlah_data.md) | WER uji terkoreksi pada epoch ke-8 turun dari 36,36% dengan 25% data menjadi 29,99% dengan 100% data. |
+| [E5 · Normalisasi transkripsi](experiments/fine_tuning/results/mms-1b-refinement/experiments/e5_normalisasi_transkripsi.md) | Preset `default` menghasilkan WER 26,87%. Penghapusan diakritik mengubah skor menjadi 24,79% pada prediksi yang sama. |
+| [E6 · Efisiensi inferensi](experiments/fine_tuning/results/mms-1b-refinement/experiments/e6_efisiensi_inferensi.md) | MMS-300M pada Tesla T4 mencapai median latensi 0,071 detik dan median RTF 0,017 pada 311 ujaran dengan ukuran batch 1. |
+
+Hitung ulang WER dan CER model utama dari prediksi tersimpan. Perintah berikut memakai manifest terkoreksi di repositori dan dapat dijalankan tanpa bobot model atau GPU. Pipeline pelatihan tersedia pada [panduan Speech ASR 5.0](docs/mms_refinement.md).
 
 ```sh
 python -m src.evaluation.evaluate \
@@ -100,7 +106,7 @@ python -m src.evaluation.evaluate \
 python -m tests.run
 ```
 
-Pengujian otomatis memakai model kecil berbobot acak. Evaluasi proyek memakai satu pembagian data dengan tiga penutur uji, sehingga skor sensitif terhadap karakteristik penutur tersebut. Pengukuran latensi MMS-1B berlaku untuk konfigurasi perangkat dan ujaran yang diukur.
+Pengujian otomatis memakai model kecil berbobot acak. Evaluasi proyek memakai satu pembagian data dengan tiga penutur uji, sehingga skor sensitif terhadap karakteristik penutur tersebut. Setiap pengukuran latensi berlaku untuk checkpoint, perangkat, dan masukan yang diuji.
 
 ## Referensi
 

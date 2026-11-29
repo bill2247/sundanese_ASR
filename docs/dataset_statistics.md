@@ -1,7 +1,12 @@
-# Statistik Dataset Sundanese ASR
+# Statistik korpus bahasa Sunda
 
-Laporan ini dihasilkan secara deterministik oleh `src/data/dataset_statistics.py`.
-Jalankan ulang setelah manifest berubah:
+Tabel ini mendokumentasikan 2.206 ujaran korpus K04 dan K08 sebelum kurasi, berdasarkan snapshot manifest pada commit `419b725`. Jumlah 1.536 ujaran latih dan 359 ujaran validasi berasal dari pembagian awal. Setelah kurasi, Speech ASR 5.0 memakai 1.499 ujaran latih, 354 ujaran validasi, dan 311 ujaran uji. [Hasil prapemrosesan](../data/preprocessed/preprocessing_summary.json)
+
+![Distribusi data korpus untuk set latih, validasi, dan uji](../experiments/fine_tuning/results/mms-1b-refinement/figures/01-korpus.png)
+
+*Distribusi korpus menurut pembagian data pada Speech ASR 5.0.*
+
+Perintah berikut menghitung statistik dari versi manifest yang tersedia.
 
 ```bash
 python -m src.data.dataset_statistics
@@ -12,7 +17,7 @@ python -m src.data.dataset_statistics
 | Ukuran | Hasil |
 | --- | --- |
 | Ujaran | 2206 |
-| Speaker source-scoped | 21 |
+| Penutur dengan ID per sumber | 21 |
 | Total durasi | 12,826.05 detik (3.56 jam) |
 | Median durasi ujaran | 5.39 detik |
 | P90 durasi ujaran | 10.77 detik |
@@ -22,22 +27,22 @@ python -m src.data.dataset_statistics
 
 ## Distribusi menurut sumber
 
-| Sumber | Ujaran | Speaker | Durasi total (detik) | Median durasi (detik) | Median kata | Coverage pitch |
+| Sumber | Ujaran | Penutur | Durasi total (detik) | Median durasi (detik) | Median kata | Cakupan F0 |
 | --- | --- | --- | --- | --- | --- | --- |
 | K04 | 1456 | 11 | 5,836.84 | 4.20 | 7 | 97.1% |
 | K08 | 750 | 10 | 6,989.20 | 9.15 | 17 | 98.9% |
 
-## Distribusi menurut split
+## Distribusi menurut pembagian data
 
-| Split | Ujaran | Speaker | Durasi total (detik) | Median durasi (detik) | Median kata | Median pitch (Hz) | Coverage pitch |
+| Split | Ujaran | Penutur | Durasi total (detik) | Median durasi (detik) | Median kata | Median pitch (Hz) | Cakupan F0 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | test | 311 | 3 | 1,793.52 | 4.23 | 8 | 150.70 | 99.0% |
 | train | 1536 | 14 | 8,784.63 | 5.49 | 9 | 147.47 | 97.7% |
 | validation | 359 | 4 | 2,247.90 | 5.39 | 10 | 137.67 | 96.7% |
 
-## Distribusi sumber di tiap split
+## Distribusi korpus pada setiap set
 
-| Sumber | Split | Ujaran | Speaker | Durasi total (detik) |
+| Sumber | Split | Ujaran | Penutur | Durasi total (detik) |
 | --- | --- | --- | --- | --- |
 | K04 | test | 183 | 1 | 592.64 |
 | K04 | train | 1044 | 8 | 4,197.59 |
@@ -48,7 +53,7 @@ python -m src.data.dataset_statistics
 
 ## Panjang transkrip
 
-Panjang dihitung setelah whitespace di tepi dibuang; kata dipisahkan berdasarkan whitespace dan karakter dihitung sebagai code point Unicode.
+Panjang dihitung setelah spasi di awal dan akhir dibuang. Pemisah spasi membatasi kata dan setiap titik kode Unicode dihitung sebagai satu karakter.
 
 | Kelompok | Ujaran | Rerata kata | P50 kata | P90 kata | Rerata karakter | P50 karakter | P90 karakter |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -72,15 +77,15 @@ Panjang dihitung setelah whitespace di tepi dibuang; kata dipisahkan berdasarkan
 | Referensi annotation yang dipetakan ulang | 14 |
 | Error pembacaan fitur audio | 0 |
 
-## Strategi split dan keterbatasan
+## Strategi pembagian data dan keterbatasan
 
-Split memakai seed `42` dan rasio target train 70.0%, validation 15.0%, test 15.0%. Speaker diperlakukan sebagai unit utuh; rasio jumlah ujaran aktual dapat berbeda dari rasio target karena jumlah speaker terbatas.
-Pitch adalah estimasi F0 kasar dari beberapa frame audio untuk memeriksa/menyeimbangkan distribusi, bukan analisis fonetik. Durasi diambil dari header WAV pada proses split.
+Pembagian memakai seed `42` dengan target 70% latih, 15% validasi, dan 15% uji. Seluruh ujaran seorang penutur masuk ke set yang sama. Jumlah penutur yang terbatas membuat proporsi ujaran aktual dapat berbeda dari target.
+Estimasi frekuensi dasar (F0) dari beberapa kerangka audio digunakan untuk memeriksa distribusi. Durasi diambil dari header WAV.
 
-## Input dan reproduksibilitas
+## Sumber snapshot statistik
 
-- Canonical manifest: `data/processed/canonical_manifest.csv` (SHA-256 `df6a9344edf778880d18a7369d85d8ebd90a3f396bca8ac2dc733c51861ad461`).
-- Split manifest: `data/splits/manifest.csv` (SHA-256 `4b37a50e8af2b02ab1fcca8592d821f2ff86546e1e3eeeab8802f863d10ea7f0`).
-- Merge report: `data/processed/merge_report.json`.
-- Split report: `data/splits/split_report.json`.
-- Kesesuaian hash manifest kanonis dengan input split: sesuai.
+- Manifest kanonis: `data/processed/canonical_manifest.csv` (SHA-256 `df6a9344edf778880d18a7369d85d8ebd90a3f396bca8ac2dc733c51861ad461`).
+- Manifest pembagian data: `data/splits/manifest.csv` (SHA-256 `4b37a50e8af2b02ab1fcca8592d821f2ff86546e1e3eeeab8802f863d10ea7f0`).
+- Laporan penggabungan: `data/processed/merge_report.json`.
+- Laporan pembagian data: `data/splits/split_report.json`.
+- Hash manifest kanonis cocok dengan masukan pembagian pada snapshot tersebut.
