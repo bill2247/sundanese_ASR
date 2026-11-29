@@ -1,5 +1,5 @@
 {
-  "device": "CPU Apple M4 dengan empat thread PyTorch",
+  "device": "CPU lokal dengan empat thread PyTorch",
   "cases": [
     {
       "id": "K04:S08:S08_T02_008.wav",

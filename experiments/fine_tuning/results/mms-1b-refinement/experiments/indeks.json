@@ -7,11 +7,13 @@
   "E2": {
     "label": "Laju belajar",
     "artifact": "e2_e3.json",
+    "report": "e2_laju_belajar.md",
     "complete": true
   },
   "E3": {
     "label": "Ekstraktor konvolusional",
     "artifact": "e2_e3.json",
+    "report": "e3_ekstraktor.md",
     "complete": true
   },
   "E4": {

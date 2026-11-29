@@ -3,8 +3,8 @@
 | Eksperimen | Keluaran | Status |
 | --- | --- | --- |
 | ASR siap pakai dan adaptasi | perbandingan_berpasangan.json | Lengkap |
-| Laju belajar | e2_e3.json | Lengkap |
-| Ekstraktor konvolusional | e2_e3.json | Lengkap |
+| Laju belajar | [e2_e3.json](experiments/e2_e3.json), [laporan E2](experiments/e2_laju_belajar.md) | Lengkap |
+| Ekstraktor konvolusional | [e2_e3.json](experiments/e2_e3.json), [laporan E3](experiments/e3_ekstraktor.md) | Lengkap |
 | Jumlah data latih | e4_data_quantity.json | Lengkap |
 | Normalisasi transkripsi | e5_normalization.json | Lengkap |
 

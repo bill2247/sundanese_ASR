@@ -1,8 +1,8 @@
-# Protokol awal pelatihan MMS-1B
+# Protokol pembanding MMS-1B
 
 Dokumen ini mencatat protokol prototipe. Pelatihan model utama pada laporan mengikuti [protokol Speech ASR 5.0](mms_refinement.md).
 
-Notebook `asr_mms_1b_final.ipynb` menerima `sundanese_asr_mms_1b.zip` dan `dataset.zip` yang memuat K04 dan K08. Aktifkan GPU dan akses internet untuk mengunduh checkpoint pralatih, lalu jalankan semua sel dalam satu sesi. Notebook mengekstrak arsip dan menyimpan keluaran melalui direktori `asr-output`. MMS-1B-All diunduh ke direktori sementara untuk inferensi.
+Notebook pembanding [ASR MMS-1B](https://www.kaggle.com/code/naylazahira9/asr-mms-1b) menerima `sundanese_asr_mms_1b.zip` dan `dataset.zip` yang memuat K04 dan K08. Notebook ini menjadi alternatif pertama. Eksperimen utama memakai [Speech ASR 5.0](https://www.kaggle.com/code/rusminnurwadin/speech-asr-5-0/notebook), sedangkan alternatif kedua adalah [Speech ASR 2.0](https://www.kaggle.com/code/rusminnurwadin/speech-asr-2-0). Dataset tersedia di [Google Drive](https://drive.google.com/file/d/1oW_2kR1rMIltoDMmbys3-8f0W2HJRr-C/view?usp=sharing). Aktifkan GPU dan akses internet untuk mengunduh checkpoint pralatih, lalu jalankan semua sel dalam satu sesi. Notebook mengekstrak arsip dan menyimpan keluaran melalui direktori `asr-output`. MMS-1B-All diunduh ke direktori sementara untuk inferensi.
 
 Konfigurasi bawaan menjalankan seluruh eksperimen. Tuning memakai sembilan kandidat dengan tiga epoch, 256 ujaran latih, dan 192 ujaran validasi per kandidat. Pelatihan utama serta pembanding jumlah data masing-masing menjalani sepuluh epoch dan dinilai pada set validasi lengkap. Pada sistem dengan dua GPU CUDA, pelatihan pembanding berjalan berurutan di GPU kedua bersamaan dengan pelatihan utama di GPU pertama. Durasi bergantung pada perangkat, unduhan, dan penyimpanan. Checkpoint terbaik dan riwayat epoch disimpan. Gunakan `SAVE_TRAINING_STATE = True` jika status optimizer diperlukan untuk melanjutkan training di ruang kerja yang sama.
 
@@ -38,4 +38,4 @@ python -m src.demo.app --checkpoint asr-inference/best --manifest asr-inference/
 
 Rujukan dan versi model dicantumkan pada notebook dan metadata run. Checkpoint [MMS-1B](https://huggingface.co/facebook/mms-1b) dan [MMS-1B-All](https://huggingface.co/facebook/mms-1b-all) dirilis dengan lisensi CC BY-NC 4.0.
 
-Tautan korpus Fase 1 K04 dan K08 perlu dicantumkan pada pengumpulan. Cantumkan tautan checkpoint jika arsip inferensi disimpan terpisah. Sertakan laporan dan materi presentasi serta pastikan pengajar dapat membuka [repositori proyek](https://github.com/bill2247/sundanese_ASR).
+Korpus Fase 1 K04 dan K08 tersedia di [Google Drive](https://drive.google.com/file/d/1oW_2kR1rMIltoDMmbys3-8f0W2HJRr-C/view?usp=sharing). Output model dan arsip inferensi tersedia pada [output Speech ASR 5.0](https://www.kaggle.com/code/rusminnurwadin/speech-asr-5-0/output). Sertakan laporan dan materi presentasi serta pastikan pengajar dapat membuka [repositori proyek](https://github.com/bill2247/sundanese_ASR).

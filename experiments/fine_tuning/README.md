@@ -94,7 +94,7 @@ Kosakata CTC berisi 29 token yang dibangun dari set latih. Pengujian otomatis me
 
 ### Pilot lokal dengan wav2vec2-base
 
-E2 membandingkan learning rate `1e-4`, `3e-5`, dan `1e-5` dengan feature encoder dalam kondisi _frozen_. E3 membandingkan feature encoder _frozen_ dan _unfrozen_ menggunakan learning rate terbaik dari E2. Eksperimen pilot menggunakan 48 rekaman training dan 24 validation, seed 42, dua epoch, batch size 1, gradient accumulation 4, serta Apple MPS.
+E2 membandingkan learning rate `1e-4`, `3e-5`, dan `1e-5` dengan feature encoder dalam kondisi _frozen_. E3 membandingkan feature encoder _frozen_ dan _unfrozen_ menggunakan learning rate terbaik dari E2. Eksperimen pilot menggunakan 48 rekaman training dan 24 validation, seed 42, dua epoch, batch size 1, serta gradient accumulation 4 pada perangkat dengan MPS.
 
 | Eksperimen | Learning rate | Feature encoder | Epoch | Training loss | Validation loss | Validation WER | Validation CER |
 | ---------- | ------------: | --------------- | ----: | ------------: | --------------: | -------------: | -------------: |

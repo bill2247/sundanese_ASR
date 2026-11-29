@@ -1,6 +1,8 @@
-# Hasil E6: efisiensi inference
+# Benchmark tambahan efisiensi inferensi
 
-Checkpoint `experiments/fine_tuning/runs/full/smoke/best` pada AMD Ryzen 7 8840HS w/ Radeon 780M Graphics (cpu, 8 thread PyTorch, torch 2.7.1+cpu, Windows-10-10.0.26100-SP0). Warm-up 3 kali, 5 pengulangan per pengukuran. Waktu memuat model: 0.04 detik.
+Laporan final melaporkan E6 pada MMS-300M dengan CUDA. Berkas ini menyimpan hasil benchmark tambahan untuk pemeriksaan. Angka pada laporan final menjadi acuan utama.
+
+Checkpoint `experiments/fine_tuning/runs/full/smoke/best` pada perangkat lokal dengan CPU dan 8 thread PyTorch. Warm-up 3 kali, 5 pengulangan per pengukuran. Waktu memuat model: 0,04 detik.
 
 ## Latensi dan RTF per durasi (batch size 1)
 

@@ -12,7 +12,7 @@
     "feat_extract_norm": "group"
   },
   "environment": {
-    "processor": "AMD Ryzen 7 8840HS w/ Radeon 780M Graphics",
+    "processor": "CPU lokal",
     "platform": "Windows-10-10.0.26100-SP0",
     "python": "3.11.9",
     "torch": "2.7.1+cpu",

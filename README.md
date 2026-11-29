@@ -72,8 +72,8 @@ python -m src.preprocessing.preprocess_pipeline
 
 Evaluasi akhir memakai prediksi tersimpan dan referensi uji yang telah diselaraskan kembali pada 157 ujaran K04:S08. Skor awal 39,40% WER dan 21,21% CER tercatat di arsip run Kaggle. [Koreksi referensi](data/curation/s08_realignment.csv), [ringkasan evaluasi akhir](experiments/error_analysis/results/mms-1b-refinement/ringkasan_evaluasi.md), dan [arsip run Kaggle](experiments/fine_tuning/results/mms-1b-refinement/README.md)
 
-- **E1 sampai E5** mencakup perbandingan sistem, laju belajar, strategi ekstraktor, jumlah data latih, dan normalisasi transkripsi. [Ringkasan dan grafik evaluasi](experiments/error_analysis/results/mms-1b-refinement/)
-- **E6** mengukur latensi MMS-1B pada tiga ujaran di CPU Apple M4 dengan empat thread PyTorch. Setiap ujaran diukur dua kali setelah satu pemanasan. [Hasil pengukuran MMS-1B](experiments/inference_efficiency/results/mms-1b-apple-m4.json)
+- **E1 sampai E5** mencakup perbandingan sistem, laju belajar, strategi ekstraktor, jumlah data latih, dan normalisasi transkripsi. [Ringkasan dan grafik evaluasi](experiments/error_analysis/results/mms-1b-refinement/). Laporan khusus [E2](experiments/fine_tuning/results/mms-1b-refinement/experiments/e2_laju_belajar.md) dan [E3](experiments/fine_tuning/results/mms-1b-refinement/experiments/e3_ekstraktor.md) menjelaskan rancangan dan keputusan seleksi.
+- **E6** pada laporan mengukur latensi MMS-300M pada CUDA untuk seluruh 311 ujaran uji. [Ringkasan benchmark E6](experiments/inference_efficiency/results/summary.md) mencatat hasil pengukuran yang tersedia di repositori.
 - **Reproduksi pelatihan** memakai konfigurasi serta checkpoint yang dipilih berdasarkan validasi. [Panduan MMS-1B](docs/mms_refinement.md) dan [riwayat pelatihan](experiments/fine_tuning/results/mms-1b-refinement/training/history.json)
 
 Hitung ulang WER dan CER model utama dari prediksi tersimpan. Perintah berikut memakai manifest repositori dan dapat dijalankan tanpa bobot model atau GPU.
