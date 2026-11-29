@@ -1,10 +1,10 @@
-# Benchmark tambahan efisiensi inferensi
+# Pengukuran tambahan wav2vec2-base pada CPU
 
-Laporan final melaporkan E6 pada MMS-300M dengan CUDA. Berkas ini menyimpan hasil benchmark tambahan untuk pemeriksaan. Angka pada laporan final menjadi acuan utama.
+Pengukuran ini menggunakan checkpoint lokal dan protokol di bawah. Hasil utama E6 menggunakan MMS-300M pada GPU Tesla T4. [Laporan E6](../../../fine_tuning/results/mms-1b-refinement/experiments/e6_efisiensi_inferensi.md)
 
-Checkpoint `experiments/fine_tuning/runs/full/smoke/best` pada perangkat lokal dengan CPU dan 8 thread PyTorch. Warm-up 3 kali, 5 pengulangan per pengukuran. Waktu memuat model: 0,04 detik.
+Checkpoint `experiments/fine_tuning/runs/full/smoke/best` pada perangkat lokal dengan CPU dan 8 thread PyTorch. Setiap pengukuran memakai tiga kali pemanasan dan lima pengulangan. Waktu pemuatan model adalah 0,04 detik.
 
-## Latensi dan RTF per durasi (batch size 1)
+## Latensi dan RTF menurut durasi (ukuran batch 1)
 
 | Kelompok | Ujaran | Rerata durasi (s) | Median latensi (s) | Median RTF | RTF rerata ± std | Throughput (s audio/s) |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -12,13 +12,13 @@ Checkpoint `experiments/fine_tuning/runs/full/smoke/best` pada perangkat lokal d
 | 3-6 s | 123 | 4.06 | 0.285 | 0.073 | 0.074 ± 0.006 | 13.5 |
 | 6-10 s | 50 | 8.29 | 0.586 | 0.069 | 0.074 ± 0.012 | 13.5 |
 | >=10 s | 60 | 11.55 | 0.820 | 0.070 | 0.072 ± 0.005 | 14.0 |
-| synthetic 30 s | 5 | 30.00 | 2.479 | 0.083 | 0.084 ± 0.008 | 11.9 |
-| synthetic 60 s | 5 | 60.00 | 5.442 | 0.091 | 0.091 ± 0.002 | 11.0 |
-| all real | 311 | 5.77 | 0.308 | 0.073 | 0.075 ± 0.008 | 13.6 |
+| Audio gabungan 30 s | 5 | 30.00 | 2.479 | 0.083 | 0.084 ± 0.008 | 11.9 |
+| Audio gabungan 60 s | 5 | 60.00 | 5.442 | 0.091 | 0.091 ± 0.002 | 11.0 |
+| Seluruh ujaran uji | 311 | 5.77 | 0.308 | 0.073 | 0.075 ± 0.008 | 13.6 |
 
-## Throughput per batch size
+## Throughput menurut ukuran batch
 
-| Batch size | Ujaran | Total (s) | Ujaran/s | Throughput (s audio/s) | RTF |
+| Ukuran batch | Ujaran | Total (s) | Ujaran/s | Throughput (s audio/s) | RTF |
 | --- | --- | --- | --- | --- | --- |
 | 1 | 40 | 17.96 ± 1.47 | 2.23 | 11.5 | 0.087 |
 | 2 | 40 | 20.21 ± 0.71 | 1.98 | 10.2 | 0.098 |
@@ -31,3 +31,9 @@ Checkpoint `experiments/fine_tuning/runs/full/smoke/best` pada perangkat lokal d
 | --- | --- | --- | --- |
 | `experiments/fine_tuning/runs/full/smoke/best` | 20 | 4.25 | 0.067 |
 | `experiments/fine_tuning/runs/overfit/best` | 20 | 4.21 | 0.066 |
+
+![RTF berdasarkan durasi audio](rtf_vs_duration.png)
+
+![Throughput berdasarkan ukuran batch](throughput_vs_batch_size.png)
+
+[Data pengukuran](results.json)
