@@ -40,6 +40,9 @@ class DemoTest(unittest.TestCase):
         self.assertIn("RTF", details)
         self.assertIn("1.20 s", details)
 
+    def test_warm_up_runs_on_silence(self):
+        components.warm_up(self.loaded, seconds=1.0, runs=1)
+
     def test_app_builds_without_examples(self):
         app = build_app(self.loaded, Path(self.workspace.name) / "missing.csv")
         self.assertEqual(app.title, "Sundanese ASR")
