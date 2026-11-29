@@ -2,7 +2,7 @@
 
 Percobaan mandiri dengan MMS-300M di Colab berhenti karena format audio masukan. Hasil final dengan MMS-1B tersedia pada [laporan E4](../fine_tuning/results/mms-1b-refinement/experiments/e4_jumlah_data.md).
 
-Eksperimen Colab pada 29 November 2026 **belum menghasilkan perbandingan WER/CER**. Kondisi 25% gagal saat memuat audio, sedangkan kondisi 50% dan 100% hanya menyiapkan subset dan belum menjalankan training maupun evaluasi.
+Eksperimen Colab pada 29 November 2026 **belum menghasilkan perbandingan WER/CER**. Kondisi 25% gagal saat memuat audio, sedangkan kondisi 50% dan 100% hanya menyiapkan subset dan belum menjalankan pelatihan maupun evaluasi.
 
 ## Konfigurasi dan cakupan
 

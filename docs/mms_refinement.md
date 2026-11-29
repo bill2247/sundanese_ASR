@@ -28,7 +28,7 @@ Adaptor Sunda bawaan memiliki kosakata yang tidak mencakup seluruh karakter lati
 
 Pelatihan penuh memilih checkpoint epoch ke-21 dengan WER validasi 38,82% dan CER validasi 12,77%. Pelatihan berhenti pada epoch ke-22 sesuai kriteria konvergensi. Profil `head-short` melatih kepala CTC selama satu epoch awal dengan laju `1e-3`, lalu menyesuaikan kepala CTC dengan laju `1e-4` dan 24 blok Transformer teratas dengan laju `3e-5`. Ekstraktor konvolusional tetap beku. [Konfigurasi](../experiments/fine_tuning/results/mms-1b-refinement/training/run.json) · [Riwayat pelatihan](../experiments/fine_tuning/results/mms-1b-refinement/training/history.json) · [Ringkasan penghentian](../experiments/fine_tuning/results/mms-1b-refinement/training/training_summary.json)
 
-![Riwayat pelatihan MMS-1B dan checkpoint terpilih](../experiments/fine_tuning/results/mms-1b-refinement/figures/riwayat-model.png)
+![WER dan CER validasi dan subset latih selama 22 epoch](../experiments/fine_tuning/results/mms-1b-refinement/figures/riwayat-model.png)
 
 *Riwayat galat model utama selama pelatihan penuh.*
 
