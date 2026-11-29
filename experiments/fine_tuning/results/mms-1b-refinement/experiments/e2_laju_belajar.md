@@ -1,20 +1,18 @@
 # E2 · Laju belajar backbone
 
-Eksperimen E2 mengukur pengaruh laju belajar backbone terhadap kinerja validasi MMS-1B. Tiga kondisi diuji dengan arsitektur, kosakata, pembagian data, seed, dan strategi pelatihan yang sama.
+E2 membandingkan tiga laju belajar backbone MMS-1B pada epoch ke-12. Pelatihan memakai 750 ujaran latih, 354 ujaran validasi, dan seed 42 pada setiap kondisi. Kosakata CTC dan pembagian data juga sama. Koreksi referensi hanya diterapkan pada set uji, sehingga skor validasi E2 berasal dari run asli.
 
 ## Rancangan
 
 | Komponen | Pengaturan |
 | --- | --- |
-| Set penilaian | Validation |
-| Epoch pembanding | 12 |
-| Blok Transformer yang diperbarui | 16 blok teratas |
-| Ekstraktor konvolusional | Beku |
-| Laju belajar kepala CTC | `3e-4` |
-| Laju belajar backbone | `1e-5`, `3e-5`, `1e-4` |
-| Akumulasi gradien | 4 langkah |
-| Jadwal | *Warmup* 5% dan laju tetap |
 | Bobot awal | `facebook/mms-1b` |
+| Pembaruan Transformer | 16 blok teratas |
+| Ekstraktor konvolusional | Beku |
+| Kepala CTC | Dua epoch awal dengan laju `1e-3`, lalu `3e-4` saat fine-tuning |
+| Laju belajar backbone | `1e-5`, `3e-5`, `1e-4` |
+| Akumulasi gradien | Empat langkah dengan ukuran batch 1 |
+| Jadwal fine-tuning | Pemanasan 5%, lalu laju tetap |
 
 ## Hasil validasi
 
@@ -24,14 +22,10 @@ Eksperimen E2 mengukur pengaruh laju belajar backbone terhadap kinerja validasi 
 | `3e-5` | 1,1100 | **50,13%** | 15,60% |
 | `1e-4` | 1,0821 | 50,31% | **15,23%** |
 
-Nilai loss pada tabel adalah loss mentah dari artefak `e2_e3.json`. Persentase dipakai pada WER dan CER. Kondisi `3e-5` menghasilkan WER terendah. Kondisi `1e-4` menghasilkan CER terendah dengan selisih WER 0,18 poin persentase dari kondisi `3e-5`.
+![WER dan CER validasi untuk tiga laju backbone pada epoch ke-12 dan dua strategi ekstraktor pada epoch ke-8](../../../../error_analysis/results/mms-1b-refinement/grafik/laju-belajar-dan-ekstraktor.png)
 
-## Keputusan
+*Gambar 1. Panel kiri menampilkan hasil E2. Panel kanan menampilkan perbandingan E3 pada epoch ke-8.*
 
-Laju `3e-5` dipakai pada pelatihan model utama karena memberikan WER validasi terendah pada perbandingan E2. Kepala CTC pada pelatihan utama menggunakan laju `1e-4` sesuai konfigurasi final. E2 menjadi dasar pemilihan laju backbone, sedangkan pemilihan checkpoint akhir tetap dilakukan melalui validasi pada pelatihan penuh.
+Laju `3e-5` menghasilkan WER terendah. Laju `1e-4` menghasilkan CER terendah, dengan WER 0,18 poin persentase lebih tinggi. Perbedaan urutan berdasarkan WER, CER, dan loss menunjukkan bahwa ketiga ukuran memberi informasi berbeda pada titik validasi ini.
 
-## Artefak
-
-- Data mentah E2 dan metrik per kondisi: [`e2_e3.json`](e2_e3.json).
-- Ringkasan angka E2 pada hasil evaluasi: [`ringkasan_evaluasi.md`](../../../../error_analysis/results/mms-1b-refinement/ringkasan_evaluasi.md).
-- Konfigurasi pelatihan utama: [`training/run.json`](../training/run.json).
+Model utama juga memakai laju backbone `3e-5` melalui profil `head-short` yang terpilih dalam seleksi bertahap. Profil tersebut memperbarui 24 blok teratas, melatih kepala CTC selama satu epoch awal, dan memakai laju kepala CTC `1e-4` saat fine-tuning. Checkpoint akhir dipilih melalui validasi pelatihan penuh. [Metrik E2](e2_e3.json) · [Seleksi profil](../tuning/selection.json) · [Konfigurasi model utama](../training/run.json)

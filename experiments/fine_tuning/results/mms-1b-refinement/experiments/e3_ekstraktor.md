@@ -1,19 +1,17 @@
 # E3 · Strategi ekstraktor konvolusional
 
-Eksperimen E3 membandingkan dua kondisi pembaruan ekstraktor konvolusional MMS-1B. Semua faktor lain dipertahankan agar perbedaan WER dan CER dapat dibaca sebagai hasil dari status ekstraktor pada konfigurasi uji.
+E3 mengukur perubahan galat validasi ketika parameter ekstraktor konvolusional MMS-1B ikut diperbarui. Kedua kondisi memakai 750 ujaran latih, 354 ujaran validasi, kosakata yang sama, dan seed 42. Skor diambil pada epoch ke-8.
 
 ## Rancangan
 
 | Komponen | Pengaturan |
 | --- | --- |
-| Set penilaian | Validation |
-| Epoch pembanding | 8 |
-| Blok Transformer yang diperbarui | 16 blok teratas |
-| Laju belajar backbone | `3e-5` |
-| Laju belajar kepala CTC | `3e-4` |
-| Akumulasi gradien | 4 langkah |
-| Jadwal | *Warmup* 5% dan laju tetap |
 | Bobot awal | `facebook/mms-1b` |
+| Pembaruan Transformer | 16 blok teratas |
+| Laju belajar backbone | `3e-5` |
+| Kepala CTC | Dua epoch awal dengan laju `1e-3`, lalu `3e-4` saat fine-tuning |
+| Akumulasi gradien | Empat langkah dengan ukuran batch 1 |
+| Jadwal fine-tuning | Pemanasan 5%, lalu laju tetap |
 
 ## Hasil validasi
 
@@ -22,14 +20,10 @@ Eksperimen E3 membandingkan dua kondisi pembaruan ekstraktor konvolusional MMS-1
 | Beku | 0 | 0,8967 | 52,39% | 16,27% |
 | Diperbarui | 4.210.176 | 0,9164 | **51,47%** | **15,72%** |
 
-Nilai loss pada tabel adalah loss mentah dari artefak `e2_e3.json`. Memperbarui ekstraktor menurunkan WER sebesar 0,93 poin persentase dan CER sebesar 0,55 poin persentase pada konfigurasi E3.
+![Perbandingan laju belajar dan strategi ekstraktor. Panel kanan memuat hasil E3](../../../../error_analysis/results/mms-1b-refinement/grafik/laju-belajar-dan-ekstraktor.png)
 
-## Keputusan
+*Gambar 1. Panel kanan membandingkan WER dan CER kondisi ekstraktor beku dan diperbarui.*
 
-Ekstraktor beku dipertahankan pada konfigurasi model utama. Keputusan ini mengikuti seleksi bertahap pada notebook Speech ASR 5.0, bukan hanya perbandingan E3 pada satu titik epoch. E3 tetap dilaporkan sebagai eksperimen terkontrol karena kondisi ekstraktor yang diperbarui memberikan skor validasi sedikit lebih rendah pada epoch ke-8.
+Pembaruan ekstraktor menurunkan WER sebesar 0,93 poin persentase dan CER sebesar 0,55 poin persentase berdasarkan nilai sebelum pembulatan. Loss validasi naik dari 0,8967 menjadi 0,9164. Temuan ini berlaku untuk konfigurasi 16 blok dan satu titik evaluasi pada epoch ke-8.
 
-## Artefak
-
-- Data mentah E3 dan metrik per kondisi: [`e2_e3.json`](e2_e3.json).
-- Ringkasan angka E3 pada hasil evaluasi: [`ringkasan_evaluasi.md`](../../../../error_analysis/results/mms-1b-refinement/ringkasan_evaluasi.md).
-- Konfigurasi pelatihan utama: [`training/run.json`](../training/run.json).
+Model utama menggunakan ekstraktor beku karena seleksi bertahap memilih profil `head-short`, yang memakai 24 blok teratas dan satu epoch khusus kepala CTC. E3 memberikan hasil perbandingan terkontrol untuk ekstraktor, sedangkan seleksi profil menentukan konfigurasi pelatihan penuh. [Metrik E3](e2_e3.json) · [Seleksi profil](../tuning/selection.json) · [Konfigurasi model utama](../training/run.json)
