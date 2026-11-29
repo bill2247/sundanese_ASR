@@ -15,7 +15,7 @@ def freeze_features(model: Wav2Vec2ForCTC, frozen: bool) -> int:
 
 
 def ctc_step(
-    model: Wav2Vec2ForCTC, batch: Batch, device: torch.device
+    model: Wav2Vec2ForCTC, batch: Batch, device: torch.device, *, amp: bool = False
 ) -> tuple[Tensor, Tensor, Tensor]:
     lengths = batch.mask.sum(dim=-1)
     for kernel, stride in zip(model.config.conv_kernel, model.config.conv_stride):
@@ -26,7 +26,11 @@ def ctc_step(
         raise ValueError(f"Audio too short or transcript empty for CTC: {names}")
 
     mask = batch.mask.to(device) if model.config.feat_extract_norm == "layer" else None
-    logits = model(batch.audio.to(device), attention_mask=mask).logits
+    if amp:
+        with torch.autocast(device_type="cuda", dtype=torch.float16):
+            logits = model(batch.audio.to(device), attention_mask=mask).logits
+    else:
+        logits = model(batch.audio.to(device), attention_mask=mask).logits
     log_probs = logits.float().log_softmax(dim=-1).transpose(0, 1)
     if device.type == "mps":
         log_probs = log_probs.cpu()
