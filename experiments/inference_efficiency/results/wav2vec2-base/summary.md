@@ -1,6 +1,6 @@
 # Pengukuran tambahan wav2vec2-base pada CPU
 
-Pengukuran ini menggunakan checkpoint lokal dan protokol di bawah. Hasil utama E6 menggunakan MMS-300M pada GPU Tesla T4. [Laporan E6](../../../fine_tuning/results/mms-1b-refinement/experiments/e6_efisiensi_inferensi.md)
+Pengukuran ini menggunakan checkpoint lokal dan protokol di bawah. Laporan E6 berfokus pada checkpoint akhir MMS-1B yang diukur pada tiga ujaran di CPU lokal. [Laporan E6](../../../fine_tuning/results/mms-1b-refinement/experiments/e6_efisiensi_inferensi.md)
 
 Checkpoint `experiments/fine_tuning/runs/full/smoke/best` pada perangkat lokal dengan CPU dan 8 thread PyTorch. Setiap pengukuran memakai tiga kali pemanasan dan lima pengulangan. Waktu pemuatan model adalah 0,04 detik.
 

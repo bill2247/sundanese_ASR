@@ -13,6 +13,6 @@ Checkpoint utama MMS-1B dipilih pada epoch ke-21. Pada 311 ujaran uji, arsip Kag
 | [E3 · Ekstraktor konvolusional](experiments/e3_ekstraktor.md) | Pada epoch ke-8, pembaruan ekstraktor menurunkan WER validasi sebesar 0,93 poin persentase. Profil pelatihan penuh memakai ekstraktor beku. |
 | [E4 · Jumlah data latih](experiments/e4_jumlah_data.md) | Dari 25% ke 100% data latih, WER uji terkoreksi turun 6,36 poin persentase dan CER turun 1,07 poin persentase pada epoch ke-8. |
 | [E5 · Normalisasi transkripsi](experiments/e5_normalisasi_transkripsi.md) | Aturan penilaian yang berbeda menghasilkan rentang 23,16 poin persentase pada WER dan 4,67 pada CER. |
-| [E6 · Efisiensi inferensi](experiments/e6_efisiensi_inferensi.md) | Pengukuran terpisah pada MMS-300M dengan CUDA menghasilkan median latensi 0,071 detik dan median RTF 0,017 untuk 311 ujaran. |
+| [E6 · Efisiensi inferensi](experiments/e6_efisiensi_inferensi.md) | Checkpoint MMS-1B epoch ke-21 diukur pada CPU lokal. Median latensi berada pada rentang 27,72 sampai 29,92 detik untuk tiga ujaran. |
 
 Analisis berpasangan, laporan per ujaran, dan grafik dalam arsip Kaggle mencatat hasil dengan versi referensi pada saat run. Rincian evaluasi akhir tersedia dalam [arsip skor terkoreksi](../../../error_analysis/results/mms-1b-refinement/). Perbandingan dibatasi satu pembagian data menurut penutur dan satu seed per konfigurasi.

@@ -55,7 +55,7 @@ Contoh K08 dan ID rekaman tersedia dalam [keluaran notebook evaluasi](../../../.
 | [E3 · Ekstraktor konvolusional](../../../fine_tuning/results/mms-1b-refinement/experiments/e3_ekstraktor.md) | Pada validasi epoch ke-8, pembaruan ekstraktor menurunkan WER dari 52,39% menjadi 51,47%. Model utama memakai ekstraktor beku sesuai hasil seleksi profil pelatihan. |
 | [E4 · Jumlah data latih](../../../fine_tuning/results/mms-1b-refinement/experiments/e4_jumlah_data.md) | Pada epoch ke-8, WER uji terkoreksi mencapai 36,36%, 31,35%, dan 29,99% pada 25%, 50%, dan 100% data latih. |
 | [E5 · Normalisasi transkripsi](../../../fine_tuning/results/mms-1b-refinement/experiments/e5_normalisasi_transkripsi.md) | Pada prediksi yang sama, WER terkoreksi berkisar antara 24,79% dan 47,95% menurut aturan penilaian. Skor utama menggunakan `default` dengan WER 26,87%. |
-| [E6 · Efisiensi inferensi](../../../fine_tuning/results/mms-1b-refinement/experiments/e6_efisiensi_inferensi.md) | MMS-300M pada Tesla T4 mencatat median latensi 0,071 detik dan median RTF 0,017 pada 311 ujaran uji, dengan ukuran batch 1. |
+| [E6 · Efisiensi inferensi](../../../fine_tuning/results/mms-1b-refinement/experiments/e6_efisiensi_inferensi.md) | Checkpoint MMS-1B epoch ke-21 mencatat median latensi 27,72 sampai 29,92 detik per ujaran pada tiga contoh uji di CPU lokal. |
 
 Pada pemeriksaan tambahan dengan checkpoint utama yang sama, audio yang hanya dikonversi ke mono 16 kHz menghasilkan WER 27,06% dan CER 7,41%. Prapemrosesan proyek menghasilkan WER 26,87% dan CER 7,38%. [Grafik prapemrosesan audio](grafik/normalisasi-audio.png) · [Metrik pembanding](analisis/tambahan/normalisasi_audio-test/metrics.json)
 

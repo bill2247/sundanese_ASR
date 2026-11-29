@@ -10,4 +10,5 @@ Pelatihan Speech ASR 5.0, koreksi referensi, dan evaluasi akhir memiliki keluara
 | [Notebook evaluasi ulang](../notebooks/asr_rescore_5_0_executed.ipynb) | Perbandingan sebelum dan sesudah koreksi pada prediksi yang sama. |
 | [Notebook evaluasi akhir](../notebooks/asr_evaluasi_final_executed.ipynb) | Skor uji terkoreksi, analisis kesalahan, dan grafik E1 sampai E5. |
 | [Ringkasan evaluasi dan indeks E1 sampai E6](../experiments/error_analysis/results/mms-1b-refinement/ringkasan_evaluasi.md) | Hasil terdokumentasi, tautan laporan, dan rincian interpretasi. |
-| [Benchmark CUDA](../experiments/inference_efficiency/results/mms-300m-cuda/results.json) | Data pengukuran latensi, RTF, dan throughput MMS-300M pada Tesla T4 untuk E6. |
+| [Laporan E6](../experiments/fine_tuning/results/mms-1b-refinement/experiments/e6_efisiensi_inferensi.md) | Latensi dan RTF checkpoint akhir MMS-1B dalam pengukuran tiga ujaran pada CPU lokal. |
+| [Pengukuran tambahan pada CUDA](../experiments/inference_efficiency/results/mms-300m-cuda/summary.md) | Data dan grafik efisiensi MMS-300M pada Tesla T4. |

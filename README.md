@@ -69,18 +69,18 @@ python -m src.preprocessing.preprocess_pipeline
 
 Evaluasi akhir memasangkan prediksi tersimpan dengan referensi berdasarkan ID rekaman. Penyelarasan 157 transkripsi K04:S08 mengubah skor checkpoint yang sama dari **39,40% WER dan 21,21% CER** menjadi **26,87% WER dan 7,38% CER**. [Daftar koreksi](data/curation/s08_realignment.csv) · [Ringkasan evaluasi akhir](experiments/error_analysis/results/mms-1b-refinement/ringkasan_evaluasi.md)
 
-![WER dan CER empat sistem pada 311 ujaran uji dengan referensi terkoreksi](experiments/error_analysis/results/mms-1b-refinement/grafik/07-perbandingan-model.png)
+![WER dan CER MMS-1B menurut korpus serta distribusi operasi penyuntingan kata](experiments/error_analysis/results/mms-1b-refinement/grafik/05-evaluasi-uji.png)
 
-*Perbandingan model dengan normalisasi `default` pada manifest uji yang sama.*
+*Evaluasi checkpoint akhir MMS-1B pada referensi terkoreksi dengan normalisasi `default`.*
 
 | Eksperimen | Temuan |
 | --- | --- |
-| [E1 · Perbandingan sistem](experiments/fine_tuning/results/mms-1b-refinement/experiments/e1_perbandingan_model.md) | MMS-1B utama memperoleh WER 26,87%. MMS-1B-All dengan adaptor Sunda hasil fine-tuning memperoleh WER terendah, 24,49%, di antara empat sistem. |
+| [E1 · Perbandingan sistem](experiments/fine_tuning/results/mms-1b-refinement/experiments/e1_perbandingan_model.md) | Checkpoint akhir MMS-1B memperoleh WER 26,87% dan CER 7,38%. Laporan E1 menyajikan ketiga sistem pembanding pada referensi uji yang sama. |
 | [E2 · Laju belajar](experiments/fine_tuning/results/mms-1b-refinement/experiments/e2_laju_belajar.md) | Laju backbone `3e-5` menghasilkan WER validasi terendah pada epoch ke-12, yaitu 50,13%. |
 | [E3 · Ekstraktor konvolusional](experiments/fine_tuning/results/mms-1b-refinement/experiments/e3_ekstraktor.md) | Pembaruan ekstraktor menurunkan WER validasi dari 52,39% menjadi 51,47% pada epoch ke-8. Profil terpilih untuk pelatihan penuh memakai ekstraktor beku. |
 | [E4 · Jumlah data latih](experiments/fine_tuning/results/mms-1b-refinement/experiments/e4_jumlah_data.md) | WER uji terkoreksi pada epoch ke-8 turun dari 36,36% dengan 25% data menjadi 29,99% dengan 100% data. |
 | [E5 · Normalisasi transkripsi](experiments/fine_tuning/results/mms-1b-refinement/experiments/e5_normalisasi_transkripsi.md) | Preset `default` menghasilkan WER 26,87%. Penghapusan diakritik mengubah skor menjadi 24,79% pada prediksi yang sama. |
-| [E6 · Efisiensi inferensi](experiments/fine_tuning/results/mms-1b-refinement/experiments/e6_efisiensi_inferensi.md) | MMS-300M pada Tesla T4 mencapai median latensi 0,071 detik dan median RTF 0,017 pada 311 ujaran dengan ukuran batch 1. |
+| [E6 · Efisiensi inferensi](experiments/fine_tuning/results/mms-1b-refinement/experiments/e6_efisiensi_inferensi.md) | Checkpoint akhir MMS-1B mencatat median latensi 27,72 sampai 29,92 detik per ujaran pada tiga contoh uji di CPU lokal. |
 
 Hitung ulang WER dan CER model utama dari prediksi tersimpan. Perintah berikut memakai manifest terkoreksi di repositori dan dapat dijalankan tanpa bobot model atau GPU. Pipeline pelatihan tersedia pada [panduan Speech ASR 5.0](docs/mms_refinement.md).
 

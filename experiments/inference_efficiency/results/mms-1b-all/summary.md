@@ -1,6 +1,6 @@
 # Pengukuran tambahan MMS-1B-All dengan adaptor Sunda pada CPU
 
-Pengukuran ini menggunakan checkpoint lokal dan protokol di bawah. Hasil utama E6 menggunakan MMS-300M pada GPU Tesla T4. [Laporan E6](../../../fine_tuning/results/mms-1b-refinement/experiments/e6_efisiensi_inferensi.md)
+Pengukuran ini menggunakan checkpoint lokal dan protokol di bawah. Laporan E6 berfokus pada checkpoint akhir MMS-1B yang diukur pada tiga ujaran di CPU lokal. [Laporan E6](../../../fine_tuning/results/mms-1b-refinement/experiments/e6_efisiensi_inferensi.md)
 
 Checkpoint `experiments/fine_tuning/runs/benchmark/mms-1b-all-sun/best` pada AMD Ryzen 7 8840HS w/ Radeon 780M Graphics (cpu, 8 thread PyTorch, torch 2.7.1+cpu, Windows-10-10.0.26100-SP0). Setiap pengukuran memakai tiga kali pemanasan dan satu pengulangan. Waktu pemuatan model adalah 0.56 detik.
 

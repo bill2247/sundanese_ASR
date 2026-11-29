@@ -1,13 +1,13 @@
 # E1 · Perbandingan sistem pengenalan ucapan
 
-Empat sistem dinilai pada 311 ujaran uji dari korpus K04 dan K08. Evaluator memasangkan prediksi dan referensi terkoreksi berdasarkan ID rekaman, menerapkan normalisasi `default`, lalu menghitung tingkat kesalahan kata (WER) dan karakter (CER). Setiap sistem menggunakan konfigurasi pelatihannya sendiri.
+E1 membandingkan checkpoint akhir MMS-1B dengan tiga sistem pada 311 ujaran uji dari korpus K04 dan K08. Evaluator memasangkan prediksi dan referensi terkoreksi berdasarkan ID rekaman, menerapkan normalisasi `default`, lalu menghitung tingkat kesalahan kata (WER) dan karakter (CER). Setiap sistem menggunakan konfigurasi pelatihannya sendiri.
 
 | Sistem | WER | CER |
 | --- | ---: | ---: |
-| MMS-1B, model utama hasil fine-tuning pada K04 dan K08 | 26,87% | 7,38% |
+| **MMS-1B, model akhir proyek (epoch ke-21)** | **26,87%** | **7,38%** |
 | MMS-1B-All dengan adaptor Sunda bawaan, zero-shot | 36,14% | 10,20% |
 | MMS-300M hasil fine-tuning | 35,03% | 10,06% |
-| MMS-1B-All dengan adaptor Sunda hasil fine-tuning | **24,49%** | **6,51%** |
+| MMS-1B-All dengan adaptor Sunda hasil fine-tuning | 24,49% | 6,51% |
 
 ![Perbandingan WER dan CER empat sistem pada referensi uji terkoreksi](../../../../error_analysis/results/mms-1b-refinement/grafik/07-perbandingan-model.png)
 
