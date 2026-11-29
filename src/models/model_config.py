@@ -10,7 +10,7 @@ MODEL_REVISIONS = {
     "facebook/wav2vec2-base": "0b5b8e868dd84f03fd87d01f9c4ff0f080fecfe8",
     "facebook/wav2vec2-xls-r-300m": "1a640f32ac3e39899438a2931f9924c02f080a54",
 }
-BASE_MODEL = "facebook/mms-300m"
+BASE_MODEL = "facebook/mms-1b"
 BASE_REVISION = MODEL_REVISIONS[BASE_MODEL]
 SAMPLE_RATE = 16_000
 
