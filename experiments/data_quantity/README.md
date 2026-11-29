@@ -1,12 +1,14 @@
-# Uji jumlah data latih dengan MMS-300M
+# Eksperimen tambahan jumlah data latih
 
-Eksperimen mandiri ini menyiapkan subset 25%, 50%, dan 100% dari set latih. Subset dipilih secara deterministik dengan mempertimbangkan jumlah ujaran per penutur dan korpus. Subset yang lebih kecil menjadi bagian dari subset yang lebih besar. Set validasi dan uji sama pada ketiga kondisi. Hasil final E4 berasal dari MMS-1B pada Speech ASR 5.0. [Laporan E4](../fine_tuning/results/mms-1b-refinement/experiments/e4_jumlah_data.md)
+Hasil E4 pada laporan proyek berasal dari MMS-1B dalam [Speech ASR 5.0](../../notebooks/speech-asr%205.0.ipynb). Pada epoch ke-8, WER uji terkoreksi mencapai 36,36%, 31,35%, dan 29,99% dengan 25%, 50%, dan 100% data latih. [Notebook evaluasi akhir](../../notebooks/asr_evaluasi_final_executed.ipynb) · [Laporan E4](../fine_tuning/results/mms-1b-refinement/experiments/e4_jumlah_data.md)
 
 ![Perbandingan WER dan CER menurut proporsi data pada eksperimen final MMS-1B](../error_analysis/results/mms-1b-refinement/grafik/jumlah-data-latih.png)
 
 *Grafik E4 pada MMS-1B di ujung epoch ke-8.*
 
-## Menyiapkan manifest
+## Menyiapkan eksperimen MMS-300M
+
+Eksperimen tambahan dengan MMS-300M menyiapkan subset 25%, 50%, dan 100% yang bertingkat dan deterministik. Pemilihan subset mempertimbangkan jumlah ujaran menurut penutur dan korpus. Set validasi dan uji sama pada ketiga kondisi.
 
 Jalankan perintah dari direktori utama repositori.
 
