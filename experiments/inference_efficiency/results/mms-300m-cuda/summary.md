@@ -16,7 +16,7 @@ RTF adalah waktu pemrosesan dibagi durasi audio. RTF di bawah satu berarti pemro
 | 3 sampai kurang dari 6 detik | 123 | 4,06 | 0,069 | 0,017 |
 | 6 sampai kurang dari 10 detik | 50 | 8,29 | 0,141 | 0,016 |
 | 10 detik atau lebih | 60 | 11,55 | 0,167 | 0,015 |
-| **Seluruh ujaran uji** | **311** | **5,77** | **0,071** | **0,017** |
+| Seluruh ujaran uji | 311 | 5,77 | 0,071 | 0,017 |
 | Audio gabungan 30 detik | 5 | 30,00 | 0,476 | 0,016 |
 | Audio gabungan 60 detik | 5 | 60,00 | 1,131 | 0,019 |
 
@@ -32,7 +32,7 @@ Setiap kondisi memproses 40 ujaran yang sama dengan total durasi 206,44 detik.
 
 | Ukuran batch | Median waktu total (detik) | Ujaran per detik | Detik audio per detik komputasi | RTF |
 | ---: | ---: | ---: | ---: | ---: |
-| 1 | 3,52 | 11,38 | **58,7** | 0,017 |
+| 1 | 3,52 | 11,38 | 58,7 | 0,017 |
 | 2 | 4,12 | 9,71 | 50,1 | 0,020 |
 | 4 | 4,23 | 9,45 | 48,8 | 0,021 |
 | 8 | 4,82 | 8,30 | 42,8 | 0,023 |

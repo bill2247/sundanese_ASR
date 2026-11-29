@@ -1,6 +1,6 @@
-# Analisis inferensi MMS-1B-All dengan adaptor Sunda bawaan
+# Analisis tambahan jalur inferensi MMS-1B-All dengan adaptor Sunda bawaan
 
-Checkpoint `experiments/fine_tuning/runs/benchmark/mms-1b-all-sun/best`, normalisasi `default`, dan dekode greedy CTC. Angka pada halaman ini berasal dari uji audio gabungan dan perbandingan jalur inferensi. [Evaluasi akhir pada 311 ujaran](../../../error_analysis/results/mms-1b-refinement/ringkasan_evaluasi.md)
+Checkpoint `experiments/fine_tuning/runs/benchmark/mms-1b-all-sun/best`, normalisasi `default`, dan dekode greedy CTC. Halaman ini mencatat uji audio gabungan dan konsistensi jalur inferensi pada subset 40 ujaran. [Evaluasi akhir pada 311 ujaran](../../../error_analysis/results/mms-1b-refinement/ringkasan_evaluasi.md)
 
 ## Audio panjang
 
@@ -23,7 +23,7 @@ SINGLE: sanajan ayeuna geus leuwih sibuk kaulinan tetep jadi cara abdi reureuh a
 
 | Kondisi | Ujaran | Teks identik dengan kondisi acuan | WER | CER |
 | --- | --- | --- | --- | --- |
-| Audio hasil prapemrosesan, ukuran batch 1 | - | - | 34.9% | 10.6% |
+| Audio hasil prapemrosesan, ukuran batch 1 | 40 | - | 34.9% | 10.6% |
 | Audio hasil prapemrosesan, ukuran batch 8 | 40 | 40 | 34.9% | 10.6% |
 | Audio sumber dengan prapemrosesan lengkap, ukuran batch 1 | 40 | 38 | 34.7% | 10.6% |
 

@@ -294,7 +294,7 @@ def build_report(repository_root: Path) -> str:
         "",
         "## Pemetaan field ke skema kanonis",
         "",
-        "Pemetaan berikut mendokumentasikan arti field sumber untuk integrasi berikutnya. Nilai sumber tetap dipertahankan; normalisasi dan penggabungan record dikerjakan pada PBI terpisah.",
+        "Pemetaan berikut menghubungkan kolom sumber dengan skema manifest kanonis. Penggabungan dan normalisasi menggunakan kolom yang sesuai untuk setiap korpus.",
         "",
         markdown_table(
             ["Field kanonis", "K04", "K08"],

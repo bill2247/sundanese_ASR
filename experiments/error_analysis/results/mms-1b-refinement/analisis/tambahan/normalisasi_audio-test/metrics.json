@@ -62,7 +62,7 @@
     "sha256": "644ed8a4a8fb5e1f547d75747891cf599a7d30fdd7c0d33979561918585f4455"
   },
   "manifest": {
-    "path": "/var/folders/1x/hfdcr7vd3mqb487l0z8bjxr40000gn/T/asr-rescore-jq7_86m4/sundanese_ASR/data/preprocessed/preprocessed_manifest.csv",
+    "path": "data/preprocessed/preprocessed_manifest.csv",
     "sha256": "04c85989e0865ba1b193ba200d05175308618eb2a4635f7c544072c02f840739"
   },
   "generated_at": "2026-11-29T09:12:28+00:00"

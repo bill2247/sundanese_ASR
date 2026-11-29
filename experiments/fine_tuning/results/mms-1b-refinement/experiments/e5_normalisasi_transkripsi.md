@@ -16,6 +16,6 @@ E5 menilai prediksi checkpoint utama pada 311 ujaran uji. Untuk setiap preset, e
 
 Rentang skor mencapai 23,16 poin persentase untuk WER dan 4,67 untuk CER berdasarkan nilai sebelum pembulatan. Mengabaikan diakritik menurunkan WER sebesar 2,08 poin persentase dibandingkan `default`. Penghapusan kata pengisi memberi skor yang sama pada pasangan preset dengan perlakuan diakritik yang identik. Hasil utama menggunakan `default` agar penilaian tetap memperhitungkan perbedaan `é` dan `e`.
 
-Skor awal `default`, yaitu 39,40% WER dan 21,21% CER, dihitung dengan referensi sebelum koreksi. Notebook penghitungan ulang menyandingkan kedua versi referensi untuk setiap preset. [Hasil awal](e5_normalization.json) · [Notebook penghitungan ulang](../../../../../notebooks/asr_rescore_5_0_executed.ipynb) · [Definisi preset](../../../../../src/tokenizer/normalize_transcript.py)
+Lima skor terkoreksi tercatat di [notebook evaluasi akhir](../../../../../notebooks/asr_evaluasi_final_executed.ipynb). Skor sebelum koreksi tersedia dalam [arsip E5](e5_normalization.json) dan [notebook penghitungan ulang](../../../../../notebooks/asr_rescore_5_0_executed.ipynb). Aturan setiap preset didefinisikan dalam [modul normalisasi](../../../../../src/tokenizer/normalize_transcript.py).
 
 Laporan per preset tersedia dalam [direktori analisis E5](../../../../error_analysis/results/mms-1b-refinement/analisis/e5/). Hasil `default` tersedia pada [laporan model utama](../../../../error_analysis/results/mms-1b-refinement/analisis/model_utama/utama-test/report.md).

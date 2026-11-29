@@ -1,19 +1,6 @@
 # Evaluasi akhir pengenalan ucapan bahasa Sunda
 
-Checkpoint MMS-1B epoch ke-21 menghasilkan **WER 26,87% dan CER 7,38%** pada 311 ujaran dari tiga penutur uji K04 dan K08. Semua skor utama pada halaman ini memakai referensi uji yang telah dikoreksi dan normalisasi `default`. [Metrik model utama](analisis/model_utama/utama-test/metrics.json)
-
-## Koreksi referensi uji
-
-Sebanyak 157 transkripsi K04:S08 diselaraskan kembali dengan rekaman yang sesuai. Penghitungan ulang memasangkan prediksi tersimpan dengan referensi berdasarkan ID rekaman. Hasil awal dan hasil terkoreksi memakai keluaran dari checkpoint yang sama. [Daftar koreksi](../../../../data/curation/s08_realignment.csv) · [Notebook penghitungan ulang](../../../../notebooks/asr_rescore_5_0_executed.ipynb)
-
-| Referensi uji | WER | CER | Substitusi kata | Penghapusan kata | Penyisipan kata |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Sebelum koreksi | 39,40% | 21,21% | 1.033 | 165 | 238 |
-| Setelah koreksi | **26,87%** | **7,38%** | **757** | **55** | **159** |
-
-![WER dan CER model utama sebelum dan sesudah koreksi referensi uji](grafik/koreksi-referensi-uji.png)
-
-*Gambar 1. Koreksi referensi menurunkan WER sebesar 12,53 poin persentase dan CER sebesar 13,83 poin persentase pada prediksi yang sama.*
+Checkpoint MMS-1B epoch ke-21 menghasilkan **WER 26,87% dan CER 7,38%** pada 311 ujaran dari tiga penutur uji K04 dan K08. Skor uji utama memakai normalisasi `default`. E5 melaporkan pengaruh aturan normalisasi lain pada prediksi yang sama. [Notebook evaluasi akhir](../../../../notebooks/asr_evaluasi_final_executed.ipynb) · [Metrik model utama](analisis/model_utama/utama-test/metrics.json)
 
 ## Distribusi kesalahan
 
@@ -37,7 +24,7 @@ Pola durasi berlaku untuk komposisi set uji ini. K04 hanya diwakili S08, sehingg
 
 ![WER dan CER per korpus serta jumlah substitusi, penghapusan, dan penyisipan kata](grafik/05-evaluasi-uji.png)
 
-*Gambar 2. Evaluasi checkpoint utama pada 311 ujaran uji.*
+*Gambar 1. Evaluasi checkpoint utama pada 311 ujaran uji.*
 
 | Contoh uji | Referensi terkoreksi | Prediksi | WER |
 | --- | --- | --- | ---: |
@@ -50,7 +37,7 @@ Contoh K08 dan ID rekaman tersedia dalam [keluaran notebook evaluasi](../../../.
 
 | Eksperimen | Protokol dan hasil utama |
 | --- | --- |
-| [E1 · Perbandingan sistem](../../../fine_tuning/results/mms-1b-refinement/experiments/e1_perbandingan_model.md) | Empat sistem dinilai pada 311 ujaran. MMS-1B utama mencapai 26,87% WER dan 7,38% CER. MMS-1B-All dengan adaptor Sunda hasil adaptasi mencapai 24,49% dan 6,51%. |
+| [E1 · Perbandingan sistem](../../../fine_tuning/results/mms-1b-refinement/experiments/e1_perbandingan_model.md) | Checkpoint akhir MMS-1B mencapai WER 26,87% dan CER 7,38%. Laporan E1 memuat pengukuran tiga sistem pembanding pada set uji yang sama. |
 | [E2 · Laju belajar](../../../fine_tuning/results/mms-1b-refinement/experiments/e2_laju_belajar.md) | Pada validasi epoch ke-12, laju backbone `3e-5` memberi WER terendah, 50,13%. |
 | [E3 · Ekstraktor konvolusional](../../../fine_tuning/results/mms-1b-refinement/experiments/e3_ekstraktor.md) | Pada validasi epoch ke-8, pembaruan ekstraktor menurunkan WER dari 52,39% menjadi 51,47%. Model utama memakai ekstraktor beku sesuai hasil seleksi profil pelatihan. |
 | [E4 · Jumlah data latih](../../../fine_tuning/results/mms-1b-refinement/experiments/e4_jumlah_data.md) | Pada epoch ke-8, WER uji terkoreksi mencapai 36,36%, 31,35%, dan 29,99% pada 25%, 50%, dan 100% data latih. |
@@ -58,6 +45,17 @@ Contoh K08 dan ID rekaman tersedia dalam [keluaran notebook evaluasi](../../../.
 | [E6 · Efisiensi inferensi](../../../fine_tuning/results/mms-1b-refinement/experiments/e6_efisiensi_inferensi.md) | Checkpoint MMS-1B epoch ke-21 mencatat median latensi 27,72 sampai 29,92 detik per ujaran pada tiga contoh uji di CPU lokal. |
 
 Pada pemeriksaan tambahan dengan checkpoint utama yang sama, audio yang hanya dikonversi ke mono 16 kHz menghasilkan WER 27,06% dan CER 7,41%. Prapemrosesan proyek menghasilkan WER 26,87% dan CER 7,38%. [Grafik prapemrosesan audio](grafik/normalisasi-audio.png) · [Metrik pembanding](analisis/tambahan/normalisasi_audio-test/metrics.json)
+
+## Koreksi referensi uji
+
+Sebanyak 157 transkripsi K04:S08 diselaraskan kembali dengan rekaman yang sesuai. Penghitungan ulang memasangkan prediksi tersimpan dengan referensi berdasarkan ID rekaman. Hasil awal dan hasil terkoreksi memakai keluaran dari checkpoint yang sama. [Daftar koreksi](../../../../data/curation/s08_realignment.csv) · [Notebook penghitungan ulang](../../../../notebooks/asr_rescore_5_0_executed.ipynb)
+
+| Referensi uji | WER | CER | Substitusi kata | Penghapusan kata | Penyisipan kata |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Sebelum koreksi | 39,40% | 21,21% | 1.033 | 165 | 238 |
+| Setelah koreksi | **26,87%** | **7,38%** | **757** | **55** | **159** |
+
+Koreksi referensi mengubah WER sebesar 12,53 poin persentase dan CER sebesar 13,83 poin persentase. [Grafik sebelum dan sesudah koreksi](grafik/koreksi-referensi-uji.png)
 
 ## Artefak dan reproduksi
 

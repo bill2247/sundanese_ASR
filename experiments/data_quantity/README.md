@@ -1,12 +1,14 @@
-# Uji jumlah data latih dengan MMS-300M
+# Eksperimen tambahan jumlah data latih
 
-Eksperimen mandiri ini menyiapkan subset 25%, 50%, dan 100% dari set latih. Subset dipilih secara deterministik dengan mempertimbangkan jumlah ujaran per penutur dan korpus. Subset yang lebih kecil menjadi bagian dari subset yang lebih besar. Set validasi dan uji sama pada ketiga kondisi. Hasil final E4 berasal dari MMS-1B pada Speech ASR 5.0. [Laporan E4](../fine_tuning/results/mms-1b-refinement/experiments/e4_jumlah_data.md)
+Hasil E4 pada laporan proyek berasal dari MMS-1B dalam [Speech ASR 5.0](../../notebooks/speech-asr%205.0.ipynb). Pada epoch ke-8, WER uji terkoreksi mencapai 36,36%, 31,35%, dan 29,99% dengan 25%, 50%, dan 100% data latih. [Notebook evaluasi akhir](../../notebooks/asr_evaluasi_final_executed.ipynb) · [Laporan E4](../fine_tuning/results/mms-1b-refinement/experiments/e4_jumlah_data.md)
 
 ![Perbandingan WER dan CER menurut proporsi data pada eksperimen final MMS-1B](../error_analysis/results/mms-1b-refinement/grafik/jumlah-data-latih.png)
 
-*Grafik E4 pada MMS-1B. Percobaan Colab MMS-300M pada halaman ini berhenti sebelum menghasilkan skor.*
+*Grafik E4 pada MMS-1B di ujung epoch ke-8.*
 
-## Menyiapkan manifest
+## Menyiapkan eksperimen MMS-300M
+
+Eksperimen tambahan dengan MMS-300M menyiapkan subset 25%, 50%, dan 100% yang bertingkat dan deterministik. Pemilihan subset mempertimbangkan jumlah ujaran menurut penutur dan korpus. Set validasi dan uji sama pada ketiga kondisi.
 
 Jalankan perintah dari direktori utama repositori.
 
@@ -18,7 +20,7 @@ Runner menulis manifest `artifacts/train_025pct.csv`, `artifacts/train_050pct.cs
 
 ## Menjalankan pelatihan
 
-Pada Colab dengan GPU, [notebook Colab](data_quantity_colab.ipynb) membaca `preprocessed/` dan `tokenizer/` dari Google Drive. Notebook menyalin masukan ke ruang kerja lokal Colab dan menyimpan hasil di `dataset/data_quantity_artifacts/`.
+Pada Colab dengan GPU, [notebook Colab](data_quantity_colab.ipynb) membaca `preprocessed/` dan `tokenizer/` dari Google Drive. Notebook menyalin masukan ke ruang kerja Colab dan mengekspor hasil ke Google Drive dengan nama `data_quantity_artifacts_<waktu-run>`.
 
 Untuk menjalankan di CPU lokal, gunakan [notebook CPU](data_quantity_local_cpu.ipynb) dari direktori utama repositori. Notebook memasang dependensi pada [requirements-fine-tuning.txt](../../requirements-fine-tuning.txt) dan menyimpan hasil ke `artifacts_local_cpu/`.
 
@@ -38,6 +40,14 @@ bash experiments/data_quantity/run_experiment.sh --epochs 3 --device cuda
 
 Samakan konfigurasi model, tokenizer, jadwal, dan seed pada ketiga kondisi. Log dan keluaran dari skrip tersimpan di `artifacts/runs/<condition>/`.
 
-## Catatan percobaan Colab
+## Format audio masukan
 
-Percobaan 29 November 2026 berhenti saat memuat audio pada kondisi 25%. Kondisi 50% dan 100% mencapai tahap persiapan subset. [Diagnosis dan format masukan yang diperlukan](analysis_report.md)
+Manifest prapemrosesan harus merujuk berkas WAV PCM 16-bit, mono, dengan laju sampel 16 kHz. Jika notebook melaporkan format yang berbeda, siapkan ulang audio dari manifest pembagian data.
+
+```bash
+python -m src.preprocessing.preprocess_pipeline \
+  --stage audio --manifest data/splits/manifest.csv \
+  --data-root . --output-dir data/preprocessed
+```
+
+Untuk Colab, salin audio hasil prapemrosesan ke `preprocessed/audio/` di folder data Google Drive yang digunakan notebook.

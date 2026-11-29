@@ -1,6 +1,6 @@
 # Pengenalan ucapan bahasa Sunda
 
-Sistem pengenalan ucapan otomatis (ASR) ini mengadaptasi MMS-1B berbasis wav2vec 2.0 dengan *Connectionist Temporal Classification* (CTC) pada korpus bahasa Sunda K04 dan K08. Checkpoint epoch ke-21 mencapai **WER 26,87%** dan **CER 7,38%** pada 311 ujaran dari tiga penutur uji dengan referensi terkoreksi. WER dan CER masing-masing mengukur tingkat kesalahan kata dan karakter. [Metrik evaluasi akhir](experiments/error_analysis/results/mms-1b-refinement/analisis/model_utama/utama-test/metrics.json)
+Sistem pengenalan ucapan otomatis (ASR) ini mengadaptasi MMS-1B berbasis wav2vec 2.0 dengan *Connectionist Temporal Classification* (CTC) pada korpus bahasa Sunda K04 dan K08. Checkpoint epoch ke-21 mencapai **WER 26,87%** dan **CER 7,38%** pada 311 ujaran dari tiga penutur uji dengan referensi terkoreksi. WER dan CER masing-masing mengukur tingkat kesalahan kata dan karakter. [Notebook evaluasi akhir](notebooks/asr_evaluasi_final_executed.ipynb)
 
 [![Demo MMS-1B yang menampilkan audio masukan, hasil transkripsi, dan metrik waktu](docs/figures/demo-mms-1b.gif)](docs/figures/demo-mms-1b-laporan.png)
 
@@ -14,13 +14,14 @@ Audio diubah menjadi mono 16 kHz. Ekstraktor konvolusional MMS-1B menghasilkan f
 
 *Alur pemrosesan audio, ekstraksi fitur, Transformer, dan dekode CTC.*
 
-## Notebook dan dataset
+## Notebook utama dan dataset
 
-| Notebook | Isi |
+| Acuan utama | Isi |
 | --- | --- |
-| [Speech ASR 5.0](notebooks/speech-asr%205.0.ipynb) | Persiapan data, seleksi konfigurasi, pelatihan, dan hasil awal Kaggle. [Versi Kaggle](https://www.kaggle.com/code/rusminnurwadin/speech-asr-5-0/notebook) |
+| [Speech ASR 5.0](notebooks/speech-asr%205.0.ipynb) | Prapemrosesan, seleksi konfigurasi, pelatihan, dan pemilihan checkpoint MMS-1B epoch ke-21. [Versi Kaggle](https://www.kaggle.com/code/rusminnurwadin/speech-asr-5-0/notebook) |
 | [Evaluasi akhir](notebooks/asr_evaluasi_final_executed.ipynb) | Skor pada referensi terkoreksi, analisis kesalahan, grafik E1 sampai E5, dan contoh ujaran. |
-| [Evaluasi ulang referensi](notebooks/asr_rescore_5_0_executed.ipynb) | Perbandingan skor sebelum dan sesudah koreksi pada prediksi yang sama. |
+
+[Notebook penghitungan ulang](notebooks/asr_rescore_5_0_executed.ipynb) melengkapi evaluasi akhir dengan perbandingan skor sebelum dan sesudah koreksi referensi.
 
 Dataset K04 dan K08 tersedia di [Google Drive](https://drive.google.com/file/d/1oW_2kR1rMIltoDMmbys3-8f0W2HJRr-C/view?usp=sharing). Lampiran dataset pada notebook Kaggle dapat memerlukan izin akses.
 
@@ -67,7 +68,7 @@ python -m src.preprocessing.preprocess_pipeline
 
 ## Hasil eksperimen
 
-Evaluasi akhir memasangkan prediksi tersimpan dengan referensi berdasarkan ID rekaman. Penyelarasan 157 transkripsi K04:S08 mengubah skor checkpoint yang sama dari **39,40% WER dan 21,21% CER** menjadi **26,87% WER dan 7,38% CER**. [Daftar koreksi](data/curation/s08_realignment.csv) · [Ringkasan evaluasi akhir](experiments/error_analysis/results/mms-1b-refinement/ringkasan_evaluasi.md)
+Evaluasi akhir menghitung WER dan CER dari prediksi tersimpan dengan mencocokkan setiap ID rekaman ke referensi uji. Skor uji di bawah memakai referensi terkoreksi, termasuk 157 transkripsi K04:S08 yang diselaraskan kembali. [Ringkasan evaluasi akhir](experiments/error_analysis/results/mms-1b-refinement/ringkasan_evaluasi.md) · [Riwayat koreksi referensi](experiments/error_analysis/results/mms-1b-refinement/ringkasan_evaluasi.md#koreksi-referensi-uji)
 
 ![WER dan CER MMS-1B menurut korpus serta distribusi operasi penyuntingan kata](experiments/error_analysis/results/mms-1b-refinement/grafik/05-evaluasi-uji.png)
 
