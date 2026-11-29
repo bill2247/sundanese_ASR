@@ -3,6 +3,9 @@
 Timed section = preprocessing + forward pass + greedy decoding (the ``inference_seconds`` of
 src.inference). Reading files from disk and loading the model are excluded; model loading is timed
 separately. Raw test-split audio is used so the preprocessing cost matches real use.
+
+The transcriptions produced while timing are also scored (WER/CER per duration group, normalized and
+scored like src.evaluation.evaluate), so speed and accuracy come from the same run.
 """
 
 import argparse
@@ -19,11 +22,15 @@ from time import perf_counter
 import numpy as np
 import torch
 
+from src.evaluation.calculate_cer import character_stats
+from src.evaluation.calculate_wer import ErrorStats, word_stats
 from src.evaluation.classify_errors import DURATION_BINS, duration_bucket
+from src.evaluation.evaluate import NORMALIZATION, reference_text
 from src.inference.load_model import LoadedModel, add_model_arguments, load_model
 from src.inference.transcribe import prepare_audio, transcribe_signals
 from src.models.model_config import SAMPLE_RATE
 from src.preprocessing.audio_loader import AudioLoadError, load_audio
+from src.tokenizer.normalize_transcript import normalize_transcript
 from src.training.batches import SPLITS
 from src.training.save_checkpoint import save_json
 
@@ -59,17 +66,19 @@ def read_audio(
 ) -> list[dict]:
     """Test-split records from the preprocessed manifest, loaded from their raw source files."""
     with manifest.open(encoding="utf-8-sig", newline="") as stream:
-        ids = [row["record_id"] for row in csv.DictReader(stream) if row["split"] == split]
+        rows = [row for row in csv.DictReader(stream) if row["split"] == split]
     with raw_manifest.open(encoding="utf-8-sig", newline="") as stream:
         raw_paths = {row["record_id"]: row["audio_path"] for row in csv.DictReader(stream)}
-    missing = [record_id for record_id in ids if record_id not in raw_paths]
+    missing = [row["record_id"] for row in rows if row["record_id"] not in raw_paths]
     if missing:
         raise ValueError(f"{raw_manifest}: no raw audio path for {len(missing)} records, e.g. {missing[:3]}")
     records = []
-    for record_id in ids[:limit]:
+    for row in rows[:limit]:
+        record_id = row["record_id"]
         audio = load_audio(raw_paths[record_id], data_root, record_id)
         records.append({"record_id": record_id, "waveform": audio.waveform, "sample_rate": audio.sample_rate,
-                        "duration_seconds": audio.duration_seconds, "synthetic": False})
+                        "duration_seconds": audio.duration_seconds, "synthetic": False,
+                        "reference": reference_text(row)})
     if not records:
         raise ValueError(f"{manifest}: split {split!r} has no records")
     return records
@@ -94,11 +103,20 @@ def synthetic_records(records: list[dict], targets: list[float], count: int, see
     return made
 
 
-def timed_batch(loaded: LoadedModel, group: list[dict]) -> float:
+def timed_transcription(loaded: LoadedModel, group: list[dict]) -> tuple[float, list[str]]:
     began = perf_counter()
     signals = [prepare_audio(r["waveform"], r["sample_rate"]) for r in group]
-    transcribe_signals(loaded, signals)
-    return perf_counter() - began
+    texts = transcribe_signals(loaded, signals)
+    return perf_counter() - began, texts
+
+
+def timed_batch(loaded: LoadedModel, group: list[dict]) -> float:
+    return timed_transcription(loaded, group)[0]
+
+
+def accuracy(reference: str, prediction: str) -> tuple[ErrorStats, ErrorStats]:
+    prediction = normalize_transcript(prediction, NORMALIZATION)
+    return word_stats(reference, prediction), character_stats(reference, prediction)
 
 
 def warm_up(loaded: LoadedModel, records: list[dict], runs: int) -> None:
@@ -114,10 +132,11 @@ def describe(values: list[float]) -> dict:
 def per_utterance(loaded: LoadedModel, records: list[dict], repeats: int) -> list[dict]:
     rows = []
     for number, record in enumerate(records, start=1):
-        times = [timed_batch(loaded, [record]) for _ in range(repeats)]
+        runs = [timed_transcription(loaded, [record]) for _ in range(repeats)]
+        times = [elapsed for elapsed, _ in runs]
         stats = describe(times)
         duration = record["duration_seconds"]
-        rows.append({
+        row = {
             "record_id": record["record_id"],
             "synthetic": record["synthetic"],
             "duration_seconds": round(duration, 6),
@@ -127,7 +146,13 @@ def per_utterance(loaded: LoadedModel, records: list[dict], repeats: int) -> lis
             "latency_std": stats["std"],
             "rtf_median": stats["median"] / duration,
             "times": times,
-        })
+            "reference": record.get("reference"),
+            "prediction": runs[-1][1][0],
+        }
+        if row["reference"] is not None:  # synthetic inputs are cut mid-utterance and have no reference
+            words, chars = accuracy(row["reference"], row["prediction"])
+            row.update(wer=words.rate, cer=chars.rate, word_stats=words.to_dict(), char_stats=chars.to_dict())
+        rows.append(row)
         if number % 25 == 0 or number == len(records):
             print(f"  {number}/{len(records)} utterances", flush=True)
     return rows
@@ -144,7 +169,15 @@ def group_summary(rows: list[dict]) -> list[dict]:
         audio = sum(row["duration_seconds"] for row in members)
         busy = sum(row["latency_median"] for row in members)
         rtfs = [row["rtf_median"] for row in members]
+        scored = [row for row in members if row["reference"] is not None]
+        words, chars = ErrorStats(), ErrorStats()
+        for row in scored:
+            word, char = accuracy(row["reference"], row["prediction"])
+            words.merge(word)
+            chars.merge(char)
         summary.append({
+            "wer": words.rate if scored else None,
+            "cer": chars.rate if scored else None,
             "group": label,
             "utterances": len(members),
             "mean_duration_seconds": audio / len(members),
@@ -196,6 +229,10 @@ def fmt(value: float, digits: int = 3) -> str:
     return f"{value:.{digits}f}"
 
 
+def pct(value: float | None) -> str:
+    return "n/a" if value is None else f"{value * 100:.1f}%"
+
+
 def table(headers: list[str], rows: list[list[str]]) -> str:
     lines = ["| " + " | ".join(headers) + " |", "| " + " | ".join("---" for _ in headers) + " |"]
     return "\n".join(lines + ["| " + " | ".join(row) + " |" for row in rows])
@@ -214,11 +251,16 @@ def render(results: dict) -> str:
         "## Latensi dan RTF per durasi (batch size 1)",
         "",
         table(["Kelompok", "Ujaran", "Rerata durasi (s)", "Median latensi (s)", "Median RTF",
-               "RTF rerata ± std", "Throughput (s audio/s)"],
+               "RTF rerata ± std", "Throughput (s audio/s)", "WER", "CER"],
               [[g["group"], str(g["utterances"]), fmt(g["mean_duration_seconds"], 2),
                 fmt(g["median_latency_seconds"]), fmt(g["rtf_median"]),
-                f"{fmt(g['rtf_mean'])} ± {fmt(g['rtf_std'])}", fmt(g["throughput_audio_seconds_per_second"], 1)]
+                f"{fmt(g['rtf_mean'])} ± {fmt(g['rtf_std'])}", fmt(g["throughput_audio_seconds_per_second"], 1),
+                pct(g["wer"]), pct(g["cer"])]
                for g in results["duration_groups"]]),
+        "",
+        f"WER dan CER dihitung dari transkripsi yang dihasilkan saat pengukuran, dengan normalisasi "
+        f"`{NORMALIZATION}` seperti `src.evaluation.evaluate`. Audio sintetis dipotong di tengah ujaran sehingga "
+        "tidak memiliki referensi.",
     ]
     if results["batch_sizes"]:
         parts += ["", "## Throughput per batch size", "",
@@ -278,7 +320,7 @@ def plot(results: dict, output: Path) -> None:
 
 def write_utterances(path: Path, rows: list[dict]) -> None:
     fields = ["record_id", "synthetic", "duration_seconds", "bucket", "latency_median", "latency_mean",
-              "latency_std", "rtf_median"]
+              "latency_std", "rtf_median", "wer", "cer", "reference", "prediction"]
     with path.open("w", encoding="utf-8", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=fields, extrasaction="ignore")
         writer.writeheader()
