@@ -27,7 +27,12 @@ def load_pretrained(
 
 
 def load_checkpoint(directory: Path) -> tuple[Wav2Vec2ForCTC, Wav2Vec2FeatureExtractor, CTCTokenizer]:
-    model = Wav2Vec2ForCTC.from_pretrained(directory, local_files_only=True, use_safetensors=True)
+    from .mms_adapter import BASE_FILE, load_adapter_checkpoint
+
+    if (Path(directory) / BASE_FILE).is_file():
+        model = load_adapter_checkpoint(directory)
+    else:
+        model = Wav2Vec2ForCTC.from_pretrained(directory, local_files_only=True, use_safetensors=True)
     tokenizer = CTCTokenizer.load(directory)
     if (model.config.vocab_size, model.config.pad_token_id) != (tokenizer.vocab_size, tokenizer.blank_id):
         raise ValueError(f"{directory}: model vocabulary or CTC blank does not match the tokenizer")

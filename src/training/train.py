@@ -9,6 +9,8 @@ import torch
 from torch.utils.data import DataLoader
 
 from ..models.load_pretrained import load_checkpoint, load_pretrained
+from ..models.mms_adapter import (ADAPTER_MODEL, adapter_optimizer, load_adapter_model, load_trainable_state,
+                                  save_adapter_checkpoint, trainable_state)
 from ..models.model_config import BASE_MODEL, MODEL_REVISIONS
 from ..models.wav2vec_ctc import freeze_features
 from ..preprocessing.audio_loader import AudioLoadError
@@ -33,6 +35,19 @@ def nonnegative(value: str) -> int:
     return number
 
 
+OPTIMIZERS = {"adamw": "AdamW", "adamw8bit": "AdamW8bit"}
+
+
+def optimizer_class(name: str):
+    if name == "adamw8bit":
+        try:
+            from bitsandbytes.optim import AdamW8bit
+        except ImportError as error:
+            raise ValueError("--optimizer adamw8bit needs bitsandbytes: pip install bitsandbytes") from error
+        return AdamW8bit
+    return torch.optim.AdamW
+
+
 def make_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Fine-tune wav2vec 2.0 with the Sundanese CTC tokenizer")
     parser.add_argument("--manifest", type=Path, default=Path("data/preprocessed/preprocessed_manifest.csv"))
@@ -50,6 +65,12 @@ def make_parser() -> argparse.ArgumentParser:
     parser.add_argument("--pad-samples", type=positive, help="pad audio to a multiple of this sample count")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--encoder", choices=("frozen", "unfrozen"), default="frozen")
+    parser.add_argument("--adapter", metavar="LANG",
+                        help=f"train only the MMS language adapter and CTC head of LANG (e.g. sun); "
+                             f"--model defaults to {ADAPTER_MODEL}")
+    parser.add_argument("--optimizer", choices=OPTIMIZERS, default="adamw",
+                        help="adamw8bit (bitsandbytes, CUDA only) cuts optimizer memory about 4x, "
+                             "needed to fully fine-tune facebook/mms-1b on a 16 GB GPU")
     parser.add_argument("--device", choices=("auto", "cpu", "mps", "cuda"), default="auto")
     parser.add_argument("--train-limit", type=positive)
     parser.add_argument("--validation-limit", type=positive)
@@ -76,7 +97,7 @@ def make_loader(data, options, collate, seed=None):
 
 def run_settings(options, device, tokenizer, revision, counts):
     fields = ("model", "batch_size", "accumulation", "learning_rate", "seed", "encoder",
-              "train_limit", "validation_limit", "no_state")
+              "train_limit", "validation_limit", "no_state", "adapter")
     with options.manifest.open("rb") as stream:
         digest = file_digest(stream, "sha256").hexdigest()
     return {
@@ -90,7 +111,7 @@ def run_settings(options, device, tokenizer, revision, counts):
         "records": counts,
         "tokenizer": {"vocab": tokenizer.vocab, "blank": tokenizer.blank_id,
                       "normalization": tokenizer.normalization_preset},
-        "optimizer": "AdamW",
+        "optimizer": OPTIMIZERS[getattr(options, "optimizer", "adamw")],
         "gradient_checkpointing": True,
         "gradient_clip": 1.0,
         "versions": {library: version(library) for library in ("torch", "transformers", "numpy", "scipy")},
@@ -98,6 +119,8 @@ def run_settings(options, device, tokenizer, revision, counts):
 
 
 def make_optimizer(model, options, head_only):
+    if options.adapter:
+        return adapter_optimizer(model, options.learning_rate)
     if head_only:
         model.freeze_base_model()
         rate = options.head_learning_rate
@@ -106,7 +129,15 @@ def make_optimizer(model, options, head_only):
             model.wav2vec2.requires_grad_(True)
         freeze_features(model, options.encoder == "frozen")
         rate = options.learning_rate
-    return torch.optim.AdamW((p for p in model.parameters() if p.requires_grad), lr=rate)
+    return optimizer_class(options.optimizer)((p for p in model.parameters() if p.requires_grad), lr=rate)
+
+
+MACHINE_SETTINGS = ("device", "versions", "pad_samples")
+
+def same_run(saved: dict, current: dict) -> bool:
+    strip = lambda settings: {key: value for key, value in settings.items()
+                              if key not in MACHINE_SETTINGS and not (key == "adapter" and value is None)}
+    return strip(saved) == strip(current)
 
 
 def run_train(options) -> list[dict]:
@@ -116,6 +147,8 @@ def run_train(options) -> list[dict]:
         raise ValueError("--head-epochs cannot exceed --epochs")
     if options.head_epochs and (not math.isfinite(options.head_learning_rate) or options.head_learning_rate <= 0):
         raise ValueError("Head learning rate must be finite and positive")
+    if options.adapter and (options.head_epochs or options.encoder != "frozen"):
+        raise ValueError("--adapter trains only the adapter and CTC head; drop --head-epochs and --encoder")
     if options.resume and options.no_state:
         raise ValueError("--resume requires saved training state")
     directory = options.output
@@ -130,15 +163,22 @@ def run_train(options) -> list[dict]:
     train = AudioSet(splits["train"], options.train_limit, options.seed)
     validation = AudioSet(splits["validation"], options.validation_limit, options.seed)
     tokenizer = CTCTokenizer.load(options.tokenizer)
-    revision = options.revision or MODEL_REVISIONS.get(options.model)
+    torch.manual_seed(options.seed)
+    if options.adapter:
+        if options.model == BASE_MODEL:
+            options.model = ADAPTER_MODEL
+        revision = options.revision or MODEL_REVISIONS.get(options.model)
+        texts = [record.text for split in ("train", "validation") for record in splits[split]]
+        model, features, tokenizer = load_adapter_model(options.model, revision, options.adapter, tokenizer, texts)
+    else:
+        revision = options.revision or MODEL_REVISIONS.get(options.model)
+        model, features = load_pretrained(options.model, revision, tokenizer)
     settings = run_settings(options, device, tokenizer, revision, {"train": len(train), "validation": len(validation)})
     directory.mkdir(parents=True, exist_ok=True)
     settings_file = directory / "run.json"
-    if options.resume and json.loads(settings_file.read_text()) != settings:
+    if options.resume and not same_run(json.loads(settings_file.read_text()), settings):
         raise ValueError(f"{settings_file}: configuration changed since the saved run")
 
-    torch.manual_seed(options.seed)
-    model, features = load_pretrained(options.model, revision, tokenizer)
     model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
     model.to(device)
     collate = Collate(features, tokenizer, options.pad_samples)
@@ -149,7 +189,10 @@ def run_train(options) -> list[dict]:
     previous = None
     if options.resume:
         previous = torch.load(state, map_location="cpu", weights_only=True)
-        model.load_state_dict(previous["model"])
+        if options.adapter:
+            load_trainable_state(model, previous["model"])
+        else:
+            model.load_state_dict(previous["model"])
         history = previous["history"]
     else:
         save_json(settings_file, settings)
@@ -179,9 +222,12 @@ def run_train(options) -> list[dict]:
         history.append(row)
         if metric_key(row) < best_key:
             best_key = metric_key(row)
-            save_model(best, model, features, tokenizer)
+            if options.adapter:
+                save_adapter_checkpoint(best, model, features, tokenizer, options.model, revision)
+            else:
+                save_model(best, model, features, tokenizer)
         if not options.no_state:
-            save_state(state, model, optimizer, history)
+            save_state(state, model, optimizer, history, trainable_state(model) if options.adapter else None)
         save_json(directory / "history.json", history)
         print(json.dumps(row), flush=True)
     return history

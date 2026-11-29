@@ -31,8 +31,10 @@ def save_model(
             item.replace(directory / item.name)
 
 
-def save_state(path: Path, model: Wav2Vec2ForCTC, optimizer: torch.optim.Optimizer, history: list) -> None:
+def save_state(path: Path, model: Wav2Vec2ForCTC, optimizer: torch.optim.Optimizer, history: list,
+               weights: dict | None = None) -> None:
     with TemporaryDirectory(dir=path.parent) as staging:
         state = Path(staging) / path.name
-        torch.save({"model": model.state_dict(), "optimizer": optimizer.state_dict(), "history": history}, state)
+        weights = model.state_dict() if weights is None else weights
+        torch.save({"model": weights, "optimizer": optimizer.state_dict(), "history": history}, state)
         state.replace(path)
