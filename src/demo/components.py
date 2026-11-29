@@ -19,7 +19,7 @@ def gradio_audio(value) -> tuple[np.ndarray, int]:
     sample_rate, data = value
     data = np.asarray(data)
     if data.size == 0:
-        raise InferenceError("Audio kosong.")
+        raise InferenceError("Audio kosong. Unggah WAV atau rekam ulang.")
     return (data.T if data.ndim == 2 else data), int(sample_rate)
 
 
@@ -28,7 +28,7 @@ def transcribe(loaded: LoadedModel, value) -> tuple[str, str]:
     result = transcribe_array(loaded, waveform, sample_rate)
     rtf = result.inference_seconds / result.duration_seconds
     details = (
-        f"| Durasi audio | Waktu inference | RTF | Device |\n"
+        f"| Durasi audio | Waktu inferensi | RTF | Perangkat |\n"
         f"| --- | --- | --- | --- |\n"
         f"| {result.duration_seconds:.2f} s | {result.inference_seconds:.2f} s | {rtf:.3f} | {result.device} |"
     )
@@ -45,7 +45,7 @@ def warm_up(loaded: LoadedModel, seconds: float = 3.0, runs: int = 2) -> None:
 def model_card(loaded: LoadedModel) -> str:
     info = loaded.info()
     return (
-        f"**Checkpoint:** `{info['checkpoint']}` · **Device:** {info['device']} · "
+        f"**Checkpoint:** `{info['checkpoint']}` · **Perangkat:** {info['device']} · "
         f"**Decoding:** {info['decoding']} · **Normalisasi teks:** `{info['normalization_preset']}`"
     )
 
