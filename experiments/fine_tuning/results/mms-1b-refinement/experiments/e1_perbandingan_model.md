@@ -1,6 +1,6 @@
 # E1 · Perbandingan model
 
-E1 membandingkan model utama MMS-1B dengan model siap pakai, model MMS-300M, dan adaptasi MMS-1B-All pada 311 ujaran uji yang sama. Skor utama mengikuti evaluasi final dengan normalisasi baku.
+E1 membandingkan model utama MMS-1B dengan model siap pakai, model MMS-300M, dan adaptasi MMS-1B-All pada 311 ujaran uji yang sama. Skor utama mengikuti evaluasi final dengan normalisasi baku dan referensi uji yang telah diselaraskan kembali. Artefak run Kaggle masih menyimpan skor awal sebelum penyelarasan referensi.
 
 | Kondisi | WER | CER |
 | --- | ---: | ---: |

@@ -9,7 +9,7 @@
 | Normalisasi transkripsi | [e5_normalization.json](experiments/e5_normalization.json), [laporan E5](experiments/e5_normalisasi_transkripsi.md) | Lengkap |
 | Efisiensi inferensi | [Laporan E6](experiments/e6_efisiensi_inferensi.md) | Lengkap |
 
-Checkpoint epoch 21 mencapai WER 39.40% dan CER 21.21% pada 311 ujaran dari 3 penutur uji.
+Run Kaggle awal mencatat WER 39,40% dan CER 21,21% pada 311 ujaran dari 3 penutur uji. Setelah referensi 157 ujaran K04:S08 diselaraskan kembali, laporan final melaporkan WER 26,87% dan CER 7,38% untuk checkpoint epoch ke-21.
 
 Kesalahan kata terdiri atas 1033 substitusi, 165 penghapusan, dan 238 penyisipan. Tabel per penutur, korpus, durasi, dan frekuensi kata tersedia di laporan evaluasi.
 
