@@ -24,7 +24,7 @@ Repository ini mencakup seluruh pipeline: integrasi dataset, preprocessing audio
 | Preprocessing dan tokenizer, E5 | Ranashahira Reztaputri | `src/preprocessing/`, `src/tokenizer/`                             | `data/preprocessed/*.json`, `data/tokenizer/vocabulary_report.json`                                                      |
 | Model dan fine-tuning, E2, E3   | Muh. Rusmin Nurwadin   | `src/models/`, `src/training/`, `experiments/fine_tuning/`         | [experiments/fine_tuning/README.md](experiments/fine_tuning/README.md)                                                   |
 | Evaluasi dan error analysis     | Nayla Zahira           | `src/evaluation/`, `experiments/error_analysis/`                   | Laporan hasil pada `experiments/error_analysis/results/`                                                                 |
-| Inference, integrasi, E6        | Mayla Yaffa            | `src/inference/`, `src/demo/`, `experiments/inference_efficiency/` | Hasil E6 pada [experiments/inference_efficiency/results/summary.md](experiments/inference_efficiency/results/summary.md) |
+| Inference, integrasi, E6        | Mayla Yaffa            | `src/inference/`, `src/demo/`, `experiments/inference_efficiency/` | Hasil E6 per model pada [experiments/inference_efficiency/results/](experiments/inference_efficiency/results/) |
 
 Rincian tugas tercantum pada [pembagian_tugas.md](pembagian_tugas.md), backlog per fokus pada [tickets/](tickets/), dan spesifikasi tugas pada [spesifikasi.md](spesifikasi.md).
 
@@ -173,10 +173,28 @@ Buka `http://127.0.0.1:7860`. Demo menerima unggahan audio atau rekaman mikrofon
 ### 7. Benchmark efisiensi inference (E6)
 
 ```sh
-python -m experiments.inference_efficiency.benchmark --checkpoint experiments/fine_tuning/runs/full/NAMA_RUN
+# checkpoint dengan arsitektur MMS-300M dan MMS-1B-all untuk pengukuran kecepatan
+python -m experiments.inference_efficiency.prepare_checkpoints mms-300m mms-1b-all-sun
+
+python -m experiments.inference_efficiency.benchmark \
+  --checkpoint experiments/fine_tuning/runs/benchmark/mms-300m \
+  --output experiments/inference_efficiency/results/mms-300m
 ```
 
-Benchmark mengukur preprocessing, forward pass, dan decoding pada seluruh 311 ujaran test (audio mentah), ditambah audio sintetis 30 dan 60 detik, dengan 3 kali warm-up dan 5 pengulangan. Batch size 1, 2, 4, dan 8 dibandingkan pada 40 ujaran. Direktori `--output` (default `experiments/inference_efficiency/results`) harus kosong. Hasil tercantum pada [experiments/inference_efficiency/results/summary.md](experiments/inference_efficiency/results/summary.md), dengan data mentah pada `results.json` dan grafik pada `rtf_vs_duration.png` dan `throughput_vs_batch_size.png`.
+Benchmark mengukur preprocessing, forward pass, dan decoding pada seluruh 311 ujaran test (audio mentah), ditambah audio sintetis 30 dan 60 detik, dengan 3 kali warm-up dan 5 pengulangan. Batch size 1, 2, 4, dan 8 dibandingkan pada 40 ujaran. Transkripsi yang dihasilkan saat pengukuran juga dinilai, sehingga setiap kelompok durasi memiliki RTF beserta WER dan CER. Direktori `--output` harus kosong. Opsi `--repeats`, `--synthetic-count`, `--batch-sizes`, dan `--batch-subset` dapat dikecilkan untuk model besar.
+
+Kecepatan inference bergantung pada arsitektur, bukan pada nilai bobot. `prepare_checkpoints` membuat checkpoint dengan arsitektur model tim tanpa menunggu checkpoint hasil fine-tuning: MMS-300M dengan CTC head baru (transkripsinya tidak bermakna, hanya untuk kecepatan) dan MMS-1B-all dengan adapter Sunda zero-shot dari Meta (model yang berfungsi). Hasil setiap model tersimpan pada `experiments/inference_efficiency/results/<model>/`: `summary.md`, `results.json`, `per_utterance.csv`, `rtf_vs_duration.png`, dan `throughput_vs_batch_size.png`.
+
+Error analysis khusus inference mengukur WER pada audio panjang (gabungan ujaran test sekitar 30 dan 60 detik dibandingkan dengan ujaran yang sama bila ditranskripsi satu per satu), konsistensi hasil antara batch size dan antara audio mentah dan audio hasil preprocessing, serta rekaman di luar korpus:
+
+```sh
+python -m experiments.inference_efficiency.error_analysis \
+  --checkpoint experiments/fine_tuning/runs/full/NAMA_RUN \
+  --output experiments/inference_efficiency/error_analysis/NAMA_RUN \
+  [--recordings folder_rekaman]
+```
+
+Folder rekaman berisi berkas WAV dan `references.csv` dengan kolom `file,reference,condition`.
 
 ### Pengujian
 
@@ -189,9 +207,25 @@ Pengujian memakai model wav2vec 2.0 kecil berbobot acak sehingga tidak memerluka
 
 ## Hasil
 
-**Fine-tuning (E2, E3).** Eksperimen pilot (48 rekaman training, 24 validation, 2 epoch) menghasilkan validation WER 100% pada semua konfigurasi dan WER 99,97% serta CER 96,49% pada test. Model belum keluar dari fase awal training CTC ketika hanya memprediksi blank token. Dua uji overfit dijalankan untuk memeriksa apakah pipeline training mampu belajar. Pada 16 rekaman selama 240 langkah update (learning rate 1e-4), training loss turun dari 11,8 ke sekitar 2,9 lalu mendatar dan keluaran masih kosong. Pada 4 rekaman selama 500 langkah update, training loss terus turun hingga sekitar 2,25 dan model mulai mereproduksi struktur kalimat training. Contohnya, referensi "sanajan keur libur kadang kadang kuring tetep ngerjakeun pancén kuliah utamana lamun geus deukeut kana wates waktu ngumpulkeun pancén" ditranskripsi menjadi "san adanadann pancén ah ta lamn ana wa wann pancén". Hasil ini menunjukkan pipeline training berfungsi, tetapi model membutuhkan jauh lebih banyak langkah update untuk keluar dari fase blank. Konfigurasi default (5 epoch, sekitar 940 langkah pada data penuh, learning rate 3e-5, tanpa warmup) kemungkinan belum cukup. Training penuh dengan jumlah langkah lebih besar, sebaiknya pada GPU, diperlukan untuk checkpoint final.
+**Model pralatih dan fine-tuning (E1).** Perbandingan pada 311 ujaran test dengan normalisasi `default` ([e1_summary.json](experiments/pretrained_comparison/results/e1_summary.json)):
 
-**Efisiensi inference (E6).** Pada CPU AMD Ryzen 7 8840HS tanpa GPU, median RTF seluruh split test adalah 0,073: audio ditranskripsi sekitar 13,6 kali lebih cepat daripada durasinya. Audio sintetis 60 detik memiliki RTF 0,091. Pada CPU, batch size 1 memberi throughput tertinggi karena padding pada batch yang lebih besar menambah komputasi. Kecepatan tidak bergantung pada bobot checkpoint, sehingga hasil ini berlaku untuk model final dengan arsitektur yang sama.
+| Model | WER | CER |
+| ----- | --: | --: |
+| MMS-1B-all + adapter Sunda, fine-tuned | 24,5% | 6,5% |
+| MMS-300M, fine-tuned | 35,0% | 10,1% |
+| MMS-1B-all + adapter Sunda, zero-shot | 36,1% | 10,2% |
+
+Pilot awal dengan wav2vec2-base (48 rekaman training, 2 epoch) menghasilkan WER 100% karena model belum keluar dari fase awal training CTC yang hanya memprediksi blank token. Uji overfit pada 4 rekaman selama 500 langkah update menunjukkan pipeline training mampu belajar, sehingga hasil pilot disebabkan jumlah langkah update yang terlalu sedikit.
+
+**Efisiensi inference (E6).** Diukur pada CPU AMD Ryzen 7 8840HS (8 thread PyTorch, tanpa GPU) dengan audio mentah seluruh split test dan batch size 1:
+
+| Arsitektur | Parameter | Median RTF | Median latensi | RTF audio 60 s | WER / CER saat diukur |
+| ---------- | --------: | ---------: | -------------: | -------------: | --------------------- |
+| wav2vec2-base | 95 juta | 0,073 | 0,31 s | 0,091 | tidak bermakna (checkpoint smoke test) |
+| MMS-300M | 315 juta | 0,186 | 0,87 s | 0,211 | tidak bermakna (CTC head baru) |
+| MMS-1B-all + adapter | 965 juta | 0,400 | 1,70 s | 0,438 | 36,1% / 10,1% (zero-shot) |
+
+Ketiga arsitektur berjalan lebih cepat daripada real-time di CPU. MMS-1B sekitar 2,2 kali lebih lambat daripada MMS-300M dan 5,5 kali lebih lambat daripada wav2vec2-base, tetapi tetap memproses satu detik audio dalam sekitar 0,4 detik. Dengan WER fine-tuned 24,5% dibanding 35,0% pada MMS-300M, MMS-1B memberi akurasi lebih baik dengan latensi yang masih dapat diterima untuk demo. RTF ujaran pendek lebih tinggi karena biaya tetap per pemanggilan, dan RTF audio 60 detik naik karena biaya self-attention. Batch size 1 memberi throughput tertinggi pada ketiga arsitektur karena padding menambah komputasi. WER dan CER zero-shot yang dihasilkan benchmark sama dengan hasil `src.evaluation.evaluate` pada E1, sehingga jalur inference dari audio mentah menghasilkan transkripsi yang konsisten dengan pipeline evaluasi. MMS-1B diukur dengan satu pengulangan per ujaran dan eksperimen batch pada 20 ujaran karena waktu komputasi. Pengukuran MMS-1B memerlukan RAM bebas yang cukup: saat mesin virtual berjalan, RTF naik ke sekitar 1,8 dan tidak stabil karena memori dipindahkan ke disk.
 
 **Model.** Checkpoint final belum tersedia. **TODO: tambahkan link penyimpanan checkpoint final.**
 
@@ -223,7 +257,8 @@ tickets/             backlog per fokus
 
 - Korpus kecil (3,56 jam, 21 speaker). Split test hanya berisi 3 speaker, sehingga hasil evaluasi sensitif terhadap karakteristik speaker tersebut.
 - Decoding hanya memakai greedy CTC tanpa language model. Beam search dengan n-gram LM bahasa Sunda belum diimplementasikan.
-- Pada `wav2vec2-base`, padding dalam batch dapat sedikit mengubah teks keluaran karena model tidak menerima attention mask.
+- Pada `wav2vec2-base`, padding dalam batch dapat sedikit mengubah teks keluaran karena model tidak menerima attention mask. Model MMS memakai attention mask.
+- MMS-1B membutuhkan sekitar 4 GB RAM untuk bobotnya. Pada mesin dengan RAM terbatas, inference menjadi lambat dan tidak stabil bila memori harus dipindahkan ke disk.
 - Inference hanya membaca berkas WAV PCM. Demo dapat menerima format lain bila ffmpeg terpasang, karena Gradio memakainya untuk konversi.
 - Akurasi pada audio jauh lebih panjang daripada data training (maksimum sekitar 20 detik) belum teruji.
 
