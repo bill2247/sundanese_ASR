@@ -14,7 +14,7 @@ Repository ini mencakup seluruh pipeline: integrasi dataset, preprocessing audio
 | Evaluasi WER/CER dan error analysis                            | Selesai                                            |
 | Inference, demo, E6 (efisiensi inference)                      | Selesai                                            |
 | E4 (jumlah data training), E5 (normalisasi transkrip)          | Belum tersedia di repository                       |
-| Checkpoint final                                               | Belum tersedia (lihat [Hasil](#hasil))             |
+| Checkpoint final                                               | MMS-1B fine-tuned, tersedia di Kaggle (lihat [Hasil](#hasil)) |
 
 ## Pembagian tugas
 
@@ -212,8 +212,11 @@ Pengujian memakai model wav2vec 2.0 kecil berbobot acak sehingga tidak memerluka
 | Model | WER | CER |
 | ----- | --: | --: |
 | MMS-1B-all + adapter Sunda, fine-tuned | 24,5% | 6,5% |
+| **MMS-1B, fine-tuned (model final)** | **26,9%** | **7,4%** |
 | MMS-300M, fine-tuned | 35,0% | 10,1% |
 | MMS-1B-all + adapter Sunda, zero-shot | 36,1% | 10,2% |
+
+Skor model final dihitung dari prediksi checkpoint `asr-model.zip` ([test.json](experiments/pretrained_comparison/runs/mms-1b-kaggle-final/test.json)) dengan `src.inference.batch_inference` dan `src.evaluation.evaluate` pada normalisasi yang sama. Model final memiliki WER 45,5% pada speaker K04:S08 dan 18,8% pada kedua speaker K08, serta WER 48,2% pada ujaran di bawah 3 detik dibanding 18,5% pada ujaran minimal 10 detik.
 
 Pilot awal dengan wav2vec2-base (48 rekaman training, 2 epoch) menghasilkan WER 100% karena model belum keluar dari fase awal training CTC yang hanya memprediksi blank token. Uji overfit pada 4 rekaman selama 500 langkah update menunjukkan pipeline training mampu belajar, sehingga hasil pilot disebabkan jumlah langkah update yang terlalu sedikit.
 
@@ -225,9 +228,11 @@ Pilot awal dengan wav2vec2-base (48 rekaman training, 2 epoch) menghasilkan WER 
 | MMS-300M | 315 juta | 0,186 | 0,87 s | 0,211 | tidak bermakna (CTC head baru) |
 | MMS-1B-all + adapter | 965 juta | 0,400 | 1,70 s | 0,438 | 36,1% / 10,1% (zero-shot) |
 
-Ketiga arsitektur berjalan lebih cepat daripada real-time di CPU. MMS-1B sekitar 2,2 kali lebih lambat daripada MMS-300M dan 5,5 kali lebih lambat daripada wav2vec2-base, tetapi tetap memproses satu detik audio dalam sekitar 0,4 detik. Dengan WER fine-tuned 24,5% dibanding 35,0% pada MMS-300M, MMS-1B memberi akurasi lebih baik dengan latensi yang masih dapat diterima untuk demo. RTF ujaran pendek lebih tinggi karena biaya tetap per pemanggilan, dan RTF audio 60 detik naik karena biaya self-attention. Batch size 1 memberi throughput tertinggi pada ketiga arsitektur karena padding menambah komputasi. WER dan CER zero-shot yang dihasilkan benchmark sama dengan hasil `src.evaluation.evaluate` pada E1, sehingga jalur inference dari audio mentah menghasilkan transkripsi yang konsisten dengan pipeline evaluasi. MMS-1B diukur dengan satu pengulangan per ujaran dan eksperimen batch pada 20 ujaran karena waktu komputasi. Pengukuran MMS-1B memerlukan RAM bebas yang cukup: saat mesin virtual berjalan, RTF naik ke sekitar 1,8 dan tidak stabil karena memori dipindahkan ke disk.
+Ketiga arsitektur berjalan lebih cepat daripada real-time di CPU. MMS-1B sekitar 2,2 kali lebih lambat daripada MMS-300M dan 5,5 kali lebih lambat daripada wav2vec2-base, tetapi tetap memproses satu detik audio dalam sekitar 0,4 detik. Dengan WER model final 26,9% dibanding 35,0% pada MMS-300M fine-tuned, MMS-1B memberi akurasi lebih baik dengan latensi yang masih dapat diterima untuk demo. RTF ujaran pendek lebih tinggi karena biaya tetap per pemanggilan, dan RTF audio 60 detik naik karena biaya self-attention. Batch size 1 memberi throughput tertinggi pada ketiga arsitektur karena padding menambah komputasi. WER dan CER zero-shot yang dihasilkan benchmark sama dengan hasil `src.evaluation.evaluate` pada E1, sehingga jalur inference dari audio mentah menghasilkan transkripsi yang konsisten dengan pipeline evaluasi. MMS-1B diukur dengan satu pengulangan per ujaran dan eksperimen batch pada 20 ujaran karena waktu komputasi. Pengukuran MMS-1B memerlukan RAM bebas yang cukup: saat mesin virtual berjalan, RTF naik ke sekitar 1,8 dan tidak stabil karena memori dipindahkan ke disk. Model final memiliki arsitektur yang sama dengan MMS-1B-all tanpa adapter bahasa, sehingga kecepatannya mengikuti baris MMS-1B-all.
 
-**Model.** Checkpoint final belum tersedia. **TODO: tambahkan link penyimpanan checkpoint final.**
+**Error analysis inference (model final).** Ujaran test yang digabung menjadi input sekitar 30 dan 60 detik memiliki WER sekitar 3,5 poin lebih tinggi daripada ujaran yang sama bila ditranskripsi satu per satu (28,4% menjadi 31,8%, dan 20,0% menjadi 23,6%). Kesalahan tambahan terutama berupa kata yang hilang dan kata yang menempel di batas ujaran. Model zero-shot jauh lebih terdampak (WER naik 10,7 poin pada input 60 detik), sehingga fine-tuning membuat model lebih tahan terhadap input yang lebih panjang daripada data training, walaupun audio panjang tetap sebaiknya dipotong per segmen sebelum ditranskripsi. Batch size 8 dan audio mentah dengan preprocessing penuh menghasilkan teks yang identik dengan batch size 1 dari audio hasil preprocessing pada seluruh 40 ujaran yang diuji ([hasil](experiments/inference_efficiency/error_analysis/mms-1b-final/summary.md)).
+
+**Model.** Checkpoint final adalah `facebook/mms-1b` revisi `0d2f7adb9903d98894d70ae11f7fbdfc8cb71a69` yang di-fine-tune dengan CTC pada GPU Kaggle (epoch terbaik 21 dari 22 berdasarkan validation WER). Checkpoint tersedia sebagai `asr-output/asr-model.zip` pada output notebook [Speech ASR 5.0](https://www.kaggle.com/code/rusminnurwadin/speech-asr-5-0/output). Ekstrak folder `asr-model/best/` dari arsip ke `experiments/fine_tuning/runs/kaggle-mms-1b/best/`, lalu gunakan `--checkpoint experiments/fine_tuning/runs/kaggle-mms-1b` pada perintah inference, demo, dan benchmark.
 
 ## Struktur repository
 
