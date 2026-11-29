@@ -1,0 +1,903 @@
+{
+  "model": {
+    "checkpoint": "experiments/fine_tuning/runs/benchmark/mms-1b-all-sun/best",
+    "device": "cpu",
+    "decoder": "greedy",
+    "decoding": "greedy CTC (argmax per frame, collapse repeats, drop blank)",
+    "vocab_size": 44,
+    "blank_id": 0,
+    "normalization_preset": "default",
+    "sample_rate": 16000,
+    "feat_extract_norm": "layer"
+  },
+  "normalization": "default",
+  "seed": 42,
+  "long_audio": {
+    "gap_seconds": 0.3,
+    "summary": [
+      {
+        "target_seconds": 30.0,
+        "samples": 5,
+        "mean_duration_seconds": 33.595800000000004,
+        "utterances": 29,
+        "long": {
+          "wer": 0.3765432098765432,
+          "cer": 0.1211827435773146,
+          "words": {
+            "rate": 0.3765432098765432,
+            "errors": 122,
+            "reference_length": 324,
+            "substitutions": 98,
+            "deletions": 20,
+            "insertions": 4,
+            "correct": 206,
+            "utterances": 5
+          },
+          "characters": {
+            "rate": 0.1211827435773146,
+            "errors": 250,
+            "reference_length": 2063,
+            "substitutions": 74,
+            "deletions": 116,
+            "insertions": 60,
+            "correct": 1873,
+            "utterances": 5
+          }
+        },
+        "single": {
+          "wer": 0.3425925925925926,
+          "cer": 0.10373242850218128,
+          "words": {
+            "rate": 0.3425925925925926,
+            "errors": 111,
+            "reference_length": 324,
+            "substitutions": 95,
+            "deletions": 14,
+            "insertions": 2,
+            "correct": 215,
+            "utterances": 5
+          },
+          "characters": {
+            "rate": 0.10373242850218128,
+            "errors": 214,
+            "reference_length": 2063,
+            "substitutions": 78,
+            "deletions": 119,
+            "insertions": 17,
+            "correct": 1866,
+            "utterances": 5
+          }
+        }
+      },
+      {
+        "target_seconds": 60.0,
+        "samples": 5,
+        "mean_duration_seconds": 64.9292,
+        "utterances": 50,
+        "long": {
+          "wer": 0.38740157480314963,
+          "cer": 0.11205815993983455,
+          "words": {
+            "rate": 0.38740157480314963,
+            "errors": 246,
+            "reference_length": 635,
+            "substitutions": 175,
+            "deletions": 63,
+            "insertions": 8,
+            "correct": 397,
+            "utterances": 5
+          },
+          "characters": {
+            "rate": 0.11205815993983455,
+            "errors": 447,
+            "reference_length": 3989,
+            "substitutions": 95,
+            "deletions": 313,
+            "insertions": 39,
+            "correct": 3581,
+            "utterances": 5
+          }
+        },
+        "single": {
+          "wer": 0.2803149606299213,
+          "cer": 0.07144647781398847,
+          "words": {
+            "rate": 0.2803149606299213,
+            "errors": 178,
+            "reference_length": 635,
+            "substitutions": 152,
+            "deletions": 13,
+            "insertions": 13,
+            "correct": 470,
+            "utterances": 5
+          },
+          "characters": {
+            "rate": 0.07144647781398847,
+            "errors": 285,
+            "reference_length": 3989,
+            "substitutions": 102,
+            "deletions": 132,
+            "insertions": 51,
+            "correct": 3755,
+            "utterances": 5
+          }
+        }
+      }
+    ],
+    "samples": [
+      {
+        "target_seconds": 30.0,
+        "sample": 0,
+        "duration_seconds": 33.772,
+        "utterances": 8,
+        "record_ids": [
+          "K04:S08:S08_T02_018.wav",
+          "K04:S08:S08_T01_013.wav",
+          "K04:S08:S08_T03_039.wav",
+          "K04:S08:S08_T03_024.wav",
+          "K04:S08:S08_T03_013.wav",
+          "K04:S08:S08_T02_032.wav",
+          "K04:S08:S08_T02_013.wav",
+          "K08:S06:S06_T03_004.wav"
+        ],
+        "reference": "kuliah tapi aya ogé poé anu jadwalna rada ari indung mah ibu rumah tangga sanajan henteu salawasna jeung ngarojong urang bapa abdi atawa iraha abdi rék balik kelompok kadang kadang abdi jeung babaturan sabab jadwal kuliah kadang rada padet abdi kudu bisa ngatur waktu sangkan henteu telat ari karédok mah sayur sayuran atah nu tos diberesihan dicampur ku sambel kacang rasana gurih rada amis sareng tiasa rada lada numutkeun karesep",
+        "long_prediction": "tapi aya oge poe anu jeduana rada kadang ari indung mah ibu rumah tang kanajan henteu salawasna katujeun ngarojen urang bapa abdi atawa iraha abdi rek baliklompok kadang kadang abdi jeung babaturan ngelokken sabab jadua kuliah kadang rada padet abdi kudu bisa ngater waktu sangkan henteu tele ari karedok mah sayur sayuran atah nu tos diberesihan dicampur ku sambel kacang rasana gurih rada amis sareng tiasa pada lada numutken karesep",
+        "single_prediction": "ulh tapi aya oge poe anu jedulna nari injung mah ibu rumahtang anajan huntuh salawasna jeung ngaro jeun urangbapab tawa iraha abdi rek bai kadang kadang abdi jeung bebaturan sabab jadua kuliah kadeng rada padet apdi kudu bisa ngatur waktu sangkan hente ari karedok mah sayur sayuran atah nu tos diberesihan dicampur ku sambel kacang rasana gurih pada amis sareng tiasa pada lada numutken karesep",
+        "long": {
+          "wer": 0.2714285714285714,
+          "cer": 0.11805555555555555,
+          "words": {
+            "rate": 0.2714285714285714,
+            "errors": 19,
+            "reference_length": 70,
+            "substitutions": 15,
+            "deletions": 2,
+            "insertions": 2,
+            "correct": 53,
+            "utterances": 1
+          },
+          "characters": {
+            "rate": 0.11805555555555555,
+            "errors": 51,
+            "reference_length": 432,
+            "substitutions": 12,
+            "deletions": 18,
+            "insertions": 21,
+            "correct": 402,
+            "utterances": 1
+          }
+        },
+        "single": {
+          "wer": 0.4142857142857143,
+          "cer": 0.13657407407407407,
+          "words": {
+            "rate": 0.4142857142857143,
+            "errors": 29,
+            "reference_length": 70,
+            "substitutions": 24,
+            "deletions": 5,
+            "insertions": 0,
+            "correct": 41,
+            "utterances": 1
+          },
+          "characters": {
+            "rate": 0.13657407407407407,
+            "errors": 59,
+            "reference_length": 432,
+            "substitutions": 20,
+            "deletions": 38,
+            "insertions": 1,
+            "correct": 374,
+            "utterances": 1
+          }
+        }
+      },
+      {
+        "target_seconds": 30.0,
+        "sample": 1,
+        "duration_seconds": 39.08,
+        "utterances": 5,
+        "record_ids": [
+          "K04:S08:S08_T01_030.wav",
+          "K04:S08:S08_T01_026.wav",
+          "K08:S06:S06_T04_011.wav",
+          "K08:S05:S05_T05_009.wav",
+          "K08:S06:S06_T01_009.wav"
+        ],
+        "reference": "hiji kadang kadang ngagunakeun basa indonesia kadang aya basa ari ngeunaan basa ti leuleutik waktu tugas desain parantos réngsé abdi resep ningali deui hasilna ti skétsa awal dugi ka gambar anu langkung rapih kaulinan téh keur abdi lain ukur hiburan waktu milu turnamén abdi ogé diajar komunikasi jeung ngajaga fokus pas pertandingan nu pangkarasana téh magang sareng skripsi kedah jalan babarengan dua duana merlukeun perhatian sareng ampir unggal dinten kedah aya kamajuan",
+        "long_prediction": "adang kadangngagunaken basa indonesia kadang aya basa ampe aringenaan basa tieletikbwaktu tugas disin parangtos rengse abdi resep ningali deui hasilna ti sketsa awal dugi ka gambar nu langkung rapih kaulanan teh kerabdi lain ukur hiburan waktu milih tunamen abdiohge diajar komunikasi jeung ngajaga okus pas pertandingan nu pangkarasana teh magang sareng sripsij kedah jalam babarengan dua duana merlukan perhatian sareng ambir ungal dinten kedah aya kamajuan",
+        "single_prediction": "nhiji kadang kadang ngagunakeun basa indonesia kadang aya basa ari ngunaan basa ti ele waktu tugas disain parangtos rengse abdi resep ningali deui hasilna ti sketsa awal dugi ka gambar anu langkung rapih kaulanan teh keur abdi lain ukur hiburan waktu milih tunamen abdi ohge diajar komunikasi jeung ngajaga fokus pas pertandingan nu pangkarasana teh magang sareng skripsis kedah jalam babarengan dua duana mepluken perhatian sareng ambir unggal dinten kedah aya kamajuan",
+        "long": {
+          "wer": 0.4027777777777778,
+          "cer": 0.09915611814345991,
+          "words": {
+            "rate": 0.4027777777777778,
+            "errors": 29,
+            "reference_length": 72,
+            "substitutions": 23,
+            "deletions": 6,
+            "insertions": 0,
+            "correct": 43,
+            "utterances": 1
+          },
+          "characters": {
+            "rate": 0.09915611814345991,
+            "errors": 47,
+            "reference_length": 474,
+            "substitutions": 16,
+            "deletions": 23,
+            "insertions": 8,
+            "correct": 435,
+            "utterances": 1
+          }
+        },
+        "single": {
+          "wer": 0.2361111111111111,
+          "cer": 0.056962025316455694,
+          "words": {
+            "rate": 0.2361111111111111,
+            "errors": 17,
+            "reference_length": 72,
+            "substitutions": 17,
+            "deletions": 0,
+            "insertions": 0,
+            "correct": 55,
+            "utterances": 1
+          },
+          "characters": {
+            "rate": 0.056962025316455694,
+            "errors": 27,
+            "reference_length": 474,
+            "substitutions": 13,
+            "deletions": 9,
+            "insertions": 5,
+            "correct": 452,
+            "utterances": 1
+          }
+        }
+      },
+      {
+        "target_seconds": 30.0,
+        "sample": 2,
+        "duration_seconds": 30.696,
+        "utterances": 7,
+        "record_ids": [
+          "K04:S08:S08_T04_002.wav",
+          "K08:S06:S06_T03_001.wav",
+          "K04:S08:S08_T02_002.wav",
+          "K04:S08:S08_T02_031.wav",
+          "K04:S08:S08_T02_038.wav",
+          "K04:S08:S08_T03_017.wav",
+          "K08:S05:S05_T01_014.wav"
+        ],
+        "reference": "jeung silih hormat ditanya naon jajanan atawa kadaharan sunda karesep manéh kumaha cara nyieunna poé biasana abdi hudang deung lamun aya tugas ngobrol babarengan sanggeus kagiatan yén kulawarga téh salah sahiji tempat mun keur aya kelas jeung jadwal magang nu padeukeut abdi kudu nyusun waktu ti peuting saméméhna supaya isukna teu kagok",
+        "long_prediction": "annaon jajanan atawa kadaharan sahundang karesep anjeun kumaha caranyieunnapoe biasana abdi hudang indeung lamun aya tugas kurang lebel bebarengan saengges kagiasayen keluarga teh salah sahiji tempat iki mun keraya kelas jeung jadual magang nu padeuket abdi kudu nyusun waktu tipeting samemehna supaya isukna teu kagok",
+        "single_prediction": "iihratitn naon jajanan atawa kadaharan sunda karesep anjeun kumaha caranieunna e biasana abdi hudan namun aya tugas pr bi bebarenan aanges kai ayn keluarga teh salah sahiji tempat mun keraya kelas jeung jadual magang nu padeuket abdi kudu nyusun waktu ti peting samemehna supaya isukna teu kagok",
+        "long": {
+          "wer": 0.5,
+          "cer": 0.21068249258160238,
+          "words": {
+            "rate": 0.5,
+            "errors": 26,
+            "reference_length": 52,
+            "substitutions": 19,
+            "deletions": 7,
+            "insertions": 0,
+            "correct": 26,
+            "utterances": 1
+          },
+          "characters": {
+            "rate": 0.21068249258160238,
+            "errors": 71,
+            "reference_length": 337,
+            "substitutions": 16,
+            "deletions": 37,
+            "insertions": 18,
+            "correct": 284,
+            "utterances": 1
+          }
+        },
+        "single": {
+          "wer": 0.4807692307692308,
+          "cer": 0.18397626112759644,
+          "words": {
+            "rate": 0.4807692307692308,
+            "errors": 25,
+            "reference_length": 52,
+            "substitutions": 18,
+            "deletions": 6,
+            "insertions": 1,
+            "correct": 28,
+            "utterances": 1
+          },
+          "characters": {
+            "rate": 0.18397626112759644,
+            "errors": 62,
+            "reference_length": 337,
+            "substitutions": 16,
+            "deletions": 44,
+            "insertions": 2,
+            "correct": 277,
+            "utterances": 1
+          }
+        }
+      },
+      {
+        "target_seconds": 30.0,
+        "sample": 3,
+        "duration_seconds": 30.936,
+        "utterances": 4,
+        "record_ids": [
+          "K04:S08:S08_T01_002.wav",
+          "K08:S05:S05_T02_012.wav",
+          "K08:S05:S05_T04_007.wav",
+          "K08:S06:S06_T05_004.wav"
+        ],
+        "reference": "umur abdi ayeuna dua puluh taun mun keur sibuk ku kuliah atawa gawé ngobrol jeung indung téh sok jadi momen nu pikaresepeun sanajan ngan sakeudeung abdi jadi ngarasa leuwih deukeut tapi nu panghésén maha lamun keur nyanghareupan materi nu beurat pisan kadang kudu maca sababaraha kali nyobaan kode gagal tuluy ngulang deui nepi ka ngarti aya pangalaman balanja nu paling matak inget atawa paling nyenangkeun",
+        "long_prediction": "umur abdi ayena dua puluh taun mun keur sibu kuli atawa gawe ngoblol jeung indung teh sok jadi momen nu pikaresepen sanajan ngan sakedeung abdi jadi ngarasa leuwih deuket tapi nu panghesena mah lamun keur nyangharepeun materi nu berat pisan kadang kudu maca sababaraha kali nyoban kode gagal tuluy ngudang deui nepi ka ngerti aya pangalaman balanja nu paling matak inget atawa paling ngenangken",
+        "single_prediction": "umur abdi ayeuna dua puluh taun mun keur sibu kulia atawa gawe ngobrol jeung indung teh sok jadi momen nu pikaresepen sanajan ngan sakedeung abdi jadi ngarasa leuwih deuket tapi nu panghesena mah lamun keur nyangharepeun materi nuberat pisan kadang kudu maca sababaraha kali nyoban kode gagal tuluy ngudang deui nepi ka ngerti aya pangalaman balanja nu paling matak inget atawa paing ngenangken",
+        "long": {
+          "wer": 0.27692307692307694,
+          "cer": 0.06388206388206388,
+          "words": {
+            "rate": 0.27692307692307694,
+            "errors": 18,
+            "reference_length": 65,
+            "substitutions": 17,
+            "deletions": 1,
+            "insertions": 0,
+            "correct": 47,
+            "utterances": 1
+          },
+          "characters": {
+            "rate": 0.06388206388206388,
+            "errors": 26,
+            "reference_length": 407,
+            "substitutions": 11,
+            "deletions": 14,
+            "insertions": 1,
+            "correct": 382,
+            "utterances": 1
+          }
+        },
+        "single": {
+          "wer": 0.27692307692307694,
+          "cer": 0.06142506142506143,
+          "words": {
+            "rate": 0.27692307692307694,
+            "errors": 18,
+            "reference_length": 65,
+            "substitutions": 16,
+            "deletions": 2,
+            "insertions": 0,
+            "correct": 47,
+            "utterances": 1
+          },
+          "characters": {
+            "rate": 0.06142506142506143,
+            "errors": 25,
+            "reference_length": 407,
+            "substitutions": 10,
+            "deletions": 14,
+            "insertions": 1,
+            "correct": 383,
+            "utterances": 1
+          }
+        }
+      },
+      {
+        "target_seconds": 30.0,
+        "sample": 4,
+        "duration_seconds": 33.495,
+        "utterances": 5,
+        "record_ids": [
+          "K04:S08:S08_T01_021.wav",
+          "K04:S08:S08_T03_057.wav",
+          "K08:S05:S05_T04_002.wav",
+          "K04:S08:S08_T01_018.wav",
+          "K08:S06:S06_T04_008.wav"
+        ],
+        "reference": "imah jeung loba kenangan ti mangsa pikeun abdi kulawarga henteu kudu salawasna ayeuna abdi kuliah di teknik informatika bari gawé ogé dina widang nu sarua ti mimiti nyobaan ngulik komputer jeung ngoding karasana cukup cocok sanajan ayeuna abdi kuliah di bandung nu paling matak bungah téh mun hasil desain dipuji ku dosen sanaos pujianana sederhana abdi ngarasa usaha sareng waktos nu dikaluarkeun téh aya hasilna",
+        "long_prediction": "nlogakenanganti manga khna piken abdi kaluar ge henteu kudu salawa ayeuna abdi kulia di teknik inpormatika bari gowe oge dina widang nu sarua ti mimiti nyoban ngulik komputer jeung ngoding karasana cukup cocokdna sanajen ayeuna abdi kulia dibandu nu paling matak bungah teh mun hasil disain dipuji kudu sen sanaos pujianana saderhana abdi ngarasa usaha sareng wakto senul dikaluarkan teh t aya hasilna",
+        "single_prediction": "imah jeung lobo kenangan ti mangsek pikeun abdi kaluarges henteu kuduh aaa ayeuna abdi kulia di teknik informatika bari gowe oge dina widang nu sarua ti mimiti nyoban ngulik komputer jeung ngoding karasana cukup cocok sanajan ayeuna abdi kula dibandu nu paling matak bungah teh mun hasil disain dipuji kudu hsen sanaos pujianana saderhana abdi ngarasa usaha sareng wakto senul dikaluarkan teh ta aya hasilna",
+        "long": {
+          "wer": 0.46153846153846156,
+          "cer": 0.13317191283292978,
+          "words": {
+            "rate": 0.46153846153846156,
+            "errors": 30,
+            "reference_length": 65,
+            "substitutions": 24,
+            "deletions": 4,
+            "insertions": 2,
+            "correct": 37,
+            "utterances": 1
+          },
+          "characters": {
+            "rate": 0.13317191283292978,
+            "errors": 55,
+            "reference_length": 413,
+            "substitutions": 19,
+            "deletions": 24,
+            "insertions": 12,
+            "correct": 370,
+            "utterances": 1
+          }
+        },
+        "single": {
+          "wer": 0.3384615384615385,
+          "cer": 0.09927360774818401,
+          "words": {
+            "rate": 0.3384615384615385,
+            "errors": 22,
+            "reference_length": 65,
+            "substitutions": 20,
+            "deletions": 1,
+            "insertions": 1,
+            "correct": 44,
+            "utterances": 1
+          },
+          "characters": {
+            "rate": 0.09927360774818401,
+            "errors": 41,
+            "reference_length": 413,
+            "substitutions": 19,
+            "deletions": 14,
+            "insertions": 8,
+            "correct": 380,
+            "utterances": 1
+          }
+        }
+      },
+      {
+        "target_seconds": 60.0,
+        "sample": 0,
+        "duration_seconds": 60.908,
+        "utterances": 9,
+        "record_ids": [
+          "K08:S05:S05_T05_013.wav",
+          "K08:S05:S05_T04_003.wav",
+          "K08:S05:S05_T02_015.wav",
+          "K04:S08:S08_T03_038.wav",
+          "K04:S08:S08_T03_009.wav",
+          "K08:S06:S06_T02_002.wav",
+          "K04:S08:S08_T02_019.wav",
+          "K04:S08:S08_T04_015.wav",
+          "K08:S05:S05_T03_008.wav"
+        ],
+        "reference": "sanajan ayeuna geus leuwih sibuk kaulinan tetep jadi cara abdi reureuh asal waktuna teu ngaganggu tanggung jawab nu ngajadikeun betah téh sabab sok aya hal anyar nu bisa dipelajari mimiti mah loba nu teu kaharti tapi pas programna hasil jalan aya rasa puas sorangan abdi mah hayang bisa leuwih sering nyéépkeun waktu jeung duanana sanajan ayeuna jadwal kuliah jeung gawé téh rada padet merlukeun tanaga jeung kasabaran lamun keur di imah abdi biasana ngobrol jeung bapa jeung indung di kulawarga abdi aya bapa indung sareng adi sadayana bageur sareng rajin dina ngalakukeun kagiatanana masing masing kosong lamun keur kuliah abdi ngadéngékeun katerangan abdi kadaharan henteu aya teu kadaharan nu sok ngingetkeun kana waktu budak cing caritakeun",
+        "long_prediction": "sanajan ayeuna geus lewih sibuk kaulinan tetep jadi cara abdi reureuh asal waktuna teu ngaganggu tangging jawab nu ngajadikeun betah teh sabab sok aya hal anyar nu bisa diplajari mimiti mah loba nu teu kaharti tapi pas programna hasil jalan aya rasa pua sorangan abdi mah ayang bisa leuwih sering nyiepken waktu jeung duanana sanajan ayeuna jadua kuliah jeung gawe teh rada padetimerlekun tenaga eng kasabaranlmnker diimahbdibiasan ngbro jeng bap engindgdi kulawarga bdi aya bapindngreng abdi sadayana bageur sareng rajin dina ngalakukan kagiatanana masing mingoolmner kulihbdnadngintbd dhra hnte aya teu kadaharan nu sok ngingetken kana waktu budak cing caritaken",
+        "single_prediction": "sanajan ayeuna geus leuwih sibuk kaulinan tetep jadi cara abdi reureuh asal waktuna teu ngaganggu tanjawab nu ngajadikeun betah teh sabab sok aya hal anyar nu bisa diplajari mimiti mah loba nu teu kaharti tapi pas programna hasil jalan aya rasa pua sorangan abdi mah hayang bisa leuwih sering nyiepken waktu jeung duanana sanajan ayeuna jedo kuliah jeung gawe teh rada padet i merlekun tenaga jeung kasabaran lamun ker di imah abdi biasana ngubro jeung bapa jeung indu di kulawarga abdi aya bapa indung sareng adi sadayana bageur sareng rajin dina ngalakuken kagiatanana masing masing lamun kerkuliah abdi ngadengikenat an abdi kadaharan aya teu kadaharan nu sok ngingetkeun kana waktu budak cing caritakeun",
+        "long": {
+          "wer": 0.39655172413793105,
+          "cer": 0.12751677852348994,
+          "words": {
+            "rate": 0.39655172413793105,
+            "errors": 46,
+            "reference_length": 116,
+            "substitutions": 29,
+            "deletions": 17,
+            "insertions": 0,
+            "correct": 70,
+            "utterances": 1
+          },
+          "characters": {
+            "rate": 0.12751677852348994,
+            "errors": 95,
+            "reference_length": 745,
+            "substitutions": 12,
+            "deletions": 82,
+            "insertions": 1,
+            "correct": 651,
+            "utterances": 1
+          }
+        },
+        "single": {
+          "wer": 0.1896551724137931,
+          "cer": 0.0738255033557047,
+          "words": {
+            "rate": 0.1896551724137931,
+            "errors": 22,
+            "reference_length": 116,
+            "substitutions": 17,
+            "deletions": 4,
+            "insertions": 1,
+            "correct": 95,
+            "utterances": 1
+          },
+          "characters": {
+            "rate": 0.0738255033557047,
+            "errors": 55,
+            "reference_length": 745,
+            "substitutions": 13,
+            "deletions": 40,
+            "insertions": 2,
+            "correct": 692,
+            "utterances": 1
+          }
+        }
+      },
+      {
+        "target_seconds": 60.0,
+        "sample": 1,
+        "duration_seconds": 61.913,
+        "utterances": 9,
+        "record_ids": [
+          "K08:S05:S05_T02_015.wav",
+          "K04:S08:S08_T01_028.wav",
+          "K08:S05:S05_T02_005.wav",
+          "K08:S06:S06_T01_009.wav",
+          "K08:S05:S05_T01_009.wav",
+          "K04:S08:S08_T03_019.wav",
+          "K08:S05:S05_T01_015.wav",
+          "K04:S08:S08_T02_002.wav",
+          "K08:S06:S06_T05_006.wav"
+        ],
+        "reference": "abdi mah hayang bisa leuwih sering nyéépkeun waktu jeung duanana sanajan ayeuna jadwal kuliah jeung gawé téh rada padet sabab bapa ti cirebon jeung indung ti banyumas ari di kulawarga saha nu paling deukeut jeung manéh kunaon bisa kitu nu pangkarasana téh magang sareng skripsi kedah jalan babarengan dua duana merlukeun perhatian sareng ampir unggal dinten kedah aya kamajuan nu karasa pisan téh pas gawé magang jeung tugas ahir numpuk bareng euy magang mah aya tanggung jawab unggal poé ari tugas ahir unggal minggu kudu aya kamajuan keur bimbingan urang bisa menta jadi sapopoé téh campur antara gawé kuliah jeung tugas ahir asli rada riweuh tapi abdi miharep kabéh bisa lancar nepi ka lulus poé biasana abdi hudang mun gaduh waktos luang sapoé pinuh badé ngalakukeun naon",
+        "long_prediction": "abdi mah ayang bisa lewih serin nyiepken waktu jeung duanana sanajan ayeuna jadua kuliah jeung gawe teh rada padetsabab bapa tina cirebon jeng indung ti danyumaari di kulawarga saha nu paling deket jeung maneh ku naon bisa kitu nu pangkarasana teh magang sareng sripsij kedah jalan babarengan dua duana merlukan perhatian sareng ambe ungal dinten kedah aya kamajuan nu karasa pisan teh pas gawe magang jeung tugas ahir numpuk bareng e magang mah aya tanggung jawap ungal poe ari tugas ahir unggal minggu kudu aya kamajuan keur bimbinganrang bis mta adi sapopoe teh campur antara gawe kuliah jeung tugas ahir asli rada riweuh tapi abdi miharep kabeh bisa lancar nepi ka lulusoiadhdngimun gadu watos luang sapoe pinuh bade ngalakuken naon",
+        "single_prediction": "abdi mah hayang bisa leuwih sering nyiepken waktu jeung duanana sanajan ayeuna jedo kuliah jeung gawe teh rada padet brga sabab bapa tina cirebon jeung indung tin bany ari di kulawarga saha nu paling deuke jeung maneh ku naon bisa kitu nu pangkarasana teh magang sareng skripsis kedah jalam babarengan dua duana mepluken perhatian sareng ambir unggal dinten kedah aya kamajuan nu karasa pisan teh pas gawe magang jeung tugas ahir numpuk bareng euh magang mah aya tanggun jawab unggal poe ari tugas ahir unggal minggu kudu aya kamajuan keur bimbingan urang bisa menta jadi sapapoe teh campuran tara gawe kuliah jeung tugas ahir asli rada riweuh tapi abdi miharep kabeh bisa lancar nepi ka lulus e biasana abdi hudan mun gadu waktos luang sapoe pinuh bade ngalaku ken naon",
+        "long": {
+          "wer": 0.3779527559055118,
+          "cer": 0.08903225806451613,
+          "words": {
+            "rate": 0.3779527559055118,
+            "errors": 48,
+            "reference_length": 127,
+            "substitutions": 39,
+            "deletions": 8,
+            "insertions": 1,
+            "correct": 80,
+            "utterances": 1
+          },
+          "characters": {
+            "rate": 0.08903225806451613,
+            "errors": 69,
+            "reference_length": 775,
+            "substitutions": 22,
+            "deletions": 43,
+            "insertions": 4,
+            "correct": 710,
+            "utterances": 1
+          }
+        },
+        "single": {
+          "wer": 0.2755905511811024,
+          "cer": 0.06709677419354838,
+          "words": {
+            "rate": 0.2755905511811024,
+            "errors": 35,
+            "reference_length": 127,
+            "substitutions": 32,
+            "deletions": 0,
+            "insertions": 3,
+            "correct": 95,
+            "utterances": 1
+          },
+          "characters": {
+            "rate": 0.06709677419354838,
+            "errors": 52,
+            "reference_length": 775,
+            "substitutions": 23,
+            "deletions": 17,
+            "insertions": 12,
+            "correct": 735,
+            "utterances": 1
+          }
+        }
+      },
+      {
+        "target_seconds": 60.0,
+        "sample": 2,
+        "duration_seconds": 66.885,
+        "utterances": 12,
+        "record_ids": [
+          "K04:S08:S08_T02_048.wav",
+          "K08:S06:S06_T05_009.wav",
+          "K04:S08:S08_T04_011.wav",
+          "K08:S06:S06_T03_013.wav",
+          "K04:S08:S08_T01_022.wav",
+          "K04:S08:S08_T01_015.wav",
+          "K04:S08:S08_T02_002.wav",
+          "K04:S08:S08_T01_024.wav",
+          "K08:S06:S06_T04_007.wav",
+          "K04:S08:S08_T03_034.wav",
+          "K04:S08:S08_T03_006.wav",
+          "K08:S06:S06_T04_004.wav"
+        ],
+        "reference": "abdi biasana tuang tuluy neruskeun upami lebet ka toko abdi biasana ningali heula modél sareng warnana tuluy mikir naha barangna bakal sering dianggo satai hayam abdi ogé resep kana kadaharan upami aya babaturan nu encan nyobian kadaharan sunda abdi hoyong ngajak nyobian dua duana supaya tiasa ngabandingkeun rasana keur leutik lamun keur libur kuliah anu umurna lima taun leuwih ngora tibatan abdi poé biasana abdi hudang imah sabab bisa papanggih deui jeung kalu upami aya revisi mendadak abdi kedah ngatur deui naon nu janten prioritas éta rada matak stres tapi sekaligus ngalatih supaya langkung rapih dina ngatur waktos jeung harepan hal anu dipikaresep ku adi abdi anu béda ku diajar arsitektur abdi janten terang yén hiji desain téh sanés ngan ukur katingal saé tapi seueur pertimbangan nu kedah dipikirkeun",
+        "long_prediction": "bditpami lebet katoko abdi biasana ningali heula model sereng warnana tuluy mikir naha barangna bakal seuing dianggoahbdi oge reepanaadanupami aya bebaturan nu encan nubian kadaharan sunda abdi hoyo ngajak nyubian dua duanana supaya tiasa ngabandingkeun rasana ker letik namunker libur kulianu umurna lima taun leuwih ngora ti batan abdi n poe biasanaabdi hudang iah imah sabab bisa papanggih deui jeng kal upami aya reisi mendadakabdi kedah ngatur deui naon anu janton prioritas eta rada matak stres tapi skaligus ngalatih supaya langkung rapih dina ngatur laktoseaddku diajar arsitektur abdi janton terang yen hiji disain teh sanes ngan ngukur katingal sae tapi seueur pertimbangan nu kedah dipikirkeun",
+        "single_prediction": "abdi biasana tuang tuluynere upami lebet katoko abdi biasana ningali heula model sereng warnana tuluy mikir naha barangna bakal seuing dianggo ta hyam abdi ogeh resep kana kadaharan upami aya bebaturan nu encan nyobian kadaharan sunda abdi hoyong ngajak nyobian dua duanana supaya tiasa ngabandingkeun rasana a ker letik namun ker libur kuria anu umurna lima taun leuwih mora ti batan ai e biasana abdi hudan a imah sabab bisa patangjih deui jeng ko upami air episi mendadak abdi kedah ngatur deui nanu janton prioritas eta rada matak stres tapi skaligus ngalatih supaya langkung rapih dina ngatur laktos karpan aa anu dipikaresep ku adi abdi nu b ku diajar arsitektur abi janton terang yen hiji disain teh sanes ngan ngukur katingal sae tapi seueur pertimbangan nu kedah dipikirkeun",
+        "long": {
+          "wer": 0.5038759689922481,
+          "cer": 0.18773006134969325,
+          "words": {
+            "rate": 0.5038759689922481,
+            "errors": 65,
+            "reference_length": 129,
+            "substitutions": 37,
+            "deletions": 26,
+            "insertions": 2,
+            "correct": 66,
+            "utterances": 1
+          },
+          "characters": {
+            "rate": 0.18773006134969325,
+            "errors": 153,
+            "reference_length": 815,
+            "substitutions": 18,
+            "deletions": 123,
+            "insertions": 12,
+            "correct": 674,
+            "utterances": 1
+          }
+        },
+        "single": {
+          "wer": 0.3798449612403101,
+          "cer": 0.09447852760736196,
+          "words": {
+            "rate": 0.3798449612403101,
+            "errors": 49,
+            "reference_length": 129,
+            "substitutions": 42,
+            "deletions": 4,
+            "insertions": 3,
+            "correct": 83,
+            "utterances": 1
+          },
+          "characters": {
+            "rate": 0.09447852760736196,
+            "errors": 77,
+            "reference_length": 815,
+            "substitutions": 27,
+            "deletions": 41,
+            "insertions": 9,
+            "correct": 747,
+            "utterances": 1
+          }
+        }
+      },
+      {
+        "target_seconds": 60.0,
+        "sample": 3,
+        "duration_seconds": 67.203,
+        "utterances": 12,
+        "record_ids": [
+          "K04:S08:S08_T03_047.wav",
+          "K04:S08:S08_T01_020.wav",
+          "K04:S08:S08_T01_005.wav",
+          "K04:S08:S08_T03_051.wav",
+          "K08:S06:S06_T04_002.wav",
+          "K04:S08:S08_T02_015.wav",
+          "K04:S08:S08_T04_010.wav",
+          "K04:S08:S08_T03_044.wav",
+          "K08:S05:S05_T04_009.wav",
+          "K08:S06:S06_T03_003.wav",
+          "K08:S06:S06_T02_008.wav",
+          "K08:S06:S06_T01_004.wav"
+        ],
+        "reference": "kaayaan dulur nepi ka rencana pikeun abdi di dinya aya kulawarga i abdi ayeuna nuju nincak semester genep ari jeung adi abdi ayeuna kuliah di jurusan arsitektur ti mimiti milih jurusan abdi ngagaduhan kahayang hiji waktos tiasa ngarancang bumi sorangan di kampus kagiatan abdi gumantung kana jadwal kuliah kacang salian ti kulawarga biasana kami targétna mah hayang jadi bos maksudna hayang boga tanggung jawab leuwih gedé bisa mingpin tim atawa malah ngawangun usaha sorangan cimol biasana didamel tina aci nu dicampur cai sareng bumbu terus diulen dibuleudkeun sareng digoréng lamun tos asak raoseun upami dibéré bumbu bubuk pangalaman sareng kulawarga naon nu paling berkesan kanggo manéh peutingna biasana ningali deui naon waé nu parantos dilakukeun mun tos rada capé abdi istirahat sareng saré supaya énjingna tiasa neruskeun deui",
+        "long_prediction": "kaayaan dulur nepi ka rencanna pikeun peieun abdi di dina aya kaluargaabdi ayeuna nujungincak semester genep ari jeng adi abdi ayeuna kuliah di jurusan arkitektur ti mimiti mili jurusan abdi ngagaduhan ka hayang hiji waktos tiasa ngarancang bumi sorangandikampus kagiatan abdi gumantung kana jadua pbuk aceng salian ti satian ku warga biasana kamit targetna mah hayang jadi bos maksutna hayang boga tangu jawab leuwih gede bisa mimpintim atawa malah ngawangen usaha sorangan cimol biasana didamel tina acing nu dicampur cai sareng bumbu terus diulen dibuletkeun sareng digoreng lamuntos asak raosen upami dibere bumbu bubuk pangalaman sareng kulawarga naon nu paling berkesan kanggo anjeun peutingna biasana ningali deui naon wae nu parantos dilakukeun mun tos pada cape abdi istirahat sareng sare supaya enjingna tiasa neruskeun deui",
+        "single_prediction": "kaayaan dulur nepi ka renca napiken bi aen abdi di dinya aya kaluarga abdi ayeuna nujung ninkak semester genep hari jeung adi abi ayeuna kuliah dijurusan arsitektur ti mimi ti mili jurusan abi ngagaduhan kahayang hiji wakto setiasa ngarancang bumi sorangan di kampus kagiatan abdi gumantung kana jad aia kacang salian ti nku warga biasana kamiet targetna mah hayang jadi bos maksudna hayang boga tanggun jawab leuwih gede bisa mimpin tim atawa malah ngawangn usaha sorangan cimol biasana didamel tina acing nu dicampur cai sareng bumbu terus diuleun dibuleutkeun sareng digoreng lamun tosasak raosen upami dibere bumbu bubuk pangalaman sareng kulawarga naon nu paling berkesan kanggo anjeun peutingna biasana ningali deui naon wae nu parantos dilakukeun muntos rada cape abdi istirahat sareng sare supaya enjingna tiasa neruskeun deui",
+        "long": {
+          "wer": 0.3359375,
+          "cer": 0.0861244019138756,
+          "words": {
+            "rate": 0.3359375,
+            "errors": 43,
+            "reference_length": 128,
+            "substitutions": 32,
+            "deletions": 7,
+            "insertions": 4,
+            "correct": 89,
+            "utterances": 1
+          },
+          "characters": {
+            "rate": 0.0861244019138756,
+            "errors": 72,
+            "reference_length": 836,
+            "substitutions": 28,
+            "deletions": 23,
+            "insertions": 21,
+            "correct": 785,
+            "utterances": 1
+          }
+        },
+        "single": {
+          "wer": 0.3359375,
+          "cer": 0.07416267942583732,
+          "words": {
+            "rate": 0.3359375,
+            "errors": 43,
+            "reference_length": 128,
+            "substitutions": 35,
+            "deletions": 4,
+            "insertions": 4,
+            "correct": 89,
+            "utterances": 1
+          },
+          "characters": {
+            "rate": 0.07416267942583732,
+            "errors": 62,
+            "reference_length": 836,
+            "substitutions": 20,
+            "deletions": 22,
+            "insertions": 20,
+            "correct": 794,
+            "utterances": 1
+          }
+        }
+      },
+      {
+        "target_seconds": 60.0,
+        "sample": 4,
+        "duration_seconds": 67.737,
+        "utterances": 8,
+        "record_ids": [
+          "K08:S06:S06_T02_013.wav",
+          "K08:S05:S05_T01_001.wav",
+          "K04:S08:S08_T03_056.wav",
+          "K04:S08:S08_T03_032.wav",
+          "K08:S05:S05_T01_002.wav",
+          "K08:S06:S06_T02_002.wav",
+          "K08:S06:S06_T01_006.wav",
+          "K08:S05:S05_T05_003.wav"
+        ],
+        "reference": "adik abdi ogé rajin sareng di bumi urang biasana silih bantosan lamun aya anu peryogi cing caritakeun atuh ti mimiti hudang isuk nepi ka saré deui sapopoé téh sok ngapain waé smp abdi hayang tetep boga hubungan anu deukeut jeung manéhna ku kituna urang kudu bisa ngatur duit ngajaga ari abdi mah poéna lumayan padet euy isuk hudang terus mandi jeung sarapan heula supaya aya tanaga biasana bari sarapan téh sok ngecek jadwal jeung pesen nu asup di kulawarga abdi aya bapa indung sareng adi sadayana bageur sareng rajin dina ngalakukeun kagiatanana masing masing mun libur mah abdi resep olahraga supados badan tetep seger saatos saminggu seueur diuk sareng mikirkeun tugas nu matak resep lain ukur hiburanana tapi aya tantangan jeung strategi kadang kudu mikir gancang jeung kompak jeung batur mah mun keur maén bareng",
+        "long_prediction": "adi abdi oge rajin sareng di bumi urang biasana silih bantosan namun aya nu priogi cing caritaken atuh ti mimiti hudang isuk nepi ka sare deui sapapoe teh sok ngapain waepbdi hayang tetep boa hubungan nu deke eng maeh ku kituna urang kudu bisa ngator duit gagari abdi mah poena lumaan padet eh isk hudang terus mani jeung sarapan hela supaya aya tanaga biasana bari sarapn th sok ecek jadwal jeung pesen nu asup di kulawarga abdi aya bapa indug sreng adi sadayana bageur sareng rajin dina ngalakukan kagiatanana masing masingmun libur mahabdi resep olah raga supados badan tetep seger saatos saminggu seueur dik sareng mikirken tugs nu matak resep lain ukur hiburanana tapi aya tantangan jeung strategi kadeng kudu mikir gancang jeung kompak jeung batur mah mun ker maen bareng",
+        "single_prediction": "adi apdioge rajin sareng di bumi urang biasana silih bantosan namun aya anu priogi cing caritakeun atuh ti mimiti hudang nisuk nepi ka sarea deui sapaboyo teh sok ngapain wae ismpe abdi hayang tetep boga humbungan anu dekeut jeung maneh ku kituna urang kudu bisa ngator duit ngajaga ari abdi mah poena lu maen padet euh isuk kudang terus mani jeung sarapan hela supaya aya tanaga besana bari sarapan teh sok ngecek jadwal jeung pesen nu asup di kulawarga abdi aya bapa indung sareng adi sadayana bageur sareng rajin dina ngalakuken kagiatanana masing masing mun libur mah abdi resep olah raga supados badan tetep seger saatos saminggu seueur diuk sareng mikirkeun tugas nu matak resep lain ukur hiburanana tapi aya tantangan jeung strategi kadang kudu mikir gancang jeung kompak jeung batur mah mun ker maen bareng",
+        "long": {
+          "wer": 0.32592592592592595,
+          "cer": 0.07090464547677261,
+          "words": {
+            "rate": 0.32592592592592595,
+            "errors": 44,
+            "reference_length": 135,
+            "substitutions": 38,
+            "deletions": 5,
+            "insertions": 1,
+            "correct": 92,
+            "utterances": 1
+          },
+          "characters": {
+            "rate": 0.07090464547677261,
+            "errors": 58,
+            "reference_length": 818,
+            "substitutions": 15,
+            "deletions": 42,
+            "insertions": 1,
+            "correct": 761,
+            "utterances": 1
+          }
+        },
+        "single": {
+          "wer": 0.21481481481481482,
+          "cer": 0.04767726161369193,
+          "words": {
+            "rate": 0.21481481481481482,
+            "errors": 29,
+            "reference_length": 135,
+            "substitutions": 26,
+            "deletions": 1,
+            "insertions": 2,
+            "correct": 108,
+            "utterances": 1
+          },
+          "characters": {
+            "rate": 0.04767726161369193,
+            "errors": 39,
+            "reference_length": 818,
+            "substitutions": 19,
+            "deletions": 12,
+            "insertions": 8,
+            "correct": 787,
+            "utterances": 1
+          }
+        }
+      }
+    ]
+  },
+  "consistency": {
+    "baseline": {
+      "condition": "preprocessed audio, batch size 1",
+      "score": {
+        "wer": 0.3491686460807601,
+        "cer": 0.10554699537750385,
+        "words": {
+          "rate": 0.3491686460807601,
+          "errors": 147,
+          "reference_length": 421,
+          "substitutions": 119,
+          "deletions": 18,
+          "insertions": 10,
+          "correct": 284,
+          "utterances": 40
+        },
+        "characters": {
+          "rate": 0.10554699537750385,
+          "errors": 274,
+          "reference_length": 2596,
+          "substitutions": 92,
+          "deletions": 135,
+          "insertions": 47,
+          "correct": 2369,
+          "utterances": 40
+        }
+      }
+    },
+    "comparisons": [
+      {
+        "condition": "preprocessed audio, batch size 8",
+        "utterances": 40,
+        "identical": 40,
+        "score": {
+          "wer": 0.3491686460807601,
+          "cer": 0.10554699537750385,
+          "words": {
+            "rate": 0.3491686460807601,
+            "errors": 147,
+            "reference_length": 421,
+            "substitutions": 119,
+            "deletions": 18,
+            "insertions": 10,
+            "correct": 284,
+            "utterances": 40
+          },
+          "characters": {
+            "rate": 0.10554699537750385,
+            "errors": 274,
+            "reference_length": 2596,
+            "substitutions": 92,
+            "deletions": 135,
+            "insertions": 47,
+            "correct": 2369,
+            "utterances": 40
+          }
+        },
+        "examples": []
+      },
+      {
+        "condition": "raw audio with full preprocessing, batch size 1",
+        "utterances": 40,
+        "identical": 38,
+        "score": {
+          "wer": 0.34679334916864607,
+          "cer": 0.10554699537750385,
+          "words": {
+            "rate": 0.34679334916864607,
+            "errors": 146,
+            "reference_length": 421,
+            "substitutions": 119,
+            "deletions": 18,
+            "insertions": 9,
+            "correct": 284,
+            "utterances": 40
+          },
+          "characters": {
+            "rate": 0.10554699537750385,
+            "errors": 274,
+            "reference_length": 2596,
+            "substitutions": 91,
+            "deletions": 136,
+            "insertions": 47,
+            "correct": 2369,
+            "utterances": 40
+          }
+        },
+        "examples": [
+          {
+            "record_id": "K04:S08:S08_T02_008.wav",
+            "reference": "supaya henteu",
+            "baseline": "topayat tern teu bo",
+            "prediction": "topayat ternt teu bo"
+          },
+          {
+            "record_id": "K04:S08:S08_T02_010.wav",
+            "reference": "mandi tuluy nyiapkeun barang barang anu rék dibawa ka kampus",
+            "baseline": "mandi tuluy nyapken barang barang anu rek dibawa kaam a a",
+            "prediction": "mandi tuluy nyapken barang barang anu rek dibawa kaam a"
+          }
+        ]
+      }
+    ]
+  }
+}
