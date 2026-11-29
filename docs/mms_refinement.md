@@ -24,9 +24,15 @@ Penghentian pada pelatihan penuh diperiksa setelah lima epoch adaptasi dan satu 
 
 Adaptor Sunda bawaan memiliki kosakata yang tidak mencakup seluruh karakter latih proyek. Karakter yang dibutuhkan ditambahkan pada akhir kosakata dan ID serta bobot keluaran lama dipertahankan. Inisialisasi dicatat dengan revisi model dan hash manifest. Validasi sebelum dan sesudah memakai audio, referensi, decoding greedy CTC, dan pembagian yang sama.
 
-## Evaluasi dan analisis
+## Checkpoint dan evaluasi akhir
 
-ASR siap pakai dengan adaptor Sunda dan MMS-1B hasil adaptasi dinilai pada ujaran uji yang sama. Studi jumlah data membandingkan 25%, 50%, dan 100% data latih pada epoch ke-8 dengan validasi dan uji tetap. Studi normalisasi transkripsi menilai prediksi yang sama dalam beberapa preset. Metrik utama memakai preset baku yang ditetapkan sebelum evaluasi. Tabel penutur, korpus, durasi, kualitas, kesalahan kata dan karakter, dan contoh transkripsi berasal dari evaluator proyek.
+Pelatihan penuh memilih checkpoint epoch ke-21 dengan WER validasi 38,82% dan CER validasi 12,77%. Pelatihan berhenti pada epoch ke-22 sesuai kriteria konvergensi. Profil `head-short` melatih kepala CTC selama satu epoch awal dengan laju `1e-3`, lalu menyesuaikan kepala CTC dengan laju `1e-4` dan 24 blok Transformer teratas dengan laju `3e-5`. Ekstraktor konvolusional tetap beku. [Konfigurasi](../experiments/fine_tuning/results/mms-1b-refinement/training/run.json) · [Riwayat pelatihan](../experiments/fine_tuning/results/mms-1b-refinement/training/history.json) · [Ringkasan penghentian](../experiments/fine_tuning/results/mms-1b-refinement/training/training_summary.json)
+
+![WER dan CER validasi dan subset latih selama 22 epoch](../experiments/fine_tuning/results/mms-1b-refinement/figures/riwayat-model.png)
+
+*Riwayat galat model utama selama pelatihan penuh.*
+
+Prediksi tersimpan menghasilkan WER 39,40% dan CER 21,21% pada referensi run awal. Setelah 157 referensi K04:S08 diselaraskan kembali, evaluasi pada 311 ujaran menghasilkan WER 26,87% dan CER 7,38% dengan normalisasi `default`. Penyelarasan hanya mencakup set uji. Metrik validasi dan pemilihan checkpoint mengikuti run awal. [Ringkasan evaluasi akhir](../experiments/error_analysis/results/mms-1b-refinement/ringkasan_evaluasi.md)
 
 ## Serah terima
 

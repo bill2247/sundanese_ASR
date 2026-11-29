@@ -1,10 +1,10 @@
-# Error analysis inference
+# Analisis inferensi MMS-1B-All dengan adaptor Sunda bawaan
 
-Checkpoint `experiments/fine_tuning/runs/benchmark/mms-1b-all-sun/best`, normalisasi `default`, decoding greedy CTC (argmax per frame, collapse repeats, drop blank).
+Checkpoint `experiments/fine_tuning/runs/benchmark/mms-1b-all-sun/best`, normalisasi `default`, dan dekode greedy CTC. Angka pada halaman ini berasal dari uji audio gabungan dan perbandingan jalur inferensi. [Evaluasi akhir pada 311 ujaran](../../../error_analysis/results/mms-1b-refinement/ringkasan_evaluasi.md)
 
 ## Audio panjang
 
-Ujaran test digabung dengan jeda 0.3 detik. WER gabungan dibandingkan dengan WER ujaran yang sama bila ditranskripsi satu per satu.
+Ujaran uji digabung dengan jeda 0,3 detik. WER dan CER audio gabungan dibandingkan dengan skor untuk ujaran yang sama apabila ditranskripsikan satu per satu.
 
 | Target | Sampel | Rerata durasi (s) | Ujaran | WER gabungan | WER per ujaran | CER gabungan | CER per ujaran |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -19,10 +19,12 @@ LONG  : sanajan ayeuna geus lewih sibuk kaulinan tetep jadi cara abdi reureuh as
 SINGLE: sanajan ayeuna geus leuwih sibuk kaulinan tetep jadi cara abdi reureuh asal waktuna teu ngaganggu tanjawab nu ngajadikeun betah teh sabab sok aya hal anyar nu bisa diplajari mimiti mah loba nu teu kaharti tapi pas programna hasil jalan aya rasa pua sorangan abdi mah hayang bisa leuwih sering nyiepke
 ```
 
-## Konsistensi jalur inference
+## Konsistensi jalur inferensi
 
-| Kondisi | Ujaran | Teks identik dengan baseline | WER | CER |
+| Kondisi | Ujaran | Teks identik dengan kondisi acuan | WER | CER |
 | --- | --- | --- | --- | --- |
-| preprocessed audio, batch size 1 | - | - | 34.9% | 10.6% |
-| preprocessed audio, batch size 8 | 40 | 40 | 34.9% | 10.6% |
-| raw audio with full preprocessing, batch size 1 | 40 | 38 | 34.7% | 10.6% |
+| Audio hasil prapemrosesan, ukuran batch 1 | - | - | 34.9% | 10.6% |
+| Audio hasil prapemrosesan, ukuran batch 8 | 40 | 40 | 34.9% | 10.6% |
+| Audio sumber dengan prapemrosesan lengkap, ukuran batch 1 | 40 | 38 | 34.7% | 10.6% |
+
+[Data analisis](results.json)

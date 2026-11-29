@@ -1,26 +1,18 @@
-## Ringkasan eksperimen
+# Ringkasan eksperimen Speech ASR 5.0
 
-| Eksperimen | Keluaran | Status |
-| --- | --- | --- |
-| ASR siap pakai dan adaptasi | [perbandingan_berpasangan.json](experiments/perbandingan_berpasangan.json), [laporan E1](experiments/e1_perbandingan_model.md) | Lengkap |
-| Laju belajar | [e2_e3.json](experiments/e2_e3.json), [laporan E2](experiments/e2_laju_belajar.md) | Lengkap |
-| Ekstraktor konvolusional | [e2_e3.json](experiments/e2_e3.json), [laporan E3](experiments/e3_ekstraktor.md) | Lengkap |
-| Jumlah data latih | [e4_data_quantity.json](experiments/e4_data_quantity.json), [laporan E4](experiments/e4_jumlah_data.md) | Lengkap |
-| Normalisasi transkripsi | [e5_normalization.json](experiments/e5_normalization.json), [laporan E5](experiments/e5_normalisasi_transkripsi.md) | Lengkap |
-| Efisiensi inferensi | [Laporan E6](experiments/e6_efisiensi_inferensi.md) | Lengkap |
+Checkpoint utama MMS-1B dipilih pada epoch ke-21. Pada 311 ujaran uji, arsip Kaggle mencatat WER 39,40% dan CER 21,21%. Evaluasi ulang dengan referensi terkoreksi menghasilkan **WER 26,87% dan CER 7,38%** dari prediksi yang sama. Skor terkoreksi berasal dari 757 substitusi, 55 penghapusan, dan 159 penyisipan kata. [Hasil awal](analysis/training-test/metrics.json) · [Evaluasi akhir](../../../error_analysis/results/mms-1b-refinement/ringkasan_evaluasi.md)
 
-Run Kaggle awal mencatat WER 39,40% dan CER 21,21% pada 311 ujaran dari 3 penutur uji. Setelah referensi 157 ujaran K04:S08 diselaraskan kembali, laporan final melaporkan WER 26,87% dan CER 7,38% untuk checkpoint epoch ke-21.
+![Galat transkripsi per korpus dan jumlah operasi penyuntingan kata](../../../error_analysis/results/mms-1b-refinement/grafik/05-evaluasi-uji.png)
 
-Kesalahan kata terdiri atas 1033 substitusi, 165 penghapusan, dan 238 penyisipan. Tabel per penutur, korpus, durasi, dan frekuensi kata tersedia di laporan evaluasi.
+*Perbandingan galat K04 dan K08 pada referensi terkoreksi. Set uji K04 diwakili satu penutur dan K08 diwakili dua penutur.*
 
-Model adaptasi berselisih -6.53 poin persentase WER dan -1.27 poin persentase CER dari ASR siap pakai pada ujaran yang sama. Kedua sistem memakai inisialisasi berbeda.
+| Eksperimen | Hasil dan sumber |
+| --- | --- |
+| [E1 · Perbandingan sistem](experiments/e1_perbandingan_model.md) | Pada referensi terkoreksi, model utama mencapai WER 26,87% dan MMS-1B-All dengan adaptor Sunda hasil fine-tuning mencapai 24,49%. |
+| [E2 · Laju belajar](experiments/e2_laju_belajar.md) | WER validasi pada epoch ke-12 berkisar antara 50,13% dan 56,30%. Laju `3e-5` menghasilkan WER terendah. |
+| [E3 · Ekstraktor konvolusional](experiments/e3_ekstraktor.md) | Pada epoch ke-8, pembaruan ekstraktor menurunkan WER validasi sebesar 0,93 poin persentase. Profil pelatihan penuh memakai ekstraktor beku. |
+| [E4 · Jumlah data latih](experiments/e4_jumlah_data.md) | Dari 25% ke 100% data latih, WER uji terkoreksi turun 6,36 poin persentase dan CER turun 1,07 poin persentase pada epoch ke-8. |
+| [E5 · Normalisasi transkripsi](experiments/e5_normalisasi_transkripsi.md) | Aturan penilaian yang berbeda menghasilkan rentang 23,16 poin persentase pada WER dan 4,67 pada CER. |
+| [E6 · Efisiensi inferensi](experiments/e6_efisiensi_inferensi.md) | Checkpoint MMS-1B epoch ke-21 diukur pada CPU lokal. Median latensi berada pada rentang 27,72 sampai 29,92 detik untuk tiga ujaran. |
 
-Dari 25% ke 100% data, WER uji berubah -4.69 dan CER -0.68 poin persentase pada epoch 8. Jumlah pembaruan optimizer per epoch berbeda mengikuti jumlah ujaran.
-
-Pilihan normalisasi menggeser WER hingga 19.17 dan CER hingga 3.76 poin persentase pada prediksi yang sama. Hasil utama memakai normalisasi baku yang telah ditetapkan.
-
-Laju belajar backbone dibandingkan pada epoch 12. Rentang WER validasi antar laju belajar mencapai 6.17 poin persentase.
-
-Strategi ekstraktor konvolusional dibandingkan pada epoch 8. Pembaruan ekstraktor menggeser WER validasi -0.93 dan CER -0.55 poin persentase.
-
-Satu seed dan sedikit penutur uji membatasi generalisasi. Perbedaan korpus, dialek, penutur, kualitas, dan topik dapat saling tumpang tindih. Dugaan salah pasangan audio dan transkripsi perlu dikonfirmasi dengan mendengarkan rekaman.
+Analisis berpasangan, laporan per ujaran, dan grafik dalam arsip Kaggle mencatat hasil dengan versi referensi pada saat run. Rincian evaluasi akhir tersedia dalam [arsip skor terkoreksi](../../../error_analysis/results/mms-1b-refinement/). Perbandingan dibatasi satu pembagian data menurut penutur dan satu seed per konfigurasi.

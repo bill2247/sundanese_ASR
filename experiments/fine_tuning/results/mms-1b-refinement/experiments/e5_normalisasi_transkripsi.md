@@ -1,18 +1,21 @@
 # E5 · Normalisasi transkripsi
 
-E5 menilai beberapa aturan normalisasi pada prediksi model yang sama. Semua kondisi memakai 311 ujaran uji. Perubahan skor mencerminkan aturan penilaian, bukan pelatihan ulang model.
+E5 menilai prediksi checkpoint utama pada 311 ujaran uji. Untuk setiap preset, evaluator menerapkan aturan yang sama pada prediksi dan transkripsi referensi terkoreksi. Variasi WER dan CER mencerminkan aturan penilaian atas keluaran model yang sama.
 
-| Preset | WER | CER |
-| --- | ---: | ---: |
-| minimal | 57,41% | 24,57% |
-| default | 39,40% | 21,21% |
-| no_fillers | 39,40% | 21,21% |
-| fold_accents | 38,24% | 20,81% |
-| aggressive | 38,24% | 20,81% |
+| Preset | Aturan utama | WER uji terkoreksi | CER uji terkoreksi |
+| --- | --- | ---: | ---: |
+| `minimal` | Pertahankan kapitalisasi, tag, dan tanda baca | 47,95% | 11,45% |
+| `default` | Kecilkan huruf, tangani tag dan tanda baca, serta ubah `ê` menjadi `e`. Pertahankan `é` | **26,87%** | **7,38%** |
+| `no_fillers` | Terapkan `default` dan hapus kata pengisi yang terdaftar | 26,87% | 7,38% |
+| `fold_accents` | Hapus diakritik, termasuk pada `é` dan `ê` | 24,79% | 6,79% |
+| `aggressive` | Hapus diakritik dan kata pengisi yang terdaftar | 24,79% | 6,79% |
 
-Hasil utama laporan memakai normalisasi baku setelah referensi uji diselaraskan kembali, sehingga skor final model utama menjadi WER 26,87% dan CER 7,38%. Preset `fold_accents` dipakai sebagai analisis sensitivitas dan menghapus perbedaan huruf beraksen.
+![WER dan CER terkoreksi pada lima preset normalisasi transkripsi](../../../../error_analysis/results/mms-1b-refinement/grafik/09-normalisasi-teks.png)
 
-## Artefak
+*Gambar 1. Perbandingan aturan normalisasi pada prediksi yang sama.*
 
-- Data metrik E5: [`e5_normalization.json`](e5_normalization.json).
-- Analisis per preset: [`analisis/e5/`](../../../../error_analysis/results/mms-1b-refinement/analisis/e5/).
+Rentang skor mencapai 23,16 poin persentase untuk WER dan 4,67 untuk CER berdasarkan nilai sebelum pembulatan. Mengabaikan diakritik menurunkan WER sebesar 2,08 poin persentase dibandingkan `default`. Penghapusan kata pengisi memberi skor yang sama pada pasangan preset dengan perlakuan diakritik yang identik. Hasil utama menggunakan `default` agar penilaian tetap memperhitungkan perbedaan `é` dan `e`.
+
+Skor awal `default`, yaitu 39,40% WER dan 21,21% CER, dihitung dengan referensi sebelum koreksi. Notebook penghitungan ulang menyandingkan kedua versi referensi untuk setiap preset. [Hasil awal](e5_normalization.json) · [Notebook penghitungan ulang](../../../../../notebooks/asr_rescore_5_0_executed.ipynb) · [Definisi preset](../../../../../src/tokenizer/normalize_transcript.py)
+
+Laporan per preset tersedia dalam [direktori analisis E5](../../../../error_analysis/results/mms-1b-refinement/analisis/e5/). Hasil `default` tersedia pada [laporan model utama](../../../../error_analysis/results/mms-1b-refinement/analisis/model_utama/utama-test/report.md).

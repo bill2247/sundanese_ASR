@@ -1,10 +1,10 @@
-# Error analysis inference
+# Analisis inferensi MMS-1B hasil fine-tuning
 
-Checkpoint `experiments/fine_tuning/runs/kaggle-mms-1b/best`, normalisasi `default`, decoding greedy CTC (argmax per frame, collapse repeats, drop blank).
+Checkpoint `experiments/fine_tuning/runs/kaggle-mms-1b/best`, normalisasi `default`, dan dekode greedy CTC. Angka pada halaman ini berasal dari uji audio gabungan dan perbandingan jalur inferensi. [Evaluasi akhir pada 311 ujaran](../../../error_analysis/results/mms-1b-refinement/ringkasan_evaluasi.md)
 
 ## Audio panjang
 
-Ujaran test digabung dengan jeda 0.3 detik. WER gabungan dibandingkan dengan WER ujaran yang sama bila ditranskripsi satu per satu.
+Ujaran uji digabung dengan jeda 0,3 detik. WER dan CER audio gabungan dibandingkan dengan skor untuk ujaran yang sama apabila ditranskripsikan satu per satu.
 
 | Target | Sampel | Rerata durasi (s) | Ujaran | WER gabungan | WER per ujaran | CER gabungan | CER per ujaran |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -19,10 +19,12 @@ LONG  : imah jeung goga kenangan ti mangsakpikeun abdi kaluwarga enteu kuduh sal
 SINGLE: i mah jeung loba kenangan ti mangsek na pikeun abdi kaluwargas henteu kuduh salawan ayeuna abdi kuliha di teknik informatika bari gowé ogé dina widang nu sarua ti mimiti nyobaan ngulih komputer jeung ngoding karasana cukup cocok ena sanajean ayeuna abdi kulia di bandu nu paling matak bungah téh mun 
 ```
 
-## Konsistensi jalur inference
+## Konsistensi jalur inferensi
 
-| Kondisi | Ujaran | Teks identik dengan baseline | WER | CER |
+| Kondisi | Ujaran | Teks identik dengan kondisi acuan | WER | CER |
 | --- | --- | --- | --- | --- |
-| preprocessed audio, batch size 1 | - | - | 28.5% | 7.4% |
-| preprocessed audio, batch size 8 | 40 | 40 | 28.5% | 7.4% |
-| raw audio with full preprocessing, batch size 1 | 40 | 40 | 28.5% | 7.4% |
+| Audio hasil prapemrosesan, ukuran batch 1 | - | - | 28.5% | 7.4% |
+| Audio hasil prapemrosesan, ukuran batch 8 | 40 | 40 | 28.5% | 7.4% |
+| Audio sumber dengan prapemrosesan lengkap, ukuran batch 1 | 40 | 40 | 28.5% | 7.4% |
+
+[Data analisis](results.json)
